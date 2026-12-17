@@ -1,0 +1,12 @@
+.button {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.button > span:last-child {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

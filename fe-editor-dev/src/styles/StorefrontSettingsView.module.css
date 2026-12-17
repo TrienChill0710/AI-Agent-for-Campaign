@@ -1,0 +1,40 @@
+/* ── Storefront Settings — page layout ──────────────────────────────── */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-20);
+  padding: var(--padding-and-gap-24);
+}
+
+.title {
+  font: var(--t24-semibold);
+  color: var(--content-neutral-strong);
+}
+
+/* Two-column row. Wraps instead of overflowing on narrow viewports. */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--padding-and-gap-24);
+  width: 100%;
+}
+
+/* Settings column keeps the designed width but may shrink when space is tight */
+.settingsColumn {
+  flex: 0 1 420px;
+  min-width: 320px;
+}
+
+/* Preview column takes the remaining space */
+.previewColumn {
+  display: flex;
+  flex: 1 1 480px;
+  min-width: 320px;
+}
+
+/* Tabs 2-4 have no content in this design */
+.emptyPanel {
+  padding: var(--padding-and-gap-24) 0;
+}

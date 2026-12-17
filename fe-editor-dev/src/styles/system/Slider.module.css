@@ -1,0 +1,93 @@
+/* ── Slider ─────────────────────────────────────────────────────────── */
+/* Base styles — customize with your design tokens                      */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  width: 200px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+}
+
+.label {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+.output {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+.track {
+  position: relative;
+  height: 4px;
+  margin-right: var(--slider-track-inset, 8px);
+  border-radius: 2px;
+  background: var(--slider-track-bg, var(--background-neutral-subtle));
+  cursor: pointer;
+}
+
+.track[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--background-primary-default);
+}
+
+.thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--slider-thumb-bg, var(--background-common-canvas));
+  border: 2px solid var(--background-primary-default);
+  top: 50%;
+  cursor: grab;
+  outline: none;
+}
+
+.thumb[data-dragging] {
+  cursor: grabbing;
+  transform: scale(1.15);
+}
+
+.thumb[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.thumb[data-disabled] {
+  background: var(--background-common-disable);
+  cursor: not-allowed;
+}
+
+/* ── Read-only ──────────────────────────────────────────────────────── */
+/* A read-only slider is a value *display*, not a dead control, so it keeps
+   the full-strength primary fill and thumb instead of the dimmed disabled
+   look. React Aria's Slider has no `isReadOnly`, so it is rendered with
+   `isDisabled` and these rules undo that styling. Specificity: the
+   `.readonly` ancestor outranks the bare `[data-disabled]` rules above. */
+
+.readonly .track[data-disabled] {
+  opacity: 1;
+  cursor: default;
+}
+
+.readonly .thumb[data-disabled] {
+  background: var(--background-common-canvas);
+  border-color: var(--background-primary-default);
+  cursor: default;
+}

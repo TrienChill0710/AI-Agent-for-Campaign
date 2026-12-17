@@ -1,0 +1,188 @@
+{
+  "v": 1,
+  "items": {
+    "50364374-e4ef-578f-9e10-1c639def338b": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "modified": [
+        1789230799,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "store-setup/multi-store-sync/research/MULTI-STORE-SYNC-SPEC.md",
+        1795920928156
+      ]
+    },
+    "531112d2-b790-5f39-a420-34f63de711ba": {
+      "created": [
+        1796467276,
+        1796467277137
+      ],
+      "modified": [
+        1796467276,
+        1796467277137
+      ],
+      "order": [
+        "a1",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/vector/vector-placeholder/",
+        1796483034405
+      ]
+    },
+    "7bd1a794-971e-5387-a2c9-c4a8653befc0": {
+      "created": [
+        1794195627,
+        1796483034405
+      ],
+      "modified": [
+        1794195627,
+        1796483034405
+      ],
+      "order": [
+        "a2",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/image/research/",
+        1796483034405
+      ]
+    },
+    "860bfbb7-cb79-5727-a577-98fff16b2c01": {
+      "created": [
+        1789230799,
+        1796483034405
+      ],
+      "modified": [
+        1794197439,
+        1796483034405
+      ],
+      "order": [
+        "Zy",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/vector/research/RESEARCH-customily-auto-option-generation.md",
+        1796483034405
+      ]
+    },
+    "abda803f-3ea1-5c70-9d77-8cd54075fdb3": {
+      "created": [
+        1796458538,
+        1796458540483
+      ],
+      "modified": [
+        1796458538,
+        1796458540483
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/manage-artwork/product-spec.md",
+        1796458540483
+      ]
+    },
+    "ddcefe7a-571a-5d22-bdf4-9e63fb41f507": {
+      "created": [
+        1796376446,
+        1796376446579
+      ],
+      "modified": [
+        1796376446,
+        1796376446579
+      ],
+      "order": [
+        "Zx",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/calendar/",
+        1796376446579
+      ]
+    },
+    "e2527563-6a96-5302-986b-4c82be1a3b48": {
+      "created": [
+        1795789470,
+        1796410603302
+      ],
+      "modified": [
+        1796410601,
+        1796410603302
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "assets/character/product-spec.md",
+        1796410603302
+      ]
+    },
+    "e43046c3-8beb-5391-94e5-7dd766dc1970": {
+      "created": [
+        1795059465,
+        1795920928156
+      ],
+      "modified": [
+        1795078378,
+        1795920928156
+      ],
+      "order": [
+        "a3",
+        1795920928412
+      ],
+      "path": [
+        "campaign/scenario/ai-guideline.md",
+        1795920928156
+      ]
+    },
+    "e5a76909-8a45-5c85-8e65-c329baba4820": {
+      "created": [
+        1796488216,
+        1796488217139
+      ],
+      "modified": [
+        1796488216,
+        1796488217139
+      ],
+      "path": [
+        "storefront/overview.md",
+        1796488217139
+      ]
+    },
+    "f6d2398d-5f90-5147-850f-e74c16519c3c": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796464380,
+          "from": "artwork/layout-and-page/layout/README.md"
+        },
+        1796464380364
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796464380364
+      ]
+    }
+  }
+}

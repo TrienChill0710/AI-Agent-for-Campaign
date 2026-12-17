@@ -1,0 +1,12 @@
+.blending .select {
+  width: 100%;
+  min-width: 0;
+}
+
+.blending .trigger {
+  height: 36px;
+}
+
+.blending .value {
+  font: var(--t12-regular);
+}

@@ -1,0 +1,19 @@
+.card.card {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+  padding: calc(var(--padding-and-gap-12) - 1px);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  cursor: pointer;
+}
+
+.card.card > span:last-child {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+}

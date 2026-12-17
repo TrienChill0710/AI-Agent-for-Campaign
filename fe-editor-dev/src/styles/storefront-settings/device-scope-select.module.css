@@ -1,0 +1,83 @@
+/* ── Device scope select ────────────────────────────────────────────────
+   Trigger `190:227786` (28 × 28) and popover `190:229919` (162 × 96).
+   The glyph beside a section title opens a Desktop / Mobile menu.        */
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: var(--padding-and-gap-4);
+  border: none;
+  /* Literal 4px in Figma — smaller than the smallest radius token. */
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  color: var(--content-neutral-strong);
+}
+
+/* Figma designs no hover or open state for the chip. A neutral wash is added
+   here so the control reads as interactive rather than as a static label. */
+.trigger[data-hovered],
+.trigger[data-pressed] {
+  background: var(--background-neutral-light);
+}
+
+.trigger[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* 162 × 96: two 44-high rows plus 4px block padding. */
+.popover {
+  width: 162px;
+  border: 1px solid var(--border-common-card-on-surface);
+  border-radius: var(--radius-16);
+  background: var(--background-common-surface);
+  /* Figma's `$elevation-bottom-100`, which this token reproduces exactly. */
+  box-shadow: var(--effect-elevation-bottom-100);
+  outline: none;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  padding: var(--padding-and-gap-4) var(--padding-and-gap-8);
+  outline: none;
+}
+
+/* Rows sit flush — the 12/8 padding supplies the 44px height. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  padding: var(--padding-and-gap-12) var(--padding-and-gap-8);
+  border-radius: var(--radius-8);
+  cursor: pointer;
+  outline: none;
+  font: var(--t12-medium);
+  color: var(--content-neutral-strong);
+}
+
+/* No row hover is drawn in Figma; a neutral wash keeps the menu usable. */
+.item[data-hovered],
+.item[data-focused] {
+  background: var(--background-neutral-light);
+}
+
+.itemIcon {
+  flex-shrink: 0;
+  color: var(--content-neutral-strong);
+}
+
+/* Pushes the check flush right, matching the design's space-between row. */
+.itemLabel {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.check {
+  flex-shrink: 0;
+  color: var(--content-primary-default);
+}

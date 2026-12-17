@@ -1,0 +1,27 @@
+.text {
+  margin: 0;
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  white-space: pre-wrap;
+}
+
+.text strong {
+  font-weight: 500;
+}
+
+/* Word-by-word fade: each word fades in over --fiora-duration-word, starting
+   --fiora-word-stagger after the one before it. */
+.word {
+  animation: fioraFadeIn var(--fiora-duration-word) var(--fiora-ease) both;
+  animation-delay: calc(var(--fiora-word-index) * var(--fiora-word-stagger));
+}
+
+/* Local copy: CSS modules scope keyframe names, so the global one is not visible here. */
+@keyframes fioraFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

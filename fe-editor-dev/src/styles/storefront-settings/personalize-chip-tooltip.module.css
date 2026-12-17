@@ -1,0 +1,28 @@
+/* ── Personalize chip tooltip ───────────────────────────────────────────
+   Positioning only. The bubble's own look — fill, radius, type — is
+   borrowed from `system/Tooltip.module.css`, so the two stay identical.   */
+
+.root {
+  position: relative;
+  /* `contents` would drop the positioning context the bubble anchors to, so
+     the wrapper stays an inline-flex box that hugs the chip exactly. */
+  display: inline-flex;
+}
+
+.bubble {
+  position: absolute;
+  /* Above the chip, horizontally centred on it. */
+  bottom: calc(100% + var(--padding-and-gap-4));
+  left: 50%;
+  transform: translateX(-50%);
+  /* Over the chips that follow it in the row, and over the option panel's
+     own stacking — without this the next swatch paints on top. */
+  z-index: 1;
+  /* The bubble must never eat the pointer: it sits directly above the chip,
+     so a shopper moving upward would otherwise hover the tooltip itself and
+     bounce the open/close state. */
+  pointer-events: none;
+  /* Keeps a long tooltip on one line rather than wrapping to the chip width,
+     up to the 200px cap `Tooltip.module.css` sets. */
+  width: max-content;
+}

@@ -1,0 +1,81 @@
+/*
+ * Fiora chat · shared motion + elevation tokens.
+ * Every Fiora animation reads these; no component sets its own numbers.
+ * Spirit: glide — light and soft. Gentle ease-out, tiny rise, no bounce, pop or spring.
+ * Mirrors motion.ts; change both together.
+ */
+:root {
+  --fiora-ease: cubic-bezier(0, 0, 0.58, 1);
+  /* hover, ×, tooltip, button state, composer height */
+  --fiora-duration-fast: 180ms;
+  /* chip, menu, callout, question card, new message */
+  --fiora-duration-base: 280ms;
+  /* large result blocks */
+  --fiora-duration-slow: 360ms;
+  /* small crossfades (icons) */
+  --fiora-duration-crossfade: 240ms;
+  /* word-by-word text fade: each word's fade, and the gap between words */
+  --fiora-duration-word: 400ms;
+  --fiora-word-stagger: 40ms;
+  /* menu exit */
+  --fiora-duration-exit: 160ms;
+  /* max rise, bottom to top only */
+  --fiora-shift: 4px;
+  --fiora-chip-scale: 0.96;
+  /* Composer + Question card shadow, value from Figma brief */
+  --fiora-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px -4px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fiora-duration-fast: 80ms;
+    --fiora-duration-base: 80ms;
+    --fiora-duration-slow: 80ms;
+    --fiora-duration-crossfade: 80ms;
+    --fiora-duration-exit: 80ms;
+    --fiora-duration-word: 80ms;
+    --fiora-word-stagger: 0ms;
+    --fiora-shift: 0px;
+    --fiora-chip-scale: 1;
+  }
+}
+
+@keyframes fioraFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fiora-shift));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fioraFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fioraFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fioraFadeDown {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--fiora-shift));
+  }
+}

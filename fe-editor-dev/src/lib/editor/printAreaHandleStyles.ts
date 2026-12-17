@@ -1,0 +1,13 @@
+export const PA_HANDLE_BRAND = '#1188FF';
+export const PA_HANDLE_SHARED = '#12A150';
+export const PA_HANDLE_FILL = '#FFFFFF';
+export const PA_CORNER_ANCHOR = 12;
+export const PA_CORNER_STROKE_WIDTH = 1.2;
+export const PA_CORNER_RADIUS = PA_CORNER_ANCHOR / 2;
+export const PA_EDGE_PILL_W = 32;
+export const PA_EDGE_PILL_H = 10;
+export const PA_EDGE_CORNER_RADIUS = PA_EDGE_PILL_H / 2;
+export const PA_EDGE_STROKE_WIDTH = 1;
+export const PA_TRANSFORMER_PADDING = 2;
+export const PA_TRANSFORM_BORDER_WIDTH = 2;
+export const PA_ROTATE_ANCHOR_OFFSET = 30;

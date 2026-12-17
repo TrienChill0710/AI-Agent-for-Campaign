@@ -1,0 +1,51 @@
+.dropdownMotion {
+  transform-origin: center var(--trigger-edge, center);
+}
+
+.dropdownMotion[data-placement="top"] {
+  --trigger-edge: bottom;
+}
+
+.dropdownMotion[data-placement="bottom"] {
+  --trigger-edge: top;
+}
+
+.dropdownMotion[data-placement="left"] {
+  transform-origin: right center;
+}
+
+.dropdownMotion[data-placement="right"] {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dropdownMotion[data-entering] {
+    animation:
+      dropdownFade 200ms ease both,
+      dropdownScale 200ms cubic-bezier(0.34, 2, 0.64, 1) both;
+  }
+
+  .dropdownMotion[data-exiting] {
+    animation:
+      dropdownFade 140ms ease reverse both,
+      dropdownScale 140ms ease reverse both;
+  }
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dropdownScale {
+  from {
+    scale: 0.96;
+  }
+  to {
+    scale: 1;
+  }
+}

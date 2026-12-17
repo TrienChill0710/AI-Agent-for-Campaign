@@ -1,0 +1,346 @@
+.stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, var(--border-neutral-light) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    var(--background-common-canvas, #f4f5f7);
+}
+
+.artboard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  transform-origin: center;
+  background: #fff;
+  box-shadow: 0 0 0 calc(1px / var(--scale)) var(--border-neutral-light);
+  pointer-events: none;
+}
+
+.title {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin: 0 0 calc(8px / var(--scale));
+  font: var(--t12-medium);
+  font-size: calc(12px / var(--scale));
+  line-height: 1.3;
+  color: var(--content-neutral-medium);
+}
+
+.layer {
+  position: absolute;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.layer[data-locked] {
+  pointer-events: none;
+}
+
+.layer[data-fresh][data-kind="text"] {
+  animation: proto-enter 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes proto-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.text {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  line-height: 1.15;
+  color: #1f1b18;
+  white-space: nowrap;
+  animation: proto-crossfade 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes proto-crossfade {
+  from {
+    opacity: 0;
+  }
+}
+
+.rect {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fbf5ea;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  background: #f3e3cf;
+}
+
+/* The frame sits under its contents; pick it in the Layer panel. */
+.layer[data-kind="frame"] {
+  pointer-events: none;
+}
+
+.ellipse {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #f2a65a;
+}
+
+.group {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+}
+
+.group span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #2f6f5e;
+  font:
+    700 22px / 1 Inter,
+    Arial,
+    sans-serif;
+  color: #fff;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Signals ─────────────────────────────────────────── */
+
+.selected,
+.working,
+.fresh,
+.region,
+.dashed,
+.linked,
+.unread,
+.scan {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.selected {
+  border: calc(2px / var(--scale)) solid #1188ff;
+}
+
+.handle {
+  position: absolute;
+  width: calc(8px / var(--scale));
+  height: calc(8px / var(--scale));
+  border: calc(1.5px / var(--scale)) solid #1188ff;
+  background: #fff;
+}
+
+.handle[data-corner="nw"] {
+  top: calc(-5px / var(--scale));
+  left: calc(-5px / var(--scale));
+}
+.handle[data-corner="ne"] {
+  top: calc(-5px / var(--scale));
+  right: calc(-5px / var(--scale));
+}
+.handle[data-corner="sw"] {
+  bottom: calc(-5px / var(--scale));
+  left: calc(-5px / var(--scale));
+}
+.handle[data-corner="se"] {
+  right: calc(-5px / var(--scale));
+  bottom: calc(-5px / var(--scale));
+}
+
+.linked {
+  border: calc(2px / var(--scale)) solid #1188ff;
+  background: rgb(17 136 255 / 8%);
+}
+
+.dashed {
+  border: calc(2px / var(--scale)) dashed #1188ff;
+}
+
+/* Gradient border running around the target while the agent works (1.6s loop). */
+.working,
+.fresh {
+  --border: calc(2.5px / var(--scale));
+  padding: var(--border);
+  border-radius: calc(2px / var(--scale));
+  background: conic-gradient(
+    from var(--proto-angle, 0deg),
+    #1188ff,
+    #a66cff,
+    #ff6fae,
+    #ffb84d,
+    #1188ff
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: proto-spin 1.6s linear infinite;
+}
+
+.fresh {
+  animation:
+    proto-spin 1.6s linear infinite,
+    proto-fade-out 200ms cubic-bezier(0.2, 0, 0, 1) calc(var(--fresh-ms) - 200ms) both;
+}
+
+@property --proto-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes proto-spin {
+  to {
+    --proto-angle: 360deg;
+  }
+}
+
+@keyframes proto-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* A soft band of light sweeping down the source image while it's read. */
+.scan {
+  overflow: hidden;
+}
+
+.scan i {
+  position: absolute;
+  inset: -40% 0 auto;
+  height: 40%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgb(255 255 255 / 0%) 20%,
+    rgb(140 190 255 / 45%) 70%,
+    rgb(255 255 255 / 80%) 92%,
+    transparent
+  );
+  animation: proto-scan 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes proto-scan {
+  to {
+    transform: translateY(350%);
+  }
+}
+
+.region {
+  border: calc(1.5px / var(--scale)) dashed rgb(17 136 255 / 70%);
+  border-radius: calc(4px / var(--scale));
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.region[data-strong] {
+  border: calc(2px / var(--scale)) solid #1188ff;
+  background: rgb(255 255 255 / 25%);
+}
+
+.region b {
+  position: absolute;
+  top: calc(-9px / var(--scale));
+  left: calc(-9px / var(--scale));
+  display: grid;
+  place-items: center;
+  width: calc(18px / var(--scale));
+  height: calc(18px / var(--scale));
+  border-radius: 50%;
+  background: #1188ff;
+  font:
+    600 calc(11px / var(--scale)) / 1 Inter,
+    Arial,
+    sans-serif;
+  color: #fff;
+}
+
+.region:not([data-strong]) b {
+  background: rgb(17 136 255 / 70%);
+}
+
+.unread {
+  border: calc(2px / var(--scale)) dashed var(--content-warning-default, #e7a400);
+  border-radius: calc(4px / var(--scale));
+  animation: proto-fade-out 200ms cubic-bezier(0.2, 0, 0, 1) 1800ms both;
+}
+
+.toolbar {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  padding: var(--padding-and-gap-4);
+  border-radius: var(--radius-8);
+  background: var(--background-white-default);
+  box-shadow:
+    0 4px 16px rgb(0 0 0 / 10%),
+    0 0 0 1px var(--border-neutral-light);
+  animation: proto-enter 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.ai {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--padding-and-gap-6, 6px);
+  height: 28px;
+  padding: 0 var(--padding-and-gap-8);
+  border: 0;
+  border-radius: var(--radius-6);
+  background: transparent;
+  font: var(--t12-medium);
+  color: var(--content-neutral-strong);
+  cursor: pointer;
+}
+
+.ai:hover {
+  background: var(--background-neutral-light);
+}
+
+.ai svg {
+  color: #d63384;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .working,
+  .fresh {
+    animation: none;
+  }
+
+  .scan i {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.textSvg {
+  display: block;
+  overflow: visible;
+  animation: proto-crossfade 320ms cubic-bezier(0.2, 0, 0, 1);
+}

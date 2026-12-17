@@ -1,0 +1,130 @@
+{
+  "v": 1,
+  "items": {
+    "1c5c33ad-61a2-5ea0-b6a6-a8d1cc8d2025": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "artwork/elements/image/",
+        1796483034405
+      ]
+    },
+    "3c3c6776-abc0-5aaa-9837-0d14453f44bf": {
+      "created": [
+        1794835387,
+        1796489475184
+      ],
+      "modified": [
+        1794837489,
+        1796489475184
+      ],
+      "path": [
+        "storefront/widget/product-page/design-handoff.md",
+        1796489475184
+      ]
+    },
+    "52f6ca6c-9981-5914-915c-512245e61c96": {
+      "created": [
+        1796473611,
+        1796473613653
+      ],
+      "modified": [
+        1796473611,
+        1796473613653
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/moonphase/product-spec.md",
+        1796473613653
+      ]
+    },
+    "8ec9a00b-fd09-5319-8ac6-b22251dbb1aa": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "path": [
+        "README.md",
+        1795920928156
+      ],
+      "root_order": [
+        "a3",
+        1795920928412
+      ]
+    },
+    "94ab5511-8493-5939-84d0-a8f28bae8712": {
+      "created": [
+        1793866804,
+        1795920928156
+      ],
+      "modified": [
+        1793868674,
+        1795920928156
+      ],
+      "order": [
+        "a5",
+        1795920928412
+      ],
+      "path": [
+        "artwork/personalization-plugins/artifacts/plugin-editor-anatomy/ui-source-audit.md",
+        1795920928156
+      ]
+    },
+    "a9ab0006-24c7-5c48-9f63-0d6e7e46eedf": {
+      "created": [
+        1796489474,
+        1796489475184
+      ],
+      "modified": [
+        1796489474,
+        1796489475184
+      ],
+      "path": [
+        "storefront/settings/product-page/",
+        1796489475184
+      ]
+    },
+    "da5aba18-0c94-5c44-b9c8-00aca3477286": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796410603,
+          "from": "assets/character/README.md"
+        },
+        1796410603355
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796410603355
+      ]
+    }
+  }
+}

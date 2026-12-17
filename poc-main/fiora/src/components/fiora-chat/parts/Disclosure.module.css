@@ -1,0 +1,150 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.row {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--padding-and-gap-4);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+  outline: none;
+  border-radius: var(--radius-4);
+}
+
+.row:disabled {
+  cursor: default;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.labelStack {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  /* Fixed one-line height (t12 line height): the swap never shifts layout. */
+  height: 16px;
+  /* Width eases between labels; clip only sideways so the rise isn't cut. */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.label {
+  grid-area: 1 / 1;
+  /* Buttons centre text by default. While two labels share the cell, the
+     track is as wide as the longer one, so a shorter label would sit centred
+     and slide left once the other leaves. Pin every label to the left edge. */
+  justify-self: start;
+  text-align: left;
+  font: var(--t12-medium);
+  white-space: nowrap;
+  /* Own compositor layer: a 3px sub-pixel slide otherwise snaps to whole
+     pixels (three 1px steps), and the text re-rasterises when blur ends. */
+  will-change: transform, opacity, filter;
+}
+
+/* Invisible copy of the current label, used to measure the target width. */
+.measure {
+  position: absolute;
+  visibility: hidden;
+  font: var(--t12-medium);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Fiora/Disclosure shimmer: #52525B → #D4D4D8 → #52525B, 1.6s linear loop */
+.shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--content-neutral-medium) 0%,
+    var(--content-neutral-medium) 35%,
+    var(--border-neutral-medium) 50%,
+    var(--content-neutral-medium) 65%,
+    var(--content-neutral-medium) 100%
+  );
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: fioraShimmer 1.6s linear infinite;
+}
+
+@keyframes fioraShimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+    background: none;
+    color: var(--content-neutral-medium);
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  transition: transform var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+.trace {
+  overflow: hidden;
+}
+
+.traceInner {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--padding-and-gap-16);
+}
+
+.traceItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-2);
+  padding: 0 0 var(--padding-and-gap-12) var(--padding-and-gap-12);
+  border-left: 1px solid var(--border-neutral-light);
+  animation: fioraFadeUp var(--fiora-duration-base) var(--fiora-ease) both;
+}
+
+.traceTitle {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+.traceDetail {
+  font: var(--t12-regular);
+  color: var(--content-neutral-light);
+}
+
+/* Local copy: CSS modules scope keyframe names, so the global one is not visible here. */
+@keyframes fioraFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fiora-shift));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.chevronSlot {
+  display: inline-flex;
+}

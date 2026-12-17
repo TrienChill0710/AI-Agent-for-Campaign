@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Campaign agent",
+  "covers": [
+    {
+      "frameId": "acf40200-b626-428d-ad40-3a3d45bf64f7",
+      "version": "19f26470-97e9-476a-8f0f-dacb3c8e2cac",
+      "kind": "html"
+    },
+    {
+      "frameId": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+      "version": "f57d5d35-75ba-4513-b1e3-494fca621f51",
+      "kind": "html",
+      "screenshot": "e3df45d2-af6e-48ee-8ba3-8c6258b66ce0/87108ef66337938ad89404b51ad71d68b088c8b7df9fcbdad490d43da755b0fa.png"
+    }
+  ],
+  "canvasStat": {
+    "size": 7605,
+    "mtimeNs": "1797436240002637859",
+    "ino": "39427905"
+  },
+  "session": "dab6393f-426a-4639-88d7-00b6410adeb5"
+}

@@ -1,0 +1,98 @@
+{
+  "v": 1,
+  "items": {
+    "5dd5a981-9647-5df4-9eb9-c8245dde5f3e": {
+      "created": [
+        1793639713,
+        1795920928156
+      ],
+      "modified": [
+        1794197439,
+        1795920928156
+      ],
+      "order": [
+        "a2",
+        1795920928412
+      ],
+      "path": [
+        "artwork/ai-assisted-setup/working-notes.md",
+        1795920928156
+      ]
+    },
+    "5e2d18e2-8a12-524e-85f6-de4f67d340f6": {
+      "created": [
+        1795789470,
+        1796489475184
+      ],
+      "modified": [
+        1796488283,
+        1796489475184
+      ],
+      "path": [
+        "storefront/widget/cart-page/business-rules-and-buyer-flow.md",
+        1796489475184
+      ]
+    },
+    "8121e8f0-dcde-535c-9c9e-02a13c0dd46b": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a3",
+        1795920928412
+      ],
+      "path": [
+        "mockup/edge-cases/EDGE-CASES-add-mask.md",
+        1795920928156
+      ]
+    },
+    "a5328118-507a-5865-baf8-fb369d7a0a1a": {
+      "created": [
+        1789462758,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796483034,
+          "from": "artwork/image/research/meta-filtered-image/research/WORKBOOK-meta-filtered-image-competitor-research.md"
+        },
+        1796483034546
+      ],
+      "modified": [
+        1794207504,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796483034546
+      ]
+    },
+    "fe481b99-d927-57b7-84b3-ea701a9785c0": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "aI",
+        1795920928412
+      ],
+      "path": [
+        "mockup/flows-and-analysis/FLOW-skew.md",
+        1795920928156
+      ]
+    }
+  }
+}

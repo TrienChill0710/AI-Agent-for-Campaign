@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "items": {
+    "6903ab3c-7055-50e3-ad87-55f6ba5039ba": {
+      "created": [
+        1796467276,
+        1796467277137
+      ],
+      "modified": [
+        1796467276,
+        1796467277137
+      ],
+      "path": [
+        "artwork/elements/image/image-placeholder/product-spec.md",
+        1796483034405
+      ]
+    },
+    "c5d03ff7-a43f-5287-a74e-7bb146b27161": {
+      "created": [
+        1795789470,
+        1796410603302
+      ],
+      "modified": [
+        1796410601,
+        1796410603302
+      ],
+      "path": [
+        "assets/thumbnail/product-spec.md",
+        1796410603302
+      ]
+    }
+  }
+}

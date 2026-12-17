@@ -1,0 +1,406 @@
+/* ── Storefront Settings — shared presentational primitives ─────────────
+   Tokens only. No hex, no hardcoded px for color/typography.            */
+
+/* ════════════════════════════════════════════════
+   CARD SHELL
+   ════════════════════════════════════════════════ */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-20);
+  align-items: flex-start;
+  padding: var(--padding-and-gap-24);
+  border: 1px solid var(--border-common-card-on-surface);
+  border-radius: var(--radius-24);
+  background: var(--background-common-surface);
+}
+
+/* ════════════════════════════════════════════════
+   SECTION HEADER
+   ════════════════════════════════════════════════ */
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--padding-and-gap-16);
+  width: 100%;
+}
+
+.sectionHeaderText {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.sectionHeaderIcon {
+  flex-shrink: 0;
+  color: var(--content-neutral-strong);
+}
+
+/* ════════════════════════════════════════════════
+   DIVIDER
+   ════════════════════════════════════════════════ */
+.divider {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  border: 0;
+  margin: 0;
+  background: var(--border-neutral-light);
+}
+
+/* ════════════════════════════════════════════════
+   SETTING ROW  (label + toggle)
+   ════════════════════════════════════════════════ */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-4);
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Filled variant — canvas-tinted block used for grouped sub-settings */
+.rowFilled {
+  padding: var(--padding-and-gap-12) var(--padding-and-gap-16);
+  border-radius: var(--radius-16);
+  background: var(--background-common-canvas);
+}
+
+.rowMain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-16);
+  width: 100%;
+}
+
+/* Label cluster: optional 20px glyph + text, 12px apart (Figma `20:2927`). */
+.rowLabelGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+  min-width: 0;
+}
+
+.rowLeadingIcon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--content-neutral-strong);
+}
+
+.rowLabel {
+  font: var(--t16-semibold);
+  color: var(--content-neutral-strong);
+}
+
+/* Filled rows use the regular weight per design */
+.rowFilled .rowLabel {
+  font: var(--t16-regular);
+}
+
+.rowHelper {
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+.rowDisabled .rowLabel,
+.rowDisabled .rowHelper {
+  color: var(--content-others-disable);
+}
+
+/* ════════════════════════════════════════════════
+   RADIO CARD OPTION
+   ════════════════════════════════════════════════ */
+.radioCard {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-16);
+  padding: var(--padding-and-gap-12) var(--padding-and-gap-16);
+  border: 1px solid var(--border-neutral-light);
+  /* Figma `175:66831` — radius/16, not the 12 used by other cards. */
+  border-radius: var(--radius-16);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.radioCard[data-selected] {
+  border-color: var(--border-primary-default);
+}
+
+.radioCard[data-hovered]:not([data-selected]) {
+  border-color: var(--border-neutral-medium);
+}
+
+.radioCard[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.radioCard[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Full-width option cards (Desktop / Mobile preview style) */
+.radioCardBlock {
+  width: 100%;
+}
+
+/* Content column inside the card */
+.radioCardText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-4);
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.radioCardTitle {
+  font: var(--t16-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.radioCardDescription {
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* Light variant (Cart page, Figma `608:74956`) — regular title, 12px copy */
+.radioCardLight .radioCardTitle {
+  font: var(--t16-regular);
+}
+
+.radioCardLight .radioCardDescription {
+  font: var(--t12-regular);
+}
+
+/* Label-only variant (zoom chips) — smaller type, no description */
+.radioCardCompact .radioCardTitle {
+  font: var(--t14-regular);
+  white-space: nowrap;
+}
+
+/* ════════════════════════════════════════════════
+   GROUPS
+   ════════════════════════════════════════════════ */
+/* Column stack for a titled group. Also applied to RadioGroup roots, whose
+   own `.root` is already `flex column`; this just sets the gap + width. */
+.optionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  width: 100%;
+}
+
+/* Bordered card wrapping a button-style field group (Figma `277:121703`).
+   Flex column so extra fields passed as `children` (the Personalized button's
+   `Button text`) sit on the same 20px rhythm as the style fields above them,
+   instead of butting straight up against the last one. */
+.styleCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-20);
+  width: 100%;
+  padding: var(--padding-and-gap-16) var(--padding-and-gap-12);
+  border: 1px solid var(--border-common-card-on-surface);
+  border-radius: var(--radius-16);
+}
+
+/* Zoom chips: horizontal RadioGroup (row + wrap come from the system
+   component's [data-orientation="horizontal"] rule). The design uses an 8px
+   gap rather than the system default 16px. */
+.optionGroupWrap {
+  width: 100%;
+  --radio-group-gap: var(--padding-and-gap-8);
+}
+
+/* Device sub-header: icon + label */
+.deviceLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.deviceLabelIcon {
+  flex-shrink: 0;
+}
+
+/* ── Section header disclosure button (opt-in via onToggle) ───────────── */
+.sectionHeaderToggle {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--padding-and-gap-16);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+}
+
+.sectionHeaderToggle:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 4px;
+  border-radius: var(--radius-8);
+}
+
+.sectionHeaderIconOpen {
+  transform: rotate(180deg);
+}
+
+.sectionHeaderIcon {
+  transition: transform 150ms ease;
+}
+
+/* ════════════════════════════════════════════════
+   DRILL-IN ROW (spec §9 pattern C)
+   ════════════════════════════════════════════════ */
+.drillInRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--padding-and-gap-12) 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  font: var(--t16-semibold);
+  color: var(--content-neutral-strong);
+  text-align: left;
+}
+
+.drillInRow:focus-visible,
+.drillInBack:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 4px;
+  border-radius: var(--radius-8);
+}
+
+.drillInBack {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  font: var(--t14-medium);
+  color: var(--content-neutral-medium);
+}
+
+/* ════════════════════════════════════════════════
+   COLLAPSIBLE SECTION HEADER (Figma 79:11174)
+   Caret + label + optional section switch.
+   ════════════════════════════════════════════════ */
+.collapsibleHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+  width: 100%;
+}
+
+/* Title and caret are separate buttons so the scope select can sit between
+   them — a button nested inside a button is invalid HTML.
+
+   `flex: 0 1 auto` (not `1 0 0`): growing the button to fill the row would
+   push the scope select away from the label it qualifies and out to the
+   caret. Sizing to the text keeps the two adjacent; `.collapsibleCaretButton`
+   takes `margin-left: auto` so the caret still sits at the right edge. */
+.collapsibleTitleButton {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+}
+
+/* `margin-left: auto` absorbs the row's free space, holding the caret at the
+   right edge now that the title button no longer grows into it. */
+.collapsibleCaretButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.collapsibleTitleButton:focus-visible,
+.collapsibleCaretButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 4px;
+  border-radius: var(--radius-8);
+}
+
+.collapsibleCaret {
+  flex-shrink: 0;
+  color: var(--content-neutral-strong);
+  transition: transform 150ms ease;
+}
+
+/* Closed points right, per the design's -90° rotated chevron. */
+.collapsibleCaretClosed {
+  transform: rotate(-90deg);
+}
+
+/* Animated disclosure body (`CollapsibleSectionBody`): a 1-row grid track
+   tweens between `0fr`/`1fr` so height animates without measuring content,
+   and the fade covers the row's own collapse so text never visibly
+   squashes. Stays mounted throughout — see the component doc for why. */
+.collapsibleBody {
+  display: grid;
+  transition:
+    grid-template-rows 200ms ease-in-out,
+    opacity 150ms ease-in-out;
+  opacity: 1;
+}
+
+.collapsibleBody[data-expanded="false"] {
+  opacity: 0;
+}
+
+.collapsibleBodyInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sfs-section-gap);
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapsibleBody {
+    transition: none;
+  }
+}
+
+/* Matches the button above: sizing to the text rather than growing is what
+   keeps the scope select beside the label. */
+.collapsibleTitle {
+  flex: 0 1 auto;
+  min-width: 0;
+  font: var(--t16-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.collapsibleScopeIcon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--content-neutral-medium);
+}

@@ -1,0 +1,4 @@
+.checkbox.checkbox[data-selected] .box.box {
+  background: var(--background-primary-default);
+  border-color: var(--background-primary-default);
+}

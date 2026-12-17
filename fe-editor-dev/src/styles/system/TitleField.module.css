@@ -1,0 +1,67 @@
+/* ── TitleField ─────────────────────────────────────────────────────── */
+/* Specs: Figma 255:5310 — React Aria TextField                        */
+
+.root {
+  display: inline-flex;
+  align-items: flex-start;
+  position: relative;
+  gap: var(--padding-and-gap-0);
+  padding: var(--padding-and-gap-0) var(--padding-and-gap-0) var(--padding-and-gap-4)
+    var(--padding-and-gap-0);
+  height: 36px;
+  border-bottom: 1px dashed transparent;
+  transition: border-color 100ms ease;
+}
+
+/* ── Mirror (hidden, measures text width) ── */
+.mirror {
+  font: var(--t24-semibold);
+  letter-spacing: var(--t24-semibold-letter-spacing);
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* ── Input ── */
+.input {
+  font: var(--t24-semibold);
+  letter-spacing: var(--t24-semibold-letter-spacing);
+  color: var(--content-neutral-strong);
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none;
+  width: auto;
+  caret-color: var(--content-neutral-medium);
+}
+
+.input::placeholder {
+  color: var(--content-neutral-light);
+}
+
+/* ── Hover — dashed underline (strong) ── */
+.root:hover {
+  border-bottom-color: var(--border-neutral-strong);
+}
+
+/* ── Focus — dashed underline (medium) ── */
+.root[data-focused],
+.root[data-focus-within],
+.root:focus-within {
+  border-bottom-color: var(--content-neutral-medium);
+}
+
+/* ── Disabled ── */
+.root[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.root[data-disabled] .input {
+  cursor: not-allowed;
+}
+
+.root[data-disabled]:hover {
+  border-bottom-color: transparent;
+}

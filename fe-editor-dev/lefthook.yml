@@ -1,0 +1,31 @@
+# Lefthook configuration
+# Docs: https://github.com/evilmartians/lefthook
+#
+# Commands are wrapped in `scripts/with-node.sh` so they run on the pinned Node
+# version (.nvmrc). Git hooks inherit the shell's default Node (v18), but pnpm 11
+# + Vitest need Node >= 22.13 — without the shim, hooks fail or silently no-op.
+
+pre-commit:
+  parallel: true
+  commands:
+    lint:
+      name: Biome lint
+      run: sh scripts/with-node.sh pnpm biome lint --write .
+      stage_fixed: true
+    format:
+      name: Biome format
+      run: sh scripts/with-node.sh pnpm biome format --write .
+      stage_fixed: true
+    no-tailwind-arbitrary:
+      name: Ban Tailwind arbitrary values in new code
+      run: sh scripts/with-node.sh node scripts/check-no-tailwind-arbitrary.mjs
+
+pre-push:
+  commands:
+    # test:
+    #   name: Unit tests
+    #   run: sh scripts/with-node.sh pnpm test
+    build:
+      name: Build check
+      run: sh scripts/with-node.sh pnpm build
+  parallel: true

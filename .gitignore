@@ -1,0 +1,17 @@
+.DS_Store
+node_modules/
+.next/
+coverage/
+*.log
+*.tsbuildinfo
+
+.env*
+!.env.example
+*.pem
+*.key
+
+/.collab.lock/
+/.collab/server.json
+/.collab/verifications/
+/.collab/previews/campaign-fiora/dist/
+/.collab/previews/campaign-fiora/single/

@@ -1,0 +1,68 @@
+name: Deploy to VPS
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - dev
+
+jobs:
+  deploy:
+    name: SSH & Deploy
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.merged == true
+    # GITHUB_TOKEN of this run reads @makeit-pod/core from GitHub Packages (the package
+    # grants fe-editor read access under Manage Actions access).
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: 22
+          envs: NODE_AUTH_TOKEN
+          script: |
+            set -e
+
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
+            cd /var/www/fe-editor
+
+            echo "📦 Pulling latest code..."
+            # Build exactly what is on dev: drop every edit made to tracked files on this
+            # server (lockfile, pnpm config, .npmrc). Untracked files such as .env stay.
+            git fetch origin dev
+            git reset --hard origin/dev
+
+            echo "🧰 Setting up Node & pnpm..."
+            nvm install
+            npm install -g corepack@latest
+            corepack enable pnpm
+
+            echo "📥 Installing dependencies..."
+            # pnpm 11+ ignores ${NODE_AUTH_TOKEN} in the repository .npmrc, so the token goes
+            # in a private (0600) user config that is deleted even if the install fails.
+            NPMRC_TMP="$(mktemp)"
+            trap 'rm -f "$NPMRC_TMP"' EXIT
+            printf '//npm.pkg.github.com/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > "$NPMRC_TMP"
+            NPM_CONFIG_USERCONFIG="$NPMRC_TMP" pnpm install --frozen-lockfile
+            rm -f "$NPMRC_TMP"
+            trap - EXIT
+
+            echo "🔨 Building..."
+            pnpm build
+
+            echo "🚀 Reloading PM2..."
+            # pm2 is installed under the server's default Node, not the .nvmrc one used above.
+            nvm use default
+            pm2 reload 0
+
+            echo "✅ Deploy complete!"

@@ -1,0 +1,187 @@
+{
+  "v": 1,
+  "items": {
+    "3b1de00e-85da-54d6-b660-623c897e4ffc": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796489475,
+          "from": "storefront/product-page-settings/research/00-implementation-audit.md"
+        },
+        1796489475248
+      ],
+      "modified": [
+        1789232611,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796489475248
+      ]
+    },
+    "44eea33d-dc53-5ffc-be76-5b327f6003d2": {
+      "created": [
+        1796465443,
+        1796465447908
+      ],
+      "gone": [
+        {
+          "at": 1796467327,
+          "from": "artwork/image/product-spec.md"
+        },
+        1796467327336
+      ],
+      "modified": [
+        1796465443,
+        1796465447908
+      ],
+      "path": [
+        null,
+        1796467327336
+      ]
+    },
+    "902d805d-860d-5c21-9ecc-5a5f0a627d32": {
+      "created": [
+        1796467276,
+        1796467277137
+      ],
+      "modified": [
+        1796467276,
+        1796467277137
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/vector/dynamic-vector/product-spec.md",
+        1796483034405
+      ]
+    },
+    "9e3f6f57-a438-518b-8940-2dfbb9b67978": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796492346,
+          "from": "store-setup/billing-and-pricing/README.md"
+        },
+        1796492346520
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796492346520
+      ]
+    },
+    "a4d3d7b9-497a-5ad4-92ee-0931f85fedca": {
+      "created": [
+        1796474469,
+        1796474470167
+      ],
+      "modified": [
+        1796474469,
+        1796474470167
+      ],
+      "order": [
+        "a1",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/map/images/",
+        1796474470167
+      ]
+    },
+    "aaab6495-d7fd-5f81-9926-a228c26ac8b5": {
+      "created": [
+        1793551739,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796489475,
+          "from": "storefront/cart-editing/prototype.md"
+        },
+        1796489475248
+      ],
+      "modified": [
+        1794196482,
+        1795920928156
+      ],
+      "order": [
+        "a4",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796489475248
+      ]
+    },
+    "e2cfe93d-74dc-53b5-8cb9-52e1cefaddfd": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796410603,
+          "from": "assets/product-spec.md"
+        },
+        1796410603355
+      ],
+      "modified": [
+        1795920996,
+        1795920996202
+      ],
+      "order": [
+        "a7",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796410603355
+      ]
+    },
+    "e7da5a33-6708-5ea2-b4b4-322c3dde90b4": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "modified": [
+        1789230799,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        "store-setup/general-settings/research/RESEARCH-customily-personalize-option-settings.md",
+        1795920928156
+      ],
+      "scroll": [
+        [
+          22.0,
+          29.5
+        ],
+        1795920960976
+      ]
+    }
+  }
+}

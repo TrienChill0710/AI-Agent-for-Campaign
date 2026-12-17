@@ -1,0 +1,239 @@
+/* ── Trigger ─────────────────────────────────────────────────────────── */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  padding: 6px 12px;
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+  cursor: pointer;
+  outline: none;
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  transition: border-color 150ms ease;
+}
+
+.trigger:hover {
+  border-color: var(--border-neutral-medium);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.trigger[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Swatch (small color preview in trigger) ─────────────────────────── */
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-4);
+  border: 1px solid var(--border-neutral-light);
+  flex-shrink: 0;
+}
+
+.hexText {
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  text-transform: uppercase;
+}
+
+/* ── Popover ─────────────────────────────────────────────────────────── */
+.popover {
+  width: 240px;
+  padding: 12px;
+  background: var(--background-common-surface);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  outline: none;
+}
+
+.popover[data-entering] {
+  animation: popoverIn 150ms ease-out;
+}
+
+.popover[data-exiting] {
+  animation: popoverOut 100ms ease-in;
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popoverOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ── Color Area ──────────────────────────────────────────────────────── */
+.colorArea {
+  width: 100%;
+  height: 140px;
+  border-radius: var(--radius-8);
+  outline: none;
+}
+
+.colorAreaThumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Hue Slider ──────────────────────────────────────────────────────── */
+.hueSlider {
+  width: 100%;
+  height: 12px;
+  margin-top: 8px;
+  outline: none;
+}
+
+.hueTrack {
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.hueThumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+  top: 50%;
+}
+
+/* ── Hex Input ───────────────────────────────────────────────────────── */
+.hexInput {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.hexLabel {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+.hexField {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-6);
+  font: var(--t12-regular);
+  color: var(--content-neutral-strong);
+  background: var(--background-common-surface);
+  outline: none;
+  text-transform: uppercase;
+}
+
+.hexField:focus {
+  border-color: var(--border-primary-default);
+}
+
+/* ── Presets ──────────────────────────────────────────────────────────── */
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-neutral-light);
+}
+
+.presetSwatch {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-4);
+  border: 1px solid var(--border-neutral-light);
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  transition: transform 100ms ease;
+}
+
+.presetSwatch:hover {
+  transform: scale(1.15);
+}
+
+.presetSwatch:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.presetSwatchActive {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 1px;
+}
+
+/* ── Eyedropper (opt-in via showEyedropper) ───────────────────────────── */
+.eyedropper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 8px;
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+  outline: none;
+}
+
+.eyedropper:hover {
+  background: var(--background-neutral-light);
+}
+
+.eyedropper:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* ── Preset grid heading (opt-in via swatchLabel) ─────────────────────── */
+.swatchLabel {
+  display: block;
+  margin-top: 8px;
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Fixed-column preset grid (opt-in via swatchColumns) ──────────────── */
+/* Overrides .presets' wrapping flow only when the modifier is applied, so
+   callers that omit swatchColumns keep the default layout untouched.     */
+.presetsGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--preset-columns, 8), 20px);
+  gap: 8px;
+  /* The swatchLabel already provides the separation, so drop the rule the
+     default wrapping layout uses to divide itself from the hex field. */
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}

@@ -1,0 +1,49 @@
+.card[data-rac] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--padding-and-gap-16);
+  width: 100%;
+  font: inherit;
+}
+
+.card[data-rac][data-disabled] {
+  cursor: default;
+  opacity: 1;
+}
+
+.content {
+  display: contents;
+}
+
+.card[data-rac] .box {
+  position: absolute;
+  top: var(--padding-and-gap-8);
+  right: var(--padding-and-gap-8);
+  z-index: 2;
+  border-width: 2px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.card[data-rac][data-hovered] .box,
+.card[data-rac][data-selected] .box,
+.card[data-rac][data-focus-visible] .box {
+  opacity: 1;
+}
+
+.card[data-rac][data-disabled] .box {
+  display: none;
+}
+
+.overlay {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.card[data-rac][data-hovered] .overlay,
+.card[data-rac][data-selected] .overlay,
+.card[data-rac][data-focus-visible] .overlay {
+  opacity: 1;
+}

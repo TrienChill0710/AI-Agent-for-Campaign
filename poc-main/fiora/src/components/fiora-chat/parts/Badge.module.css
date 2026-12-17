@@ -1,0 +1,21 @@
+.root {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: var(--padding-and-gap-2) var(--padding-and-gap-8);
+  border-radius: var(--radius-9999);
+  background: var(--background-neutral-light);
+  color: var(--content-neutral-medium);
+  font: var(--t12-medium);
+  white-space: nowrap;
+}
+
+.root[data-tone="warning"] {
+  background: var(--background-warning-subtle);
+  color: var(--content-warning-strong);
+}
+
+.root[data-tone="danger"] {
+  background: var(--background-danger-subtle);
+  color: var(--content-danger-strong);
+}

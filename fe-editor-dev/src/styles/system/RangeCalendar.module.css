@@ -1,0 +1,155 @@
+/* ── RangeCalendar ──────────────────────────────────────────────────── */
+/* Same base tokens as Calendar, plus range selection states            */
+
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  padding: var(--padding-and-gap-16);
+  background: var(--background-common-surface);
+  border-radius: var(--radius-12);
+  border: 1px solid var(--border-neutral-light);
+  width: fit-content;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-8);
+}
+
+.heading {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+  flex: 1;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Grid ── */
+.grid {
+  border-spacing: 0;
+}
+
+/* ── Header cells (weekday) ── */
+.headerCell {
+  font: var(--t12-medium);
+  color: var(--content-neutral-light);
+  text-align: center;
+  padding: 0 0 var(--padding-and-gap-8);
+  width: 36px;
+}
+
+/* ── Date cells ── */
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-9999);
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 100ms ease,
+    color 100ms ease;
+  position: relative;
+}
+
+/* Hover */
+.cell[data-hovered] {
+  background: var(--background-neutral-subtle);
+}
+
+/* Today */
+.cell[data-type="today"] {
+  font: var(--t14-semibold);
+  color: var(--content-primary-default);
+}
+
+/* ── Range selection ── */
+
+/* Band background on td for continuous highlight */
+td:has(> .cell[data-selected]) {
+  background: var(--background-primary-subtle);
+}
+
+/* Round left side at row start */
+td:first-child:has(> .cell[data-selected]) {
+  border-top-left-radius: var(--radius-9999);
+  border-bottom-left-radius: var(--radius-9999);
+}
+
+/* Round right side at row end */
+td:last-child:has(> .cell[data-selected]) {
+  border-top-right-radius: var(--radius-9999);
+  border-bottom-right-radius: var(--radius-9999);
+}
+
+/* Round at selection start */
+td:has(> .cell[data-selection-start]) {
+  border-top-left-radius: var(--radius-9999);
+  border-bottom-left-radius: var(--radius-9999);
+}
+
+/* Round at selection end */
+td:has(> .cell[data-selection-end]) {
+  border-top-right-radius: var(--radius-9999);
+  border-bottom-right-radius: var(--radius-9999);
+}
+
+/* Single day — no band */
+td:has(> .cell[data-selection-start][data-selection-end]) {
+  background: transparent;
+}
+
+/* Selection start circle */
+.cell[data-selection-start] {
+  background: var(--background-primary-default);
+  color: var(--content-others-inverse);
+  font: var(--t14-semibold);
+  border-radius: var(--radius-9999);
+}
+
+/* Selection end circle */
+.cell[data-selection-end] {
+  background: var(--background-primary-default);
+  color: var(--content-others-inverse);
+  font: var(--t14-semibold);
+  border-radius: var(--radius-9999);
+}
+
+/* In-range text */
+.cell[data-selected]:not([data-selection-start]):not([data-selection-end]) {
+  color: var(--content-primary-default);
+  background: transparent;
+}
+
+/* Focus visible */
+.cell[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* Outside month */
+.cell[data-outside-month] {
+  color: var(--content-neutral-light);
+  opacity: 0.5;
+}
+
+/* Disabled */
+.cell[data-disabled],
+.cell[data-unavailable] {
+  color: var(--content-neutral-light);
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Pressed */
+.cell[data-pressed] {
+  transform: scale(0.92);
+}

@@ -1,0 +1,23 @@
+.root {
+  display: grid;
+  gap: var(--padding-and-gap-4);
+  padding: var(--padding-and-gap-16);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+}
+
+.title {
+  font: var(--t14-medium);
+  color: var(--content-neutral-strong);
+}
+
+.body {
+  margin: 0;
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+.actions {
+  margin-top: var(--padding-and-gap-12);
+}

@@ -1,0 +1,30 @@
+{
+  "name": "fiora-review",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run --environment jsdom"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-aria-components": "1.16.0",
+    "lucide-react": "0.577.0",
+    "motion": "12.38.0",
+    "sonner": "2.0.7",
+    "zustand": "5.0.12"
+  },
+  "devDependencies": {
+    "postcss": "8.5.8",
+    "tailwindcss": "4.2.2",
+    "@tailwindcss/postcss": "4.2.2",
+    "typescript": "5.9.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "vitest": "3.2.6",
+    "vite": "8.3.5",
+    "jsdom": "29.1.1"
+  }
+}

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create option sets</title>
+<style>
+  :root {
+    --bg-canvas:#f7f8f9; --bg-surface:#fff; --bg-neutral-light:#f4f4f5; --bg-primary:#eb2f96; --bg-primary-subtle:#fdeaf4;
+    --bd-light:#e4e4e7; --bd-medium:#d4d4d8; --bd-primary:#eb2f96;
+    --c-strong:#18181b; --c-medium:#52525b; --c-primary:#eb2f96; --c-disable:#a1a1aa;
+    --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--font);background:var(--bg-canvas);color:var(--c-strong);min-width:1440px;min-height:1024px;overflow:hidden}
+  img{display:block}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .stage{position:relative;width:100%;height:100vh;min-height:1024px;display:flex;flex-direction:column}
+
+  /* ---------- background page (Campaign #1) ---------- */
+  .topnav{display:flex;align-items:center;gap:12px;padding:16px 16px 16px 8px}
+  .topnav .left{flex:1;display:flex;align-items:center;gap:8px}
+  .icon-btn36{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+  .page-title{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-1px;padding-bottom:4px}
+  .topnav .right{display:flex;gap:12px}
+  .btn{display:flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:12px;font-size:14px;line-height:20px;font-weight:700}
+  .btn.outline{background:var(--bg-surface);border:1px solid var(--bd-light)}
+  .btn.disabled{background:var(--bd-medium);color:var(--c-disable)}
+  .page-wrap{flex:1;display:flex;gap:16px;padding:16px;min-height:0}
+  .sidebar{width:322px;height:920px;background:#fff;border:1px solid var(--bd-light);border-radius:16px;padding:24px 16px;position:relative;flex:none}
+  .steps{display:flex;flex-direction:column;gap:32px;position:relative}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step .ico{width:28px;height:28px;flex:none}
+  .step .ico.ring{border:1px solid var(--bd-primary);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .step .ico.ring img{width:14px;height:14px}
+  .step .right{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+  .step .label{font-size:12px;line-height:16px;font-weight:500;color:var(--c-medium)}
+  .step .name{font-size:14px;line-height:20px;font-weight:600;margin-top:4px}
+  .step .start{align-self:flex-start;background:var(--bg-primary);color:#fff;border-radius:12px;padding:8px 12px;font-size:12px;line-height:16px;font-weight:700}
+  .step .card{border:1px solid var(--bd-light);border-radius:8px;padding:12px;display:flex;gap:8px;align-items:center;background:#fff}
+  .step .card .thumb{width:32px;height:32px;border:.667px solid var(--bd-light);border-radius:4.571px;overflow:hidden;flex:none}
+  .step .card .thumb img{width:100%;height:100%;object-fit:cover}
+  .step .card .txt{flex:1;font-size:12px;line-height:16px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .step .card .edit{font-size:12px;line-height:16px;font-weight:500;color:var(--c-primary);padding:2px}
+  .divider{position:absolute;left:14px;width:1px}
+  .divider img{width:1px;height:100%}
+  .preview-col{flex:1;min-width:0;padding:0 48px}
+  .preview-col .hint{font-size:12px;line-height:16px;font-weight:500;color:var(--c-medium);margin-bottom:16px}
+  .preview-col .wrap{display:flex;gap:24px}
+  .sk{background:#e9ebef;border-radius:16px;position:relative}
+  .sk .glyph{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .sk-main{aspect-ratio:1;width:100%}
+  .sk-row{display:flex;gap:12px;margin-top:12px}
+  .sk-row .sk{flex:1;aspect-ratio:1}
+  .img-col{flex:1;min-width:0}
+  .opt-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;height:591px}
+  .bar{background:#e9ebef;border-radius:4px}
+
+  /* ---------- overlay + modal ---------- */
+  .overlay{position:absolute;inset:0;background:#0000001a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:24px;display:flex;flex-direction:column}
+  .modal{flex:1;min-height:0;background:var(--bg-canvas);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .modal-top{display:flex;align-items:center;justify-content:space-between;padding:16px;flex:none}
+  .modal-top .l{flex:1}
+  .modal-top .r{flex:1;display:flex;justify-content:flex-end}
+  .modal-title{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.96px;color:#11181c;white-space:nowrap}
+  .tabs{display:flex;gap:8px;padding:4px;background:var(--bg-neutral-light);border:1px solid var(--bd-light);border-radius:12px}
+  .tab{height:24px;padding:4px 12px;border-radius:8px;font-size:12px;line-height:16px;font-weight:500;color:var(--c-medium);white-space:nowrap}
+  .tab[aria-selected="true"]{background:#fff;color:var(--c-strong)}
+  .close{width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+  .close img{width:24px;height:24px}
+  .modal-body{flex:1;min-height:0;padding:0 16px 16px}
+  .body-wrap{display:flex;gap:16px;height:100%}
+
+  .manage{width:464px;flex:none;height:100%;background:#fff;border:1px solid var(--bd-light);border-radius:12px;display:flex;overflow:hidden}
+  .menu{display:flex;flex-direction:column;gap:16px;padding:16px 12px;border-right:1px solid var(--bd-light);background:#fff}
+  .menu-item{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:12px;font-weight:500;color:var(--c-medium)}
+  .menu-item .ic{padding:10px;border-radius:12px;display:flex}
+  .menu-item .ic img{width:20px;height:20px}
+  .menu-item[aria-selected="true"]{color:var(--c-primary)}
+  .menu-item[aria-selected="true"] .ic{background:var(--bg-primary-subtle)}
+  .menu-item .lbl{min-width:100%;text-align:center}
+  .right-panel{flex:1;min-width:0;display:flex;flex-direction:column}
+  .rp-header{display:flex;align-items:center;gap:8px;padding:16px 12px 16px 16px;border-bottom:1px solid var(--bd-light)}
+  .rp-header h2{flex:1;font-size:14px;line-height:20px;font-weight:600;color:var(--c-medium)}
+  .rp-header .sbtn{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+  .rp-header .sbtn img{width:16px;height:16px}
+  .multi{height:56px;padding:16px;display:flex;align-items:center}
+  .multi .left{display:flex;align-items:center;gap:8px}
+  .checkbox{width:18px;height:18px;border:1.5px solid var(--bd-medium);border-radius:6px;background:#fff;padding:0;flex:none}
+  .checkbox[aria-checked="true"]{background:var(--bg-primary);border-color:var(--bg-primary)}
+  .multi .t{font-size:12px;line-height:16px;font-weight:600;color:var(--c-medium);white-space:nowrap}
+  .multi .chev{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+  .multi .chev img{width:16px;height:16px}
+  .option-wrap{padding:0 16px 16px}
+  .layer{width:100%;display:flex;align-items:center;gap:10px;padding:12px;background:#fff;border:1px solid var(--bd-light);border-radius:8px;text-align:left}
+  .layer[aria-pressed="true"]{border-color:var(--bd-primary)}
+  .layer .th{width:24px;height:24px;border:1px solid var(--bd-light);border-radius:4px;overflow:hidden;flex:none;background:var(--bg-neutral-light)}
+  .layer .nm{flex:1;min-width:0;font-size:12px;line-height:16px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .layout{flex:1;min-width:0;max-width:880px;height:100%;background:var(--bg-neutral-light);border:1px solid var(--bd-light);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .page-content{flex:1;background:#fff;padding:16px;display:flex;gap:16px;align-items:flex-start;min-height:0}
+  .puzzle{width:358px;height:358px;flex:none;position:relative;overflow:hidden;border:.716px solid var(--bd-light);border-radius:8.592px}
+  .puzzle .bg{position:absolute;inset:-.72px;width:calc(100% + 1.44px);height:calc(100% + 1.44px);object-fit:cover;border-radius:8.592px}
+  .grid{position:absolute;left:-.72px;top:-.72px;width:358px;height:358px;overflow:hidden}
+  .grid .hl{position:absolute;left:86.41px;top:144.98px;width:185.176px;height:148.034px;display:flex;align-items:center;justify-content:center}
+  .grid .hl i{display:block;width:217.722px;height:20px;border-radius:10px;background:#e7be88;border:1px solid #d6ab76;transform:rotate(37.37deg);flex:none}
+  .grid .ch{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-family:'Roboto Condensed','Arial Narrow',Roboto,sans-serif;font-weight:700;font-size:15px;line-height:18px;color:#201c19;text-align:center}
+  .grid .ch.on{color:#fffdf6}
+  .puzzle .word{position:absolute;left:178.28px;top:3.28px;width:326px;transform:translateX(-50%);text-align:center;font-family:'Italianno','Snell Roundhand','Apple Chancery',cursive;font-size:59px;line-height:85.92px;color:var(--c-strong)}
+
+  .chip-input{width:470px;flex:none;height:100%;padding:12px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:text}
+  .chip-input .lab{font-size:12px;line-height:16px;font-weight:500;color:var(--c-medium);white-space:nowrap}
+  .field{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:40px;padding:12px;background:#fff;border:1px solid var(--bd-light);border-radius:8px;width:100%}
+  .field:focus-within{border-color:var(--bd-primary)}
+  .field input{flex:1;min-width:67px;border:0;outline:0;background:transparent;font:400 12px/16px var(--font);color:var(--c-strong)}
+  .field input::placeholder{color:var(--c-medium)}
+  .chip{display:inline-flex;align-items:center;gap:4px;padding:0 4px 0 8px;height:20px;border-radius:6px;background:var(--bg-neutral-light);border:1px solid var(--bd-light);font-size:12px;line-height:16px;font-weight:500}
+  .chip button{width:14px;height:14px;line-height:12px;color:var(--c-medium);font-size:14px}
+  [hidden]{display:none!important}
+  .buyer{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c-medium);font-size:14px;font-weight:500}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- Background page -->
+  <div class="topnav" aria-hidden="true">
+    <div class="left">
+      <div class="icon-btn36"><img src="assets/chevron-left.svg" width="20" height="20" alt="" /></div>
+      <div class="page-title">Campaign #1</div>
+    </div>
+    <div class="right">
+      <div class="btn outline">Save as draft</div>
+      <div class="btn disabled">Publish campaign</div>
+    </div>
+  </div>
+  <div class="page-wrap" aria-hidden="true">
+    <aside class="sidebar">
+      <div class="steps">
+        <div class="step">
+          <img class="ico" src="assets/circle-check.svg" alt="" />
+          <div class="right">
+            <div><div class="label">Step 1</div><div class="name">Add artwork</div></div>
+            <div class="card"><div class="thumb"><img src="assets/thumb-2.png" alt="" /></div><div class="txt">Hoàng Anh ngửa dái</div><div class="edit">Edit</div></div>
+          </div>
+        </div>
+        <div class="step">
+          <img class="ico" src="assets/circle-check-2.svg" alt="" />
+          <div class="right">
+            <div><div class="label">Step 2</div><div class="name">Link Shopify product</div></div>
+            <div class="card"><div class="thumb"><img src="assets/thumb-2.png" alt="" /></div><div class="txt">Hoàng Anh ngửa dái</div><div class="edit">Edit</div></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="ico ring"><img src="assets/list-checks.svg" alt="" /></div>
+          <div class="right">
+            <div><div class="label">Step 3</div><div class="name">Setup option sets</div></div>
+            <div class="start">Start</div>
+          </div>
+        </div>
+        <div class="divider" style="top:32px;height:108px"><img src="assets/divider-2.svg" alt="" /></div>
+        <div class="divider" style="top:176px;height:96px"><img src="assets/divider-1.svg" alt="" /></div>
+      </div>
+    </aside>
+    <section class="preview-col">
+      <div class="hint">Preview Your Campaign</div>
+      <div class="wrap">
+        <div class="img-col">
+          <div class="sk sk-main"><img class="glyph" src="assets/skeleton-1.svg" alt="" /></div>
+          <div class="sk-row">
+            <div class="sk"><img class="glyph" src="assets/skeleton-2.svg" alt="" /></div>
+            <div class="sk"><img class="glyph" src="assets/skeleton-2.svg" alt="" /></div>
+            <div class="sk"><img class="glyph" src="assets/skeleton-2.svg" alt="" /></div>
+            <div class="sk"><img class="glyph" src="assets/skeleton-2.svg" alt="" /></div>
+          </div>
+        </div>
+        <div class="opt-col">
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <div style="display:flex;flex-direction:column;gap:11px"><div class="bar" style="height:24px"></div><div class="bar" style="height:24px;width:313px"></div></div>
+            <div style="display:flex;flex-direction:column;gap:24px;width:192px">
+              <div class="bar" style="height:20px"></div><div class="bar" style="height:16px;width:128px"></div><div class="bar" style="height:16px;width:80px"></div>
+              <div style="display:flex;gap:12px"><div class="bar" style="width:48px;height:48px;border-radius:50%"></div><div class="bar" style="width:48px;height:48px;border-radius:50%"></div><div class="bar" style="width:48px;height:48px;border-radius:50%"></div></div>
+            </div>
+          </div>
+          <div class="bar" style="height:56px;border-radius:10px"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Overlay + modal -->
+  <div class="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+      <div class="modal-top">
+        <div class="l"><h1 class="modal-title" id="mt">Create option sets</h1></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tab-setup" aria-selected="true">Setup</button>
+          <button class="tab" role="tab" id="tab-buyer" aria-selected="false">Preview as buyer</button>
+        </div>
+        <div class="r"><button class="close" aria-label="Close"><img src="assets/x.svg" alt="" /></button></div>
+      </div>
+      <div class="modal-body">
+        <div class="body-wrap">
+          <aside class="manage">
+            <nav class="menu">
+              <button class="menu-item" aria-selected="true"><span class="ic"><img src="assets/layers-2-active.svg" alt="" /></span><span class="lbl">Option</span></button>
+              <button class="menu-item" aria-selected="false"><span class="ic"><img src="assets/circle-plus.svg" alt="" /></span><span class="lbl">Add</span></button>
+            </nav>
+            <div class="right-panel">
+              <div class="rp-header"><h2>Option</h2><button class="sbtn" aria-label="Search"><img src="assets/search.svg" alt="" /></button></div>
+              <div class="multi">
+                <div class="left">
+                  <button class="checkbox" role="checkbox" aria-checked="false" aria-label="Select all"></button>
+                  <span class="t">1 added</span>
+                  <button class="chev" aria-label="Expand"><img src="assets/chevron-down.svg" alt="" /></button>
+                </div>
+              </div>
+              <div class="option-wrap">
+                <button class="layer" aria-pressed="true"><span class="th"><img src="assets/thumb-1.png" width="24" height="24" alt="" style="width:100%;height:100%;object-fit:cover" /></span><span class="nm">Enter Words for Puzzle</span></button>
+              </div>
+            </div>
+          </aside>
+
+          <main class="layout" id="view-setup">
+            <div class="page-content">
+              <div class="puzzle" id="puzzle">
+                <img class="bg" src="assets/wordsearch-bg.png" alt="" />
+                <div class="grid" id="grid"><div class="hl"><i></i></div></div>
+                <p class="word">Family</p>
+              </div>
+              <label class="chip-input" for="words">
+                <span class="lab">Enter Words for Puzzle</span>
+                <span class="field" id="field"><input id="words" type="text" placeholder="Placeholder" autocomplete="off" /></span>
+              </label>
+            </div>
+          </main>
+          <main class="layout" id="view-buyer" hidden>
+            <div class="buyer">Preview as buyer</div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Puzzle grid (8 × 11) — x = 69 + 31.43·col, y = 87 + 24·row
+  const rows = ['EEMSEERR','GKDBIZAY','OOPJCSTB','SMEVZBWA','UOAEUIXM','PPHIUQPI','NWPPNNAI','XBDNBOJS','MNYTZQOG','DDKLYRHL','KCBCHFCI'];
+  const on = new Set(['3,1','4,2','5,3','6,4','7,5','8,6']);
+  const grid = document.getElementById('grid');
+  rows.forEach((r, y) => [...r].forEach((c, x) => {
+    const d = document.createElement('div');
+    d.className = 'ch' + (on.has(y + ',' + (x)) || on.has(y + ',' + x) ? '' : '');
+    d.textContent = c;
+    d.style.left = (69 + 31.43 * x).toFixed(2) + 'px';
+    d.style.top = (87 + 24 * y) + 'px';
+    grid.appendChild(d);
+  }));
+  // Letters under the highlighted word are light (row,col)
+  [[3,1],[4,2],[5,3],[6,4],[7,5],[8,6]].forEach(([y,x]) => {
+    grid.children[1 + y * 8 + x].classList.add('on');
+  });
+
+  // Tabs
+  const tabs = {setup: document.getElementById('tab-setup'), buyer: document.getElementById('tab-buyer')};
+  const views = {setup: document.getElementById('view-setup'), buyer: document.getElementById('view-buyer')};
+  Object.keys(tabs).forEach(k => tabs[k].addEventListener('click', () => {
+    Object.keys(tabs).forEach(j => { tabs[j].setAttribute('aria-selected', j === k); views[j].hidden = j !== k; });
+  }));
+
+  // Side menu + checkbox
+  document.querySelectorAll('.menu-item').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.menu-item').forEach(x => x.setAttribute('aria-selected', x === b));
+  }));
+  const cb = document.querySelector('.checkbox');
+  cb.addEventListener('click', () => cb.setAttribute('aria-checked', cb.getAttribute('aria-checked') !== 'true'));
+
+  // Text chip input: Enter commits a chip, keeps focus; Backspace on empty removes last
+  const field = document.getElementById('field'), input = document.getElementById('words');
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && input.value.trim()) {
+      e.preventDefault();
+      const chip = document.createElement('span'); chip.className = 'chip';
+      chip.append(input.value.trim());
+      const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove'); x.textContent = '×';
+      x.addEventListener('click', ev => { ev.preventDefault(); chip.remove(); input.focus(); });
+      chip.append(x); field.insertBefore(chip, input); input.value = '';
+      input.placeholder = '';
+    } else if (e.key === 'Backspace' && !input.value && field.querySelector('.chip')) {
+      field.querySelectorAll('.chip')[field.querySelectorAll('.chip').length - 1].remove();
+    }
+  });
+</script>
+</body>
+</html>

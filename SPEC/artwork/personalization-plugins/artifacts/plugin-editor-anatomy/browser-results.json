@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Cả chín component có giải thích tại preview; không còn nội dung mô tả bên dưới",
+    "status": "passed"
+  },
+  {
+    "name": "Component không tham gia vẫn bấm đọc được, không giả vờ đang chạy; Escape đóng",
+    "status": "passed"
+  },
+  {
+    "name": "Mặt Editor theo FE: Personalize ẩn rail, hiện Back to design và Buyer preview",
+    "status": "passed"
+  },
+  {
+    "name": "Preview ban đầu không mượn ảnh thiết kế, Artwork vẫn có Tóc",
+    "status": "passed"
+  },
+  {
+    "name": "Tick nguồn thứ hai đổi cấu hình, giữ ảnh thiết kế; hai nguồn chưa tự chọn bộ sưu tập",
+    "status": "passed"
+  },
+  {
+    "name": "Chọn ảnh ở Buyer preview chỉ đổi vùng thử riêng",
+    "status": "passed"
+  },
+  {
+    "name": "Artwork và preview dùng cùng bố trí từ model, không căn ảnh tùy ý",
+    "status": "passed"
+  },
+  {
+    "name": "Bỏ nguồn xóa ảnh không hợp lệ; thêm lại không tự khôi phục",
+    "status": "passed"
+  },
+  {
+    "name": "Đổi collection giữ đúng mã ảnh dùng chung",
+    "status": "passed"
+  },
+  {
+    "name": "Nút mắt xem nguồn đúng dữ liệu, đóng không thay cấu hình",
+    "status": "passed"
+  },
+  {
+    "name": "Bật lại xóa nguồn, cho lưu draft invalid, giữ ảnh thiết kế và không có modal lỗi",
+    "status": "passed"
+  },
+  {
+    "name": "Design vẫn giữ ảnh host khi draft Plugin invalid",
+    "status": "passed"
+  },
+  {
+    "name": "Bổ sung collection chuyển bản nháp sang valid",
+    "status": "passed"
+  },
+  {
+    "name": "Opacity cập nhật một lần qua MakeIt, không nằm trong Plugin candidate",
+    "status": "passed"
+  },
+  {
+    "name": "Slider giữ focus qua render lại và dùng được bàn phím",
+    "status": "passed"
+  },
+  {
+    "name": "Undo chỉ khôi phục dữ liệu, không đổi tab",
+    "status": "passed"
+  },
+  {
+    "name": "Save chỉ giữ phiên mẫu; xem tab không làm dirty giả",
+    "status": "passed"
+  },
+  {
+    "name": "Click nền bỏ chọn, chọn lại đọc cấu hình cũ, không tạo revision",
+    "status": "passed"
+  },
+  {
+    "name": "Đóng Image presets không đóng property panel hay bỏ chọn ảnh",
+    "status": "passed"
+  },
+  {
+    "name": "Nguồn denied giữ last valid; thử lại không tự thêm nguồn",
+    "status": "passed"
+  },
+  {
+    "name": "Đầu nối chạm component thật · light · tách 0%",
+    "status": "passed"
+  },
+  {
+    "name": "Đầu nối chạm component thật · light · tách 50%",
+    "status": "passed"
+  },
+  {
+    "name": "Đầu nối chạm component thật · light · tách 100%",
+    "status": "passed"
+  },
+  {
+    "name": "Đầu nối chạm component thật · dark · tách 0%",
+    "status": "passed"
+  },
+  {
+    "name": "Đầu nối chạm component thật · dark · tách 50%",
+    "status": "passed"
+  },
+  {
+    "name": "Đầu nối chạm component thật · dark · tách 100%",
+    "status": "passed"
+  },
+  {
+    "name": "Hover và inspect node không thay dữ liệu",
+    "status": "passed"
+  },
+  {
+    "name": "Desktop không tràn ngang ở trạng thái khép",
+    "status": "passed"
+  },
+  {
+    "name": "Bàn phím điều khiển độ tách lớp",
+    "status": "passed"
+  },
+  {
+    "name": "390px giữ chữ và panel đọc được, tick nguồn và thử buyer thật, không cuộn ngang",
+    "status": "passed"
+  },
+  {
+    "name": "390px bấm component đọc tại preview, cửa sổ trong viewport và đóng được",
+    "status": "passed"
+  },
+  {
+    "name": "Hướng dẫn chạy và tạm dừng, không sửa dữ liệu nghiệp vụ",
+    "status": "passed"
+  },
+  {
+    "name": "Dừng hướng dẫn và idle pulse khi hình ra khỏi viewport",
+    "status": "passed"
+  },
+  {
+    "name": "Khoảng cách Z giữa các tấm luôn lớn hơn bề dày trong toàn bộ chuyển động",
+    "status": "passed"
+  },
+  {
+    "name": "Ảnh rà soát panel ở 4× trong hai theme",
+    "status": "passed"
+  },
+  {
+    "name": "Không có lỗi JavaScript trong luồng tích hợp",
+    "status": "passed"
+  }
+]

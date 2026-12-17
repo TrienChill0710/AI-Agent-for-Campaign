@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "items": {
+    "038d2a5e-c976-5a19-a667-452fb1dfc6c9": {
+      "created": [
+        1780672540,
+        1795920928156
+      ],
+      "modified": [
+        1794196740,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "store-setup/storage-management/product-spec.md",
+        1795920928156
+      ]
+    },
+    "ec66e944-45cc-5db4-a4b6-9d5230f77e09": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "aH",
+        1795920928412
+      ],
+      "path": [
+        "mockup/flows-and-analysis/ANALYSIS-leave-page-popup.md",
+        1795920928156
+      ]
+    },
+    "f509c706-cc33-5ec7-b5fb-383e892a8b08": {
+      "created": [
+        1793639713,
+        1795920928156
+      ],
+      "modified": [
+        1794207444,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "artwork/ai-assisted-setup/product-spec.md",
+        1795920928156
+      ]
+    }
+  }
+}

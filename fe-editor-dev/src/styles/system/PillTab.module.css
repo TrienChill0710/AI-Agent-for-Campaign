@@ -1,0 +1,75 @@
+/* ── PillTab ─────────────────────────────────────────────────────────── */
+/* Specs: Figma 131:69607 — all values from verified tokens              */
+
+.tabList {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--padding-and-gap-8);
+  outline: none;
+}
+
+/* ── Base tab ── */
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-16);
+  transition:
+    border-color 100ms ease,
+    background-color 100ms ease,
+    color 100ms ease;
+}
+
+.tab .label {
+  color: var(--content-neutral-medium);
+}
+
+/* ── Sizes ── */
+.medium {
+  height: 36px;
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-16);
+}
+
+.medium .label {
+  font: var(--t14-semibold);
+}
+
+.small {
+  height: 32px;
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-12);
+}
+
+.small .label {
+  font: var(--t12-semibold);
+}
+
+/* ── Hover ── */
+.tab[data-hovered] {
+  border-color: var(--border-primary-light-hover);
+}
+
+.tab[data-hovered] .label {
+  color: var(--content-primary-default);
+}
+
+/* ── Active / Selected ── */
+.tab[data-selected] {
+  background-color: var(--background-primary-subtle);
+  border-color: var(--border-primary-selected);
+}
+
+.tab[data-selected] .label {
+  color: var(--content-primary-default);
+}
+
+/* ── Focus visible ── */
+.tab[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}

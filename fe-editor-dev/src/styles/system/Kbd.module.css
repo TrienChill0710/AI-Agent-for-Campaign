@@ -1,0 +1,35 @@
+/* ── Kbd ────────────────────────────────────────────────────────────── */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+  background: var(--background-neutral-subtle);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-6);
+  padding: var(--padding-and-gap-2) var(--padding-and-gap-4);
+  white-space: nowrap;
+  vertical-align: baseline;
+  box-shadow: 0 1px 0 var(--border-neutral-light);
+}
+
+/* ── Key symbol ── */
+.key {
+  font: var(--t12-regular);
+  color: var(--content-neutral-strong);
+  min-width: 12px;
+  text-align: center;
+}
+
+/* ── Content label ── */
+.content {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+/* Separator between keys */
+.key + .key::before {
+  content: " ";
+}

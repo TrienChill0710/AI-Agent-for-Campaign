@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "items": {
+    "18a338b4-9a68-51fc-8d5e-8466d0cd5e97": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a4",
+        1795920928412
+      ],
+      "path": [
+        "mockup/flows-and-analysis/ANALYSIS-create-new-mockup.md",
+        1795920928156
+      ]
+    },
+    "7e0b2777-7e2b-5255-9c79-b47ab3bd6524": {
+      "created": [
+        1795059553,
+        1795920928156
+      ],
+      "modified": [
+        1795076978,
+        1795920928156
+      ],
+      "order": [
+        "a5",
+        1795920928412
+      ],
+      "path": [
+        "campaign/scenario/working-notes.md",
+        1795920928156
+      ]
+    },
+    "b80f06e1-f421-5e2e-9f73-cc98359520cc": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a7",
+        1795920928412
+      ],
+      "path": [
+        "artwork/elements/vector/",
+        1796483034405
+      ]
+    },
+    "ffa2820d-aa46-5866-9d2a-c0f6df2ebbaf": {
+      "created": [
+        1789462839,
+        1796483034405
+      ],
+      "modified": [
+        1794197305,
+        1796483034405
+      ],
+      "order": [
+        "a1",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/image/research/meta-filtered-image/research/RESEARCH-meta-filtered-image-competitor.md",
+        1796483034405
+      ]
+    }
+  }
+}

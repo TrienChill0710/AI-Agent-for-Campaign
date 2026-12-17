@@ -1,0 +1,404 @@
+/* utilities.css
+ * Extra design tokens + `@utility` classes for one-off / legacy patterns that
+ * aren't covered by the auto-generated tokens.css.
+ *
+ * Use these instead of Tailwind arbitrary brackets (which the design hook
+ * blocks). Reference with the Tailwind v4 `prefix-(--token)` shortcut:
+ *
+ *   w-(--width-sidebar-default)        // 240px
+ *   min-h-(--min-height-psd-dropzone)  // 440px
+ *   tracking-(--tracking-display-tight)
+ *
+ * Or apply the `@utility` class directly:
+ *
+ *   <pre class="doc-code-block">…</pre>
+ *   <span class="writing-mode-vertical">…</span>
+ */
+
+:root {
+  /* ── Legacy fixed widths (not on the spacing scale) ── */
+  --width-sidebar-default: 240px;
+  --width-ai-chat-bar: 550px;
+  --width-search-dropdown: 383px;
+  --width-property-panel: 260px;
+  --width-move-folder-panel: 333px;
+  --width-tag-dropdown: 304px;
+  --width-tag-dropdown-offset: calc(100% + 24px);
+  --width-mask-modal-min: 372px;
+  --width-search-field: 328px;
+  --width-sort-select-min: 114px;
+  --width-filter-select-min: 97px;
+  --width-import-psd-modal: 550px;
+  --width-import-psd-content: 450px;
+  --width-illustration-148: 148px;
+  --width-page-title-600: 600px;
+  --width-search-banner-390: 390px;
+  --width-table-col-120: 120px;
+  --width-table-col-200: 200px;
+  --width-table-col-428: 428px;
+  --width-option-card: 180px;
+  --width-clipart-tile: 136px;
+  --width-folder-thumb-aspect: 43px;
+  --width-w-h-input: 94px;
+  --width-layer-item: 228px;
+  --width-print-area-preview: 200px;
+  --width-mask-shape-card: 110px;
+  --width-left-rail-tile: 62px;
+  --width-tag-input-min: 60px;
+  --width-edit-input-min: 30px;
+  --width-system-px: 300px;
+  --width-aside-264: 264px;
+  --width-sidebar-pc: 260px;
+  --width-logo-90: 90px;
+  --width-library-card: 100px;
+  --width-skeleton-70: 70%;
+  --width-unit-label: 72px;
+  --width-tutorial-popover: 302px;
+  --width-transform-btn: 63px;
+  --width-filter-dropdown-min: 180px;
+  --width-menu-320: 320px;
+  --width-61-percent: 61%;
+  --width-home-workflow-frame: 1132px;
+  --width-home-content: 1180px;
+  --width-home-hero-title: 506px;
+
+  /* ── Legacy fixed heights ── */
+  --height-search-dropdown-max: 480px;
+  --height-option-card: 88px;
+  --height-folder-thumb: 43px;
+  --height-mask-preview: 191px;
+  --height-left-rail-tile: 54px;
+  --height-mask-shape-card: 110px;
+  --height-status-list: 152px;
+  --height-canvas-header: 72px;
+  --height-tutorial-preview: 162px;
+  --min-height-folder-row: 82px;
+  --min-height-psd-dropzone: 440px;
+  --max-height-status-modal: 250px;
+  --max-height-order-modal: 70vh;
+  --max-width-transform-modal: 300px;
+
+  /* ── Legacy spacing / padding ── */
+  --padding-15: 15px;
+  --padding-11: 11px;
+  --padding-7: 7px;
+  --margin-3: 3px;
+
+  /* ── Typography sizes outside the standard t-scale ── */
+  --font-size-8: 8px;
+  --font-size-10: 10px;
+  --font-size-11: 11px;
+  --font-size-13: 13px;
+  --font-size-15: 15px;
+  --font-size-32-h1: 32px;
+  --font-height-12-h1: 12px;
+  --font-height-22: 22px;
+  --font-height-28-code: 28px;
+  --font-height-40-h1: 40px;
+
+  /* ── Legacy tracking / radii ── */
+  --tracking-display-tight: -1px;
+  --tracking-button-025: 0.25px;
+  --tracking-button-056: -0.56px;
+  --tracking-h1-128: -1.28px;
+  --tracking-subtitle-neg-4: -0.04em;
+  --radius-9: 9px;
+  --radius-14: 14px;
+  --radius-24-card: 24px;
+
+  /* ── Custom shadows (not in token elevation scale) ── */
+  --shadow-status-modal: 0 4px 21.1px 0 rgba(0, 0, 0, 0.05);
+  --shadow-ai-chat-bar: 0 4px 24px rgba(0, 0, 0, 0.12);
+  --shadow-right-panel: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-toolbar-floating:
+    0px 0px 24px -4px rgba(0, 0, 0, 0.1), 0px 1px 4px 0px rgba(0, 0, 0, 0.1);
+  --shadow-option-preview: 0px 0px 12px rgba(0, 0, 0, 0.1), 0px 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-focus-danger-ring: 0 0 0 2px
+    color-mix(in srgb, var(--content-danger-default) 20%, transparent);
+  --shadow-focus-primary-ring: 0 0 0 2px
+    color-mix(in srgb, var(--border-primary-light-selected) 20%, transparent);
+  --shadow-elevation-primary:
+    0px 2px 8px 0px rgba(235, 47, 150, 0.1), 0px 0px 24px -4px rgba(235, 47, 150, 0.1);
+
+  /* ── Legacy border widths ── */
+  --border-width-hairline: 0.5px;
+  --border-width-loader: 3px;
+
+  /* ── Hex-only colors not mapped to neutral tokens ── */
+  --content-on-canvas-soft-red: #ef4444;
+  --content-neutral-line: #d4d4d8;
+  --background-video-placeholder: #bebebe;
+  --height-layer-connector: calc(100% - 50px);
+  --height-panel-inset: calc(100% - 16px);
+  --min-width-unit-dropdown: 120px;
+  --padding-y-5: 5px;
+  --shadow-unit-button: 0px 4px 21.1px rgba(0, 0, 0, 0.05);
+  --grid-cols-2-fr: 1fr 1fr;
+
+  --rotate-10: -10deg;
+}
+
+/* ── Composed utilities ──
+ * Each @utility encapsulates a repeated arbitrary-class cluster so callers
+ * don't have to repeat the long string.
+ */
+
+@utility doc-code-block {
+  background: var(--background-neutral-light);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  padding: var(--padding-and-gap-16);
+  font-family: "DM Mono", monospace;
+  font-size: var(--font-size-13);
+  line-height: var(--font-height-24);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+@utility doc-code-block-inline {
+  margin: 0;
+  font-family: "DM Mono", monospace;
+  font-size: var(--font-size-13);
+  line-height: var(--font-height-28-code);
+  white-space: pre;
+  color: var(--content-neutral-strong);
+}
+
+@utility writing-mode-vertical {
+  writing-mode: vertical-lr;
+}
+
+/* 0.5px hairline border for retina-crisp option chip fields. */
+@utility border-hairline {
+  border-width: var(--border-width-hairline);
+  border-style: solid;
+  border-color: var(--border-neutral-light);
+}
+
+@utility hide-number-spinner {
+  appearance: textfield;
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}
+
+/* Legacy 32/40 bold display title (e.g. <h1> in Typography.tsx). Uses
+ * font-size-32-h1 + line-height-40-h1 + custom tracking. */
+@utility t-legacy-h1 {
+  font:
+    700 var(--font-size-32-h1) / var(--font-height-40-h1) "Inter",
+    sans-serif;
+  letter-spacing: var(--tracking-h1-128);
+}
+
+/* Legacy 15/22 medium label used by FormField. */
+@utility t-legacy-label-15 {
+  font:
+    500 var(--font-size-15) / var(--font-height-22) "Inter",
+    sans-serif;
+}
+
+/* Legacy 11px label used in editor toolbars + demo thumbnails. */
+@utility t-legacy-11 {
+  font-size: var(--font-size-11);
+  line-height: var(--font-height-16);
+}
+
+/* Legacy 10px caption / error label. */
+@utility t-legacy-10 {
+  font-size: var(--font-size-10);
+  line-height: var(--font-height-12-h1);
+}
+
+@utility sidebar-label {
+  opacity: var(--sidebar-label, 1);
+  transform: translateX(calc((1 - var(--sidebar-p, 1)) * -6px));
+}
+
+@utility sidebar-create-label {
+  opacity: var(--sidebar-label, 1);
+  transform: translateX(calc((1 - var(--sidebar-p, 1)) * -5px));
+}
+
+@utility sidebar-wordmark {
+  opacity: var(--sidebar-wordmark, 1);
+}
+
+@utility sidebar-mini {
+  opacity: var(--sidebar-mini, 0);
+}
+
+@utility sidebar-brand {
+  opacity: var(--sidebar-brand, 1);
+}
+
+@keyframes create-blossom-bloom {
+  0%,
+  100% {
+    transform: translateY(6px) scale(0.85, 0.7);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-3px) scale(1.25, 1.1);
+    opacity: 1;
+  }
+}
+
+@utility create-blossom {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ff50b0;
+  border: 2px solid #ffedf7;
+  border-radius: 12px;
+  color: #fff;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 18px;
+    left: 50%;
+    width: 220px;
+    height: 67px;
+    margin-left: -110px;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      #fff 0%,
+      #ffe1f2 28%,
+      #ffd0eb 44%,
+      #ffb1dc00 73%
+    );
+    filter: blur(9px);
+    pointer-events: none;
+    animation: create-blossom-bloom 6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      animation: none;
+    }
+  }
+}
+
+@utility sidebar-sub-active {
+  background: color-mix(
+    in srgb,
+    var(--background-primary-subtle) calc((1 - var(--sidebar-p, 1)) * 100%),
+    transparent
+  );
+}
+
+@utility artwork-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  align-items: start;
+  justify-items: start;
+  gap: 0;
+
+  & > [data-item-key] {
+    width: 100%;
+    max-width: 300px;
+    min-width: 0;
+  }
+
+  & > [hidden] {
+    display: none !important;
+  }
+
+  @media (min-width: 1800px) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+
+    & > [data-item-key] {
+      max-width: 320px;
+    }
+  }
+}
+
+.main-section {
+  --main-header-height: 84px;
+  --main-header-fade: 44px;
+  position: relative;
+}
+
+.main-section:has(> header):has([data-frosted-scroll]) {
+  & > header {
+    position: relative;
+    z-index: 30;
+    background: transparent;
+    box-shadow: none;
+    border-bottom: 0;
+  }
+
+  & > header::before,
+  & > header::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  & > header::before {
+    inset: 0 0 calc(-1 * var(--main-header-fade)) 0;
+    background: color-mix(in srgb, var(--background-common-surface) 19%, transparent);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000d 35%, #0007 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000d 35%, #0007 65%, transparent 100%);
+  }
+
+  & > header::after {
+    inset: 0 0 -18px 0;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--background-common-surface) 91%, transparent) 0%,
+      color-mix(in srgb, var(--background-common-surface) 40%, transparent) 50%,
+      transparent 100%
+    );
+  }
+
+  &[data-scrolled="true"] > header::before,
+  &[data-scrolled="true"] > header::after {
+    opacity: 1;
+  }
+
+  & > header + * {
+    margin-top: calc(-1 * var(--main-header-height));
+  }
+
+  & [data-frosted-scroll] {
+    scroll-padding-top: var(--main-header-height);
+  }
+
+  & [data-frosted-scroll] > :first-child {
+    box-sizing: border-box;
+    padding-top: var(--main-header-height);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & > header::before,
+    & > header::after {
+      transition: none;
+    }
+  }
+}
+
+@utility avatar-gradient {
+  background:
+    radial-gradient(90% 60% at 20% 100%, #1e78ff99, #1e78ff00 70%),
+    linear-gradient(
+      180deg,
+      #b6fad9 0%,
+      #a7ede1 20%,
+      #82cdf0 35%,
+      #66b1fc 52%,
+      #4a9cff 80%,
+      #3f94ff 100%
+    );
+}

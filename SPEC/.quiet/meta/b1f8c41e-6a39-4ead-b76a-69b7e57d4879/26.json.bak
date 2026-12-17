@@ -1,0 +1,127 @@
+{
+  "v": 1,
+  "items": {
+    "5bf5c2ca-68f0-5d1a-84ba-815e388c1cfc": {
+      "created": [
+        1796465358,
+        1796465362251
+      ],
+      "modified": [
+        1796465358,
+        1796465362251
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/text/special-text/product-spec.md",
+        1796483034405
+      ]
+    },
+    "72c3b093-0fee-56f8-95f2-41886eb608b5": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796458550,
+          "from": "artwork/create-artwork/README.md"
+        },
+        1796458550763
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796458550763
+      ]
+    },
+    "a4a5b22a-a00e-575c-b9a0-777214ab3868": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a5",
+        1795920928412
+      ],
+      "path": [
+        "assets/pattern/",
+        1795920928156
+      ]
+    },
+    "a81c53d2-0304-5c40-b9fd-6592f0d7b030": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796484627,
+          "from": "campaign/step1-and-step2-ba/README.md"
+        },
+        1796484627110
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796484627110
+      ]
+    },
+    "f2e87121-9729-508e-aa60-ce4bcfaaffc6": {
+      "created": [
+        1794195627,
+        1795920928156
+      ],
+      "modified": [
+        1794195627,
+        1795920928156
+      ],
+      "order": [
+        "a4",
+        1795920928412
+      ],
+      "path": [
+        "artwork/personalization-plugins/artifacts/",
+        1795920928156
+      ]
+    },
+    "fee736ea-dd30-5537-97f3-2e9f4d7d5c19": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "modified": [
+        1789230799,
+        1795920928156
+      ],
+      "order": [
+        "a3",
+        1795920928412
+      ],
+      "path": [
+        "storefront/product-page-settings/research/03-button-styles-and-cart.md",
+        1795920928156
+      ]
+    }
+  }
+}

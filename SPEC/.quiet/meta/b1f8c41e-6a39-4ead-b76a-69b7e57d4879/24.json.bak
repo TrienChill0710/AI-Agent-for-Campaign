@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "items": {
+    "4d5fffda-8723-570a-8aee-5750a5447af3": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "modified": [
+        1789230799,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        "store-setup/multi-store-sync/research/",
+        1795920928156
+      ]
+    },
+    "593cec52-e58c-5e6d-ad87-e3173e82e051": {
+      "created": [
+        1789230799,
+        1796483034405
+      ],
+      "modified": [
+        1789230799,
+        1796483034405
+      ],
+      "path": [
+        "artwork/elements/vector/research/RESEARCH-element-types-v2.md",
+        1796483034405
+      ]
+    },
+    "d2d61488-c663-5371-9ff6-c6b5a29556fe": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a2",
+        1795920928412
+      ],
+      "path": [
+        "artwork/layout-and-page/layout/",
+        1795920928156
+      ]
+    }
+  }
+}

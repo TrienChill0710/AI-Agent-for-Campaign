@@ -1,0 +1,110 @@
+/* ── Tabs ───────────────────────────────────────────────────────────── */
+
+/* ── Root ── */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+}
+
+/* Vertical orientation */
+.root[data-orientation="vertical"] {
+  flex-direction: row;
+}
+
+/* ════════════════════════════════════════════════
+   TAB LIST
+   ════════════════════════════════════════════════ */
+.list {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+/* Vertical list */
+.root[data-orientation="vertical"] .list {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ════════════════════════════════════════════════
+   PRIMARY VARIANT — pill bg on selected tab
+   ════════════════════════════════════════════════ */
+.primary .list {
+  background: var(--background-neutral-light);
+  border: 1px solid var(--border-common-card-on-surface);
+  border-radius: var(--radius-12);
+  padding: var(--padding-and-gap-4);
+  gap: var(--padding-and-gap-8);
+}
+
+/* ════════════════════════════════════════════════
+   TAB
+   ════════════════════════════════════════════════ */
+.tab {
+  font: var(--t14-medium);
+  color: var(--content-neutral-medium);
+  padding: var(--padding-and-gap-4) var(--padding-and-gap-12);
+  cursor: pointer;
+  outline: none;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-8);
+  white-space: nowrap;
+  transition: color 150ms ease;
+  position: relative;
+}
+
+/* ── Sliding pill indicator ── */
+.pill {
+  position: absolute;
+  inset: 0;
+  background: var(--background-common-inverse);
+  border-radius: var(--radius-8);
+  box-shadow: var(--effect-elevation-bottom-100);
+  z-index: 0;
+}
+
+/* Tab label stays above pill */
+.tabLabel {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover */
+.tab[data-hovered] {
+  color: var(--content-neutral-strong);
+}
+
+/* Focus visible */
+.tab[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* Selected text color */
+.tab[data-selected] {
+  color: var(--content-neutral-strong);
+}
+
+/* Disabled */
+.tab[data-disabled] {
+  color: var(--content-others-disable);
+  cursor: not-allowed;
+}
+
+/* ════════════════════════════════════════════════
+   PANEL
+   ════════════════════════════════════════════════ */
+.panel {
+  outline: none;
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+.panel[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+  border-radius: var(--radius-8);
+}

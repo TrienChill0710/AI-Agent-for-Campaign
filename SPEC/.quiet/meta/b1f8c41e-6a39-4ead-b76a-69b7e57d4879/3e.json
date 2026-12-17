@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "items": {
+    "101bc3db-c994-54a0-8647-9a4062056a2b": {
+      "created": [
+        1795004535,
+        1795920928156
+      ],
+      "modified": [
+        1795004535,
+        1795920928156
+      ],
+      "order": [
+        "a5",
+        1795920928412
+      ],
+      "path": [
+        "artwork/elements/word-search/",
+        1795920928156
+      ]
+    },
+    "39fc926e-2360-5aab-8de8-f5028d1871f7": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a8",
+        1795920928412
+      ],
+      "path": [
+        "mockup/flows-and-analysis/ANALYSIS-test-with-artwork.md",
+        1795920928156
+      ]
+    },
+    "bcb75798-308d-54dc-993c-afdcafa7431f": {
+      "created": [
+        1793868217,
+        1795920928156
+      ],
+      "modified": [
+        1793869049,
+        1795920928156
+      ],
+      "order": [
+        "a4",
+        1795920928412
+      ],
+      "path": [
+        "artwork/personalization-plugins/artifacts/plugin-editor-anatomy/anatomy-plan.md",
+        1795920928156
+      ]
+    }
+  }
+}

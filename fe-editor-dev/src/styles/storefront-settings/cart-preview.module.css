@@ -1,0 +1,402 @@
+/* ── Cart Page live preview (Figma `608:75162` desktop, `645:105692` mobile) ──
+   Pane chrome (device toggle) comes from `preview-pane.module.css`; this file
+   draws the cart mock and the stage the editor overlay is laid over.
+   Desktop vs mobile is one tree switched by [data-device].                 */
+
+/* The box under the device toggle. Clips so the editor overlay (absolutely
+   placed against it) never leaks; the cart itself scrolls in `.scroller`. */
+.stage {
+  /* Figma geometry, named once. No token covers these mock dimensions;
+     `font/letter-spacing/tight` is -1px in Figma but the shared token is not
+     (see `screenTitle` in settings-shell). */
+  --cart-tracking-tight: -1px;
+  --cart-phone-width: 343px;
+  --cart-image-size: 150px;
+  --cart-image-size-mobile: 84px;
+  --cart-quantity-width: 112px;
+  --cart-quantity-height: 38px;
+  --cart-quantity-inset: 3px;
+  --cart-quantity-button-size: 32px;
+  /* Narrowest the details get before a Left/Right edit link wraps below. */
+  --cart-details-min-width: 160px;
+
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Phone frame: 343 wide, centred (Figma Mobile section). */
+.stage[data-device="mobile"] {
+  max-width: var(--cart-phone-width);
+  margin-inline: auto;
+}
+
+.scroller {
+  composes: scrollbarSlim from "./settings-shell.module.css";
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Content-sized storefront card — the cart is shorter than the product page,
+   so it does not stretch to the column (Figma: 537 tall at 706 wide). */
+.frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: var(--radius-16);
+  background: var(--background-common-surface);
+  overflow: clip;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--padding-and-gap-24);
+  padding: var(--padding-and-gap-24);
+}
+
+.stage[data-device="mobile"] .content {
+  gap: var(--padding-and-gap-20);
+  padding: var(--padding-and-gap-16);
+}
+
+/* ── "Your cart" · "1 ITEMS" ── */
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.title {
+  margin: 0;
+  font: var(--t30-semibold);
+  letter-spacing: var(--cart-tracking-tight);
+  color: var(--content-neutral-strong);
+}
+
+.stage[data-device="mobile"] .title {
+  font: var(--t24-semibold);
+  letter-spacing: var(--cart-tracking-tight);
+}
+
+.itemCount {
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Line item, hairline above and below ── */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-24);
+  width: 100%;
+  padding: var(--padding-and-gap-20) 0;
+  border-block: 1px solid var(--border-neutral-light);
+}
+
+.stage[data-device="mobile"] .item {
+  align-items: flex-start;
+  gap: var(--padding-and-gap-12);
+  padding: var(--padding-and-gap-16) 0;
+}
+
+.itemImage {
+  flex-shrink: 0;
+  width: var(--cart-image-size);
+  height: var(--cart-image-size);
+  border-radius: var(--radius-4);
+  object-fit: cover;
+}
+
+.stage[data-device="mobile"] .itemImage {
+  width: var(--cart-image-size-mobile);
+  height: var(--cart-image-size-mobile);
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--padding-and-gap-24);
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.stage[data-device="mobile"] .itemBody {
+  gap: var(--padding-and-gap-12);
+}
+
+.itemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-16);
+  width: 100%;
+}
+
+/* The anchor a manual selector can target, plus the edit link placed around
+   it. `data-position` lays the pair out per `CTA position`. */
+.anchorGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--padding-and-gap-8);
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* Left / Right sit beside the details while there is room and wrap onto their
+   own line when there is not (phone frame, long label) instead of squeezing the
+   details until their text spills out of the card. The column gap is wider than
+   8px because `.editLinkFrame`'s negative inline margin eats 10px of it. */
+.anchorGroup[data-position="left"],
+.anchorGroup[data-position="right"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--padding-and-gap-20);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  min-width: 0;
+}
+
+.stage[data-device="mobile"] .details {
+  gap: var(--padding-and-gap-4);
+}
+
+.anchorGroup[data-position="left"] .details,
+.anchorGroup[data-position="right"] .details {
+  flex: 1 1 var(--cart-details-min-width);
+}
+
+.itemName {
+  margin: 0;
+  font: var(--t20-semibold);
+  letter-spacing: var(--cart-tracking-tight);
+  color: var(--content-neutral-strong);
+}
+
+.stage[data-device="mobile"] .itemName {
+  font: var(--t16-semibold);
+  letter-spacing: normal;
+}
+
+.itemMeta {
+  margin: 0;
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+.stage[data-device="mobile"] .itemMeta {
+  font: var(--t12-regular);
+}
+
+.itemMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--padding-and-gap-8);
+  white-space: nowrap;
+}
+
+.stage[data-device="mobile"] .itemMetaRow {
+  flex-direction: column;
+  gap: var(--padding-and-gap-4);
+}
+
+.price {
+  flex-shrink: 0;
+  font: var(--t16-bold);
+  color: var(--content-neutral-strong);
+  text-align: right;
+}
+
+.itemBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-12);
+  width: 100%;
+}
+
+/* The slot holding an auto-placed edit link: lets a long label wrap rather
+   than push the quantity pill out of the card. */
+.itemBottom > :first-child {
+  min-width: 0;
+}
+
+.stage[data-device="mobile"] .itemBottom {
+  align-items: center;
+}
+
+/* ── Hover highlight frame (`HighlightRingFrame`) ──
+   Same ring as the Product CTAs (`highlightRing` in preview-product). The
+   transparent 2px border is always there, so the ring only repaints. Each
+   button sets `--ring-radius` to its own radius plus the border.
+   The inner layer is the surface colour, not transparent: the edit link has no
+   fill of its own, so a transparent inner would let the gradient flood it. */
+.ringFrame {
+  --highlight-inner: var(--background-common-surface);
+  display: inline-flex;
+  border: 2px solid transparent;
+  border-radius: var(--ring-radius, var(--radius-12));
+}
+
+/* The link has no box of its own, so the ring gets a little room around it;
+   the negative margin cancels padding + border, keeping the Figma position. */
+.editLinkFrame {
+  --ring-radius: var(--radius-8);
+  min-width: 0;
+  /* 100% of the slot plus the width the negative margins hand back — a bare
+     100% would squeeze the link 20px narrower than its slot and wrap it. */
+  max-width: calc(100% + 2 * (var(--padding-and-gap-8) + 2px));
+  padding: var(--padding-and-gap-4) var(--padding-and-gap-8);
+  margin: calc(-1 * (var(--padding-and-gap-4) + 2px)) calc(-1 * (var(--padding-and-gap-8) + 2px));
+}
+
+/* ── "Edit personalization" link (Figma `608:76858`) ── */
+.editLink {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-12);
+  background: none;
+  color: var(--content-primary-default);
+  font: var(--t12-medium);
+  /* A merchant label can be any length: wrap it inside the card. */
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.editLink svg {
+  flex-shrink: 0;
+}
+
+.editLink:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* ── Quantity pill: 112 × 38, minus on subtle, plus on primary ── */
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: var(--cart-quantity-width);
+  height: var(--cart-quantity-height);
+  padding: 0 var(--cart-quantity-inset);
+  border: 1px solid var(--border-common-card-on-surface);
+  border-radius: var(--radius-9999);
+}
+
+.quantityButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cart-quantity-button-size);
+  height: var(--cart-quantity-button-size);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-9999);
+  background: var(--background-primary-default);
+  color: var(--content-others-inverse);
+  cursor: pointer;
+}
+
+.quantityButton[data-variant="minus"] {
+  background: var(--background-primary-subtle);
+  color: var(--content-primary-default);
+}
+
+.quantityButton:disabled {
+  cursor: not-allowed;
+}
+
+.quantityValue {
+  font: var(--t12-regular);
+  color: var(--content-neutral-strong);
+}
+
+/* ── Summary ── */
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--padding-and-gap-16);
+  width: 100%;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.subtotalLabel {
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+.subtotalValue {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.totalLabel {
+  font: var(--t16-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.totalValue {
+  display: flex;
+  align-items: baseline;
+  gap: var(--padding-and-gap-8);
+}
+
+.currency {
+  font: var(--t10-medium);
+  color: var(--content-neutral-medium);
+}
+
+.totalAmount {
+  font: var(--t24-bold);
+  letter-spacing: var(--cart-tracking-tight);
+  color: var(--content-neutral-strong);
+}
+
+.taxNote {
+  width: 100%;
+  margin: 0;
+  font: var(--t10-medium);
+  color: var(--content-neutral-medium);
+}
+
+/* Inert storefront CTA — a stand-in, never actionable from the editor. */
+.checkout {
+  padding: var(--padding-and-gap-12) var(--padding-and-gap-24);
+  border-radius: var(--radius-16);
+  background: var(--background-neutral-strong);
+  color: var(--content-others-inverse);
+  font: var(--t16-bold);
+}
+
+.stage[data-device="mobile"] .checkout {
+  width: 100%;
+  text-align: center;
+}

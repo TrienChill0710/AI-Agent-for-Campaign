@@ -1,0 +1,192 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  width: 100%;
+  padding: var(--padding-and-gap-16);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  box-shadow: var(--fiora-shadow-raised);
+}
+
+.viewport {
+  overflow: hidden;
+  /* room for the option state layer, which bleeds 8px to each side */
+  margin: 0 calc(-1 * var(--padding-and-gap-8));
+  padding: 0 var(--padding-and-gap-8);
+}
+
+.stack {
+  display: grid;
+}
+
+.step {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.stepInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+}
+
+.header {
+  display: flex;
+  gap: var(--padding-and-gap-12);
+  align-items: flex-start;
+}
+
+.question {
+  flex: 1;
+  margin: 0;
+  font: var(--t14-medium);
+  color: var(--content-neutral-strong);
+}
+
+.counter {
+  flex-shrink: 0;
+  font: var(--t12-regular);
+  line-height: 20px;
+  color: var(--content-neutral-medium);
+  white-space: nowrap;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fiora/List option */
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+  padding: var(--padding-and-gap-10) 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.option::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--padding-and-gap-8));
+  border-radius: var(--radius-8);
+  background: var(--background-neutral-light);
+  opacity: 0;
+  transition: opacity var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.option[data-hovered]::before,
+.option[data-focus-visible]::before {
+  opacity: 1;
+}
+
+.option[data-disabled] {
+  cursor: default;
+}
+
+.optionLabel {
+  position: relative;
+  flex: 1;
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+}
+
+.radio,
+.checkbox {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-neutral-medium);
+  background: var(--background-common-surface);
+  transition:
+    border-color var(--fiora-duration-fast) var(--fiora-ease),
+    background-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.radio {
+  border-radius: var(--radius-9999);
+}
+
+.radio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: var(--radius-9999);
+  background: var(--background-neutral-strong);
+  opacity: 0;
+  transition: opacity var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.option[data-selected] .radio {
+  border: 1.5px solid var(--border-neutral-strong);
+}
+
+.option[data-selected] .radio::after {
+  opacity: 1;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-4);
+  color: var(--content-others-inverse);
+}
+
+.checkbox > svg {
+  opacity: 0;
+  transition: opacity var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.option[data-selected] .checkbox {
+  border-color: var(--border-neutral-strong);
+  background: var(--background-neutral-strong);
+}
+
+.option[data-selected] .checkbox > svg {
+  opacity: 1;
+}
+
+.custom {
+  display: flex;
+}
+
+.customInput {
+  width: 100%;
+  padding: var(--padding-and-gap-10) var(--padding-and-gap-12);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  outline: none;
+  transition: border-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.customInput::placeholder {
+  color: var(--content-neutral-medium);
+}
+
+.customInput[data-focused] {
+  border-color: var(--border-neutral-strong);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.back {
+  display: inline-flex;
+  margin-right: var(--padding-and-gap-8);
+}

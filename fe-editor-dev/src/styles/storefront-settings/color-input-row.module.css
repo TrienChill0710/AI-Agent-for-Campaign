@@ -1,0 +1,115 @@
+/* ── Color input row ────────────────────────────────────────────────────
+   Design spec §4 Color input row: swatch + hex + divider + opacity %.   */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+}
+
+.label {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+/* ── Field shell (36 high, radius 8) ── */
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  height: 36px;
+  padding: 0 var(--padding-and-gap-8);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ── Swatch trigger (ColorPicker's own button, 20 × 20) ── */
+.swatchTrigger {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-4);
+  overflow: clip;
+}
+
+/* ── Hex read-out ── */
+.hex {
+  flex: 1 0 0;
+  min-width: 0;
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  letter-spacing: 0.02em;
+}
+
+.hash {
+  color: var(--content-neutral-light);
+}
+
+/* ── Divider before the opacity group ── */
+.divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 20px;
+  background: var(--border-neutral-light);
+}
+
+/* ── Opacity ── */
+.opacity {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-2);
+  flex-shrink: 0;
+}
+
+.opacityValue {
+  font: var(--t14-regular);
+  /* Figma `opa-value` is content/neutral/medium — dimmer than the hex text. */
+  color: var(--content-neutral-medium);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.percent {
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* Editable alpha. Chromeless so the row still reads as the design's single
+   field: the shell already carries the border. Width fits three digits. */
+.opacityField {
+  width: 3.5ch;
+  padding: 0;
+  border: none;
+  background: none;
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.opacityField:focus-visible {
+  outline: 2px solid var(--border-brand-strong, var(--content-neutral-strong));
+  outline-offset: 2px;
+  border-radius: var(--radius-4);
+}
+
+/* The spinners would not fit the 36px row and the value is keyed in. */
+.opacityField::-webkit-outer-spin-button,
+.opacityField::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.opacityField {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}

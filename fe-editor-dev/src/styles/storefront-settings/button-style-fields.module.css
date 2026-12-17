@@ -1,0 +1,135 @@
+/* ── Button style fields ───────────────────────────────────────────────
+   Design spec §5.3 block offsets (y=16 / 100 / 184 / 372 / 504 / 596):
+   two 64-high color rows, a 168-high border-width block, a 112-high
+   corner-radius block, a 72-high font-size row, one more color row.
+   Tokens only — no hex, no hardcoded type sizes.                        */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-20);
+  width: 100%;
+}
+
+/* ── Border width / corner radius blocks: segmented mode + optional
+   custom control stacked underneath ─────────────────────────────────── */
+.modeBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  width: 100%;
+}
+
+.modeLabel {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+/* ── "Custom size" caption (Figma `79:17888`) ──────────────────────────
+   12px Medium — the sub-block label, deliberately smaller than the 14px
+   semibold block headings above it. The border-width block's own caption
+   lives in `LabelledSlider`; this one serves the corner-radius row.      */
+.customSizeLabel {
+  flex: 1 0 0;
+  min-width: 0;
+  font: var(--t12-medium);
+  color: var(--content-neutral-strong);
+}
+
+/* ── Corner radius custom numeric field ───────────────────────────────── */
+/* Caption takes the free space so the numeric field sits flush right,
+   matching the border-width `Custom size` row above it. */
+.radiusCustom {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+  width: 100%;
+}
+
+/* Chrome matches `Option styles` / `LabelledSlider`: 1.5px border, radius
+   12, sized by padding. Width is kept so the native number spinner does
+   not clip a multi-digit radius. */
+.radiusCustomField {
+  width: 72px;
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-16);
+  border: 1.5px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.radiusCustomField:disabled {
+  color: var(--content-others-disable);
+  background: var(--background-common-disable);
+}
+
+.radiusCustomUnit {
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Font size block: label stacked above a full-width bordered stepper ──
+   Figma `277:121721`: label + 8px gap + full-width field, so the card reads
+   as one column of stacked fields.                                       */
+.fontSizeBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+}
+
+.fontSizeLabel {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+/* Field chrome per Figma `277:121723` — 1.5px border, radius 12, 8/16 pad.
+   `Stepper`'s shared `bordered` variant is 1px / radius 8 / 0 8px and is
+   used by the personalize form too, so the deltas are scoped here rather
+   than applied to the variant itself. Height comes from the padding. */
+.fontSizeBlock fieldset {
+  height: auto;
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-16);
+  border-width: 1.5px;
+  border-radius: var(--radius-12);
+}
+
+/* Value is 12px medium muted here (`1765:1103`), not the variant's 14px
+   strong. */
+.fontSizeBlock fieldset > span {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+/* Figma draws the −/+ glyphs at 12px in a 24px hit target (`1765:1101`);
+   IconButton's size-24 preset renders them at 16px. The wrapper carries an
+   inline width/height, so the svg itself is resized here. */
+.fontSizeBlock fieldset svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ── "Button text" field (Personalized button only) ─────────────────────
+   Figma `277:127210`/`277:127212`. `system/TextField` labels are 12px medium
+   muted; here the label matches its sibling blocks at 14px semibold strong,
+   and the label→field gap is 4px (tighter than the 8px used elsewhere in
+   this card). Scoped to this card rather than changed on the shared
+   component, which every other form relies on. */
+.buttonTextField {
+  gap: var(--padding-and-gap-4);
+}
+
+.buttonTextField label {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+/* 1.5px border to match the stepper beside it — the shared TextField ships a
+   1px border. Radius 12 and the 12px input text are already the defaults.
+   Targets the RAC `Group` element rather than TextField's hashed class name,
+   which is not addressable from another CSS module. */
+.buttonTextField > [role="group"] {
+  border-width: 1.5px;
+}

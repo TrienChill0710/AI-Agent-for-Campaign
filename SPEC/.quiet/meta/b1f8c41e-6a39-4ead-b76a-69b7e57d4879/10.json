@@ -1,0 +1,130 @@
+{
+  "v": 1,
+  "items": {
+    "0f538c6e-1955-5b14-8cab-01af44342553": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796464380,
+          "from": "artwork/object/README.md"
+        },
+        1796464380364
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796464380364
+      ]
+    },
+    "5c9da175-7cd7-56f5-bc74-4cdfca8a027c": {
+      "created": [
+        1796465357,
+        1796465362251
+      ],
+      "modified": [
+        1796465357,
+        1796465362251
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/text/textbox/product-spec.md",
+        1796483034405
+      ]
+    },
+    "98cc2e99-d875-52c9-a2c8-a246508163ac": {
+      "created": [
+        1796491138,
+        1796491138974
+      ],
+      "modified": [
+        1796491138,
+        1796491138974
+      ],
+      "path": [
+        "mockup/masking/",
+        1796491138974
+      ]
+    },
+    "a63ba49f-c26e-568b-9e02-c59478eff533": {
+      "created": [
+        1794128972,
+        1795920928156
+      ],
+      "modified": [
+        1794128972,
+        1795920928156
+      ],
+      "order": [
+        "a3",
+        1795920928412
+      ],
+      "path": [
+        "artwork/layout-and-page/research/",
+        1795920928156
+      ]
+    },
+    "ceb582e1-e4a3-58ff-839b-4756187e978d": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "aG",
+        1795920928412
+      ],
+      "path": [
+        "mockup/flows-and-analysis/ANALYSIS-perspective.md",
+        1795920928156
+      ]
+    },
+    "d13d15ad-6c9f-57c2-8ae1-ad690e300a8b": {
+      "created": [
+        1793852388,
+        1795920928156
+      ],
+      "modified": [
+        1794212299,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "artwork/personalization-plugins/artifacts/plugin-editor-anatomy/README.md",
+        1795920928156
+      ]
+    },
+    "ddabc44a-200a-56b2-a7e1-6e65e79ffb82": {
+      "created": [
+        1796492318,
+        1796492318886
+      ],
+      "modified": [
+        1796492318,
+        1796492318886
+      ],
+      "path": [
+        "store-setup/general-settings/product-spec.md",
+        1796492318886
+      ]
+    }
+  }
+}

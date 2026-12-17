@@ -1,0 +1,16 @@
+.trigger {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+.content {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

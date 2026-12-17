@@ -1,0 +1,161 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  min-height: 100dvh;
+  padding: 48px var(--padding-and-gap-32) 96px;
+  background: var(--background-common-canvas);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-24);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  max-width: 720px;
+}
+
+.title {
+  margin: 0;
+  font: var(--t24-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.lead {
+  margin: 0;
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+.globalControls {
+  display: flex;
+  gap: var(--padding-and-gap-8);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+}
+
+.groupHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-4);
+}
+
+.groupTitle {
+  margin: 0;
+  font: var(--t18-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.groupNote {
+  margin: 0;
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 329px);
+  gap: var(--padding-and-gap-24);
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-12);
+  min-height: 32px;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cardLabel {
+  font: var(--t12-medium);
+  color: var(--content-neutral-strong);
+}
+
+.cardNote {
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+.cardControls {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.control {
+  padding: 2px var(--padding-and-gap-8);
+  border: none;
+  border-radius: var(--radius-6);
+  background: transparent;
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+  transition: background-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.control:hover {
+  background: var(--background-neutral-light);
+  color: var(--content-neutral-strong);
+}
+
+/* Fixed room so a block leaving or entering never shifts the grid. */
+.stage {
+  min-height: 72px;
+  padding: var(--padding-and-gap-24) var(--padding-and-gap-16);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+}
+
+.dividers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+}
+
+.stack8 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+}
+
+.previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--padding-and-gap-16);
+}

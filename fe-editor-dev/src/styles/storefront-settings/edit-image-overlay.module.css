@@ -1,0 +1,138 @@
+/* The `Edit image` overlay (Figma `337:75582`).
+
+   A standalone layer over the whole preview frame, sibling of the personalize
+   popup rather than a child of it — the design puts the editor in its own card
+   and leaves the popup's left column showing a plain product shot.
+
+   The card is 477×604 inside the frame's 911×738, i.e. 52.4% wide and 81.8%
+   tall. Expressed as percentages for the same reason `.modal` is: the preview
+   frame is fluid, so fixed pixels would stop tracking it at any other width. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  /* Above the personalize popup and the zoom lightbox, which both carry `3`.
+     Load-bearing, not cosmetic: the row that opens this overlay can itself be
+     inside the popup, so at an equal index the popup would cover the editor. */
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-and-gap-16);
+  /* The frame clips its own corners, so the overlay inherits them rather than
+     painting square over a rounded edge. */
+  border-radius: inherit;
+}
+
+/* The scrim: Figma's `rgba(0,0,0,0.1)` over a 10px blur of the storefront.
+
+   `backdrop-filter` lives on this dedicated sibling, never on `.overlay`: a
+   filter there makes the overlay the backdrop root for its own children, so the
+   card gets sampled into its own blur and fringes at the edges. This layer has
+   no such content to sample. The same reasoning is spelled out on
+   `.lightboxScrim` in `overlays.module.css`. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--background-neutral-strong) 10%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--padding-and-gap-24);
+  width: 52.4%;
+  max-height: 90%;
+  padding: var(--padding-and-gap-24);
+  border-radius: var(--radius-24);
+  background: var(--background-common-surface);
+  /* A literal: the design system carries no elevation token, the same exception
+     `.modal` takes for the popup it sits above. */
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+  overflow: hidden;
+  /* Focused on open so the card can receive Escape; never outlined for it,
+     since the merchant did not ask for a focus ring by clicking `Edit`. */
+  outline: none;
+}
+
+.cardHeader {
+  width: 100%;
+  /* Leaves the absolutely-positioned close button its corner: the title would
+     otherwise run under the 48px hit area at narrow frame widths. */
+  padding-right: var(--padding-and-gap-48);
+  text-align: left;
+}
+
+.cardTitle {
+  font: var(--t16-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.closeButton {
+  position: absolute;
+  top: var(--padding-and-gap-12);
+  right: var(--padding-and-gap-12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-9999);
+  background: transparent;
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: var(--background-neutral-subtle);
+  color: var(--content-neutral-strong);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding-and-gap-12);
+  width: 100%;
+  /* Lets the column shrink below its content so the square canvas and the
+     toolbar share the card's remaining height instead of overflowing it. */
+  min-height: 0;
+}
+
+/* A sizing wrapper only — `ImageEditCanvas` paints the blue 2px frame, the
+   rounded corners and the whole selection overlay itself, so nothing here may
+   restate them. The cap keeps the square canvas from crowding out the toolbar:
+   the card's 477px less 48px of padding leaves 429px, and the toolbar needs the
+   difference. */
+.imageFrame {
+  width: 100%;
+  max-width: min(100%, 380px);
+  flex-shrink: 0;
+}
+
+.error {
+  width: 100%;
+  font: var(--t12-medium);
+  color: var(--content-danger-default);
+  text-align: center;
+}
+
+/* The Mobile variant of component `337:83910` — a 343-wide frame leaves no room
+   for margins, so the card takes the full width at the frame's own radius. */
+.overlay[data-device="mobile"] .card {
+  width: 100%;
+  max-height: 100%;
+  border-radius: var(--radius-16);
+}

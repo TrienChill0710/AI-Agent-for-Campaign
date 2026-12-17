@@ -1,0 +1,88 @@
+/* ── Icon radio card ────────────────────────────────────────────────────
+   Design spec §4 Radio card — icon grid. One cell; the grid that places
+   these lives in the consumer's CSS.                                    */
+
+/* The design shows only an icon and a caption — no radio dot (Figma
+   `336:66781`), hidden here at the call site rather than by changing the
+   shared primitive. Selection is conveyed by the border and label color, and
+   the control keeps its real radio semantics for assistive tech.
+
+   `Radio` renders THREE spans: react-aria's visually-hidden <input> wrapper,
+   the indicator dot, then the caption wrapper. Hiding `:first-child` alone
+   would hide the input wrapper and leave the dot visible, so every span but
+   the last is hidden. Their class names are hashed by the *RadioGroup* module
+   and unreachable from this file, hence the positional selector. */
+.card > span:not(:last-child) {
+  display: none;
+}
+
+/* `Radio` wraps its children in a label span, so the icon-over-caption stack
+   has to be applied to that wrapper, not to the card itself. */
+.card > span:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--padding-and-gap-12);
+  border: 1px solid var(--border-neutral-medium);
+  border-radius: var(--radius-12);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.card[data-selected] {
+  border-color: var(--border-primary-default);
+}
+
+.card[data-hovered]:not([data-selected]) {
+  border-color: var(--border-neutral-medium);
+}
+
+.card[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.card[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Icon ── */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--content-neutral-strong);
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card[data-selected] .icon {
+  color: var(--content-primary-default);
+}
+
+/* ── Caption ── */
+.caption {
+  font: var(--t12-medium);
+  color: var(--content-neutral-strong);
+  text-align: center;
+}
+
+.card[data-selected] .caption {
+  color: var(--content-primary-default);
+}

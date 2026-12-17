@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "items": {
+    "2c0617d2-f88f-53c5-ad07-97b93a033aba": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a6",
+        1795920928412
+      ],
+      "path": [
+        "mockup/flows-and-analysis/FLOW-left-side-bar.md",
+        1795920928156
+      ]
+    },
+    "62f7c406-8c5f-5a4e-8ac7-275c1f71b79b": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        "artwork/elements/text/special-text/",
+        1796483034405
+      ]
+    },
+    "8f6d3230-7b93-52e2-825f-de830b852135": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "aF",
+        1795920928412
+      ],
+      "path": [
+        "mockup/flows-and-analysis/FLOW-perspective.md",
+        1795920928156
+      ]
+    },
+    "c98f3827-1d2f-5243-b275-104e953866f9": {
+      "created": [
+        1796467276,
+        1796467277137
+      ],
+      "modified": [
+        1796467276,
+        1796467277137
+      ],
+      "order": [
+        "a1",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/image/image-placeholder/",
+        1796483034405
+      ]
+    }
+  }
+}

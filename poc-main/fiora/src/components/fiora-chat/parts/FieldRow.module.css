@@ -1,0 +1,161 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-4);
+  min-width: 0;
+}
+
+.label {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.box {
+  width: 100%;
+  min-width: 0;
+  padding: var(--padding-and-gap-10) var(--padding-and-gap-12);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: var(--background-white-default);
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  outline: none;
+  transition: border-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.box:hover {
+  border-color: var(--border-neutral-medium);
+}
+
+.box:focus-visible {
+  border-color: var(--background-neutral-strong);
+}
+
+.selectWrap {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.select {
+  appearance: none;
+  padding-right: calc(var(--padding-and-gap-12) + 16px + var(--padding-and-gap-8));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--padding-and-gap-12);
+  color: var(--content-neutral-medium);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.segmented {
+  display: flex;
+  margin: 0;
+  border: 0;
+  min-inline-size: 0;
+  gap: var(--padding-and-gap-2);
+  padding: var(--padding-and-gap-2);
+  border-radius: var(--radius-8);
+  background: var(--background-neutral-light);
+}
+
+.segment {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-and-gap-4) 0;
+  border: 0;
+  border-radius: var(--radius-6);
+  background: transparent;
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--fiora-duration-fast) var(--fiora-ease),
+    color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.segment[aria-pressed="true"] {
+  background: var(--background-white-default);
+  color: var(--content-neutral-strong);
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: -2px;
+}
+
+.toggleRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.toggleRow .label {
+  flex: 1;
+}
+
+.switchInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 28px;
+  height: 16px;
+  border-radius: var(--radius-9999);
+  background: var(--border-neutral-medium);
+  transition: background-color var(--fiora-duration-base) var(--fiora-ease);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-9999);
+  background: var(--background-white-default);
+  box-shadow:
+    0 0 32px 0 #0000001a,
+    0 4px 20px 0 #00000033;
+  transition: transform var(--fiora-duration-base) var(--fiora-ease);
+}
+
+.switchInput:checked + .switch {
+  background: var(--background-primary-default);
+}
+
+.switchInput:checked + .switch::after {
+  transform: translateX(12px);
+}
+
+.switchInput:focus-visible + .switch {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}

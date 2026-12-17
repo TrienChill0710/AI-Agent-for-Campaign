@@ -1,0 +1,55 @@
+/* Overrides on top of the system Menu; the repeated class outranks it. */
+.popover.popover.popover {
+  border: none;
+  box-shadow: var(--effect-elevation-bottom-100);
+}
+
+.popover.popover.popover[data-entering] {
+  animation: fioraMenuIn var(--fiora-duration-fast) var(--fiora-ease) both;
+}
+
+.popover.popover.popover[data-exiting] {
+  animation: fioraMenuOut var(--fiora-duration-exit) var(--fiora-ease) both;
+}
+
+@keyframes fioraMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fiora-shift));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fioraMenuOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.menu.menu.menu {
+  min-width: 0;
+  gap: var(--padding-and-gap-4);
+}
+
+.item.item.item {
+  height: 36px;
+  gap: var(--padding-and-gap-12);
+  transition:
+    background-color var(--fiora-duration-fast) var(--fiora-ease),
+    color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.item.item.item[data-pressed] {
+  transform: none;
+}
+
+.item.item.item[data-selected] {
+  background: var(--background-neutral-light);
+  color: var(--content-neutral-strong);
+}

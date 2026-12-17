@@ -1,0 +1,146 @@
+/* ── Calendar ───────────────────────────────────────────────────────── */
+
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  padding: var(--padding-and-gap-16);
+  background: var(--background-common-surface);
+  border-radius: var(--radius-12);
+  border: 1px solid var(--border-neutral-light);
+  width: fit-content;
+}
+
+/* ── Header (month nav) ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-8);
+}
+
+.heading {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+  flex: 1;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Grid ── */
+.grid {
+  border-collapse: collapse;
+}
+
+/* ── Header cells (weekday) ── */
+.headerCell {
+  font: var(--t12-medium);
+  color: var(--content-neutral-light);
+  text-align: center;
+  padding: 0 0 var(--padding-and-gap-8);
+  width: 36px;
+}
+
+/* ── Date cells ── */
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-9999);
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 100ms ease,
+    color 100ms ease;
+}
+
+/* Hover */
+.cell[data-hovered] {
+  background: var(--background-neutral-subtle);
+}
+
+/* Today */
+.cell[data-type="today"] {
+  font: var(--t14-semibold);
+  color: var(--content-primary-default);
+}
+
+/* Selected */
+.cell[data-selected] {
+  background: var(--background-primary-default);
+  color: var(--content-others-inverse);
+  font: var(--t14-semibold);
+}
+
+.cell[data-selected][data-hovered] {
+  background: var(--background-primary-hover);
+}
+
+/* Focus visible */
+.cell[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* Outside month */
+.cell[data-outside-month] {
+  color: var(--content-neutral-light);
+  opacity: 0.5;
+}
+
+/* Disabled / unavailable */
+.cell[data-disabled],
+.cell[data-unavailable] {
+  color: var(--content-neutral-light);
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Pressed */
+.cell[data-pressed] {
+  transform: scale(0.92);
+}
+
+/* ════════════════════════════════════════════════
+   RANGE SELECTION — only applies to .range calendars
+   ════════════════════════════════════════════════ */
+
+/* In-range cells (between start and end) */
+.range .cell[data-selected]:not([data-selection-start]):not([data-selection-end]) {
+  background: var(--background-primary-subtle);
+  color: var(--content-primary-default);
+  border-radius: 0;
+  font: var(--t14-regular);
+}
+
+/* Round left side on first column or selection start */
+.range .cell[data-selected]:first-child {
+  border-top-left-radius: var(--radius-9999);
+  border-bottom-left-radius: var(--radius-9999);
+}
+
+/* Round right side on last column or selection end */
+.range .cell[data-selected]:last-child {
+  border-top-right-radius: var(--radius-9999);
+  border-bottom-right-radius: var(--radius-9999);
+}
+
+/* Selection start — fully rounded */
+.range .cell[data-selection-start] {
+  background: var(--background-primary-default);
+  color: var(--content-others-inverse);
+  font: var(--t14-semibold);
+  border-radius: var(--radius-9999);
+}
+
+/* Selection end — fully rounded */
+.range .cell[data-selection-end] {
+  background: var(--background-primary-default);
+  color: var(--content-others-inverse);
+  font: var(--t14-semibold);
+  border-radius: var(--radius-9999);
+}

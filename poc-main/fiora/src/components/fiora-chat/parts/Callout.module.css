@@ -1,0 +1,72 @@
+.root {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--padding-and-gap-12) 14px;
+  /* Figma Fiora/Callout uses a 10px radius; there is no radius-10 token. */
+  border-radius: 10px;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  padding-top: var(--padding-and-gap-2);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-2);
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font: var(--t14-medium);
+}
+
+.body {
+  margin: 0;
+  font: var(--t12-regular);
+}
+
+.default {
+  background: var(--background-common-surface);
+  border: 1px solid var(--border-neutral-light);
+}
+
+.default .title {
+  color: var(--content-neutral-strong);
+}
+
+.default .body {
+  color: var(--content-neutral-medium);
+}
+
+.warning {
+  background: var(--background-warning-subtle);
+}
+
+.warning .icon {
+  color: var(--content-warning-default);
+}
+
+.warning .title,
+.warning .body {
+  color: var(--content-warning-strong);
+}
+
+.error {
+  background: var(--background-danger-subtle);
+}
+
+.error .icon {
+  color: var(--content-danger-default);
+}
+
+.error .title,
+.error .body {
+  color: var(--content-danger-strong);
+}

@@ -1,0 +1,62 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.input:disabled {
+  cursor: default;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--border-neutral-medium);
+  border-radius: var(--radius-4);
+  background: var(--background-common-surface);
+  color: var(--content-others-inverse);
+  pointer-events: none;
+  transition:
+    background-color var(--fiora-duration-fast) var(--fiora-ease),
+    border-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.box svg {
+  opacity: 0;
+  transition: opacity var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.input:checked + .box,
+.box[data-mixed] {
+  border-color: var(--content-neutral-strong);
+  background: var(--content-neutral-strong);
+}
+
+.input:checked + .box svg,
+.box[data-mixed] svg {
+  opacity: 1;
+}
+
+.input:focus-visible + .box {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.input:disabled + .box {
+  opacity: 0.45;
+}

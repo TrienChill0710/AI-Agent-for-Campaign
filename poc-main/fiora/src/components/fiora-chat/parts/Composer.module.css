@@ -1,0 +1,263 @@
+/* Animatable stops for the field's edge fade. */
+@property --fiora-fade-top {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --fiora-fade-bottom {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--padding-and-gap-12) var(--padding-and-gap-12) var(--padding-and-gap-12) 14px;
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-16);
+  background: var(--background-common-surface);
+  box-shadow: var(--fiora-shadow-raised);
+}
+
+/* ── Chips (layers + images) ── */
+.chipsViewport[data-animating] {
+  overflow: hidden;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: var(--padding-and-gap-12);
+}
+
+.chipSlot {
+  display: inline-flex;
+}
+
+/* ── Input ── */
+.inputArea {
+  position: relative;
+}
+
+/* While the area eases to a new height, the field (already at its new
+   height) is clipped to it. */
+.inputArea[data-resizing] {
+  overflow: clip;
+}
+
+.input {
+  /* Fade stops, animated like Sidekick's field: text fades out over the top
+     or bottom 20% only where more text is hidden past that edge. */
+  --fiora-fade-top: 0%;
+  --fiora-fade-bottom: 100%;
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 var(--padding-and-gap-8) 0 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font: var(--t14-regular);
+  line-height: 20px;
+  color: var(--content-neutral-strong);
+  /* Takes its new height at once (the area around it animates, see Composer
+     and .inputArea[data-resizing]), and scrolls past the cap with no visible
+     scrollbar. Overflow stays hidden until the cap. */
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--padding-and-gap-12);
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 var(--fiora-fade-top),
+    #000 var(--fiora-fade-bottom),
+    transparent 100%
+  );
+  transition:
+    --fiora-fade-top 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    --fiora-fade-bottom 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.input[data-scrollable] {
+  overflow-y: auto;
+}
+
+.input[data-fade-top] {
+  --fiora-fade-top: 20%;
+}
+
+.input[data-fade-bottom] {
+  --fiora-fade-bottom: 80%;
+}
+
+.input::-webkit-scrollbar {
+  display: none;
+}
+
+.input::placeholder {
+  color: var(--content-neutral-light);
+}
+
+/* Hidden twin used to measure the text height. */
+.measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 0;
+  min-height: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  transition: none;
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+  margin-top: var(--padding-and-gap-12);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.iconButton,
+.send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-9999);
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--fiora-duration-fast) var(--fiora-ease),
+    color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.iconButton {
+  color: var(--content-neutral-strong);
+}
+
+.iconButton[data-hovered],
+.iconButton[data-pressed] {
+  background: var(--background-neutral-light);
+}
+
+.iconButton[data-disabled] {
+  color: var(--content-others-disable);
+  cursor: not-allowed;
+}
+
+.modelButton {
+  display: flex;
+  /* First in the toolbar: the label lines up with the text above, the hover
+     fill reaches into the padding. */
+  margin-left: -6px;
+  align-items: center;
+  gap: var(--padding-and-gap-2);
+  padding: var(--padding-and-gap-4) var(--padding-and-gap-4) var(--padding-and-gap-4) 6px;
+  border: none;
+  border-radius: var(--radius-6);
+  background: transparent;
+  font: var(--t12-medium);
+  color: var(--content-neutral-strong);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.modelButton[data-hovered],
+.modelButton[data-pressed],
+.modelButton[aria-expanded="true"] {
+  background: var(--background-neutral-light);
+}
+
+.iconButton[data-focus-visible],
+.modelButton[data-focus-visible],
+.send[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 1px;
+}
+
+/* Send: disabled ↔ active only changes color; Send ↔ Stop crossfades the icon. */
+.send {
+  background: var(--background-neutral-light);
+  color: var(--content-others-inverse);
+}
+
+.send[data-state="active"],
+.send[data-state="stop"] {
+  background: var(--background-neutral-strong);
+}
+
+.send[data-state="active"][data-hovered],
+.send[data-state="stop"][data-hovered] {
+  background: var(--background-neutral-strong-hover);
+}
+
+.send[data-disabled] {
+  cursor: default;
+}
+
+.sendIcons {
+  display: grid;
+  place-items: center;
+}
+
+.sendIcon {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.sendIcon[data-visible] {
+  opacity: 1;
+}
+
+/* ── Drop zone: the whole composer becomes the target ── */
+.dropZone {
+  position: absolute;
+  inset: -1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding-and-gap-4);
+  border: 1.5px dashed var(--content-neutral-light);
+  border-radius: var(--radius-16);
+  background: var(--background-neutral-light);
+  color: var(--content-neutral-strong);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.dropZone[data-visible] {
+  opacity: 1;
+}
+
+.dropTitle {
+  margin-top: var(--padding-and-gap-4);
+  font: var(--t14-medium);
+}
+
+.dropHint {
+  font: var(--t12-regular);
+  color: var(--content-neutral-light);
+}

@@ -1,0 +1,87 @@
+/* ── Edit-image transform controls ───────────────────────────────────────
+   Figma `179:97045`. A wrapping row of round 40px icon buttons (12px padding
+   around a 16px glyph) above a centred Replace / Save pair.               */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+}
+
+/* Wraps rather than scrolls: the phone frame cannot hold eight buttons on one
+   line, and the design shows them reflowing. */
+.toolRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+}
+
+.toolButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: var(--padding-and-gap-12);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-9999);
+  background: var(--background-common-surface);
+  color: var(--content-neutral-strong);
+  cursor: pointer;
+  outline: none;
+}
+
+.toolButton:hover {
+  background: var(--background-neutral-light);
+}
+
+.toolButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.actionRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--padding-and-gap-12);
+}
+
+/* Shared box for both CTAs — they differ only in fill and text colour. */
+.replaceButton,
+.saveButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding-and-gap-8);
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-12);
+  border-radius: var(--radius-8);
+  font: var(--t12-bold);
+  cursor: pointer;
+  outline: none;
+}
+
+.replaceButton {
+  border: 1px solid var(--border-neutral-light);
+  background: var(--background-common-surface);
+  color: var(--content-neutral-strong);
+}
+
+.replaceButton:hover {
+  background: var(--background-neutral-light);
+}
+
+.saveButton {
+  border: 1px solid var(--background-neutral-strong);
+  background: var(--background-neutral-strong);
+  color: var(--content-others-inverse);
+}
+
+.replaceButton:focus-visible,
+.saveButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}

@@ -1,0 +1,38 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* 16px rhythm between parts. Spacing lives inside each part so a part that
+   folds away takes its gap with it — nothing jumps. */
+.section {
+  padding-top: var(--padding-and-gap-16);
+  min-width: 0;
+  overflow: visible;
+}
+
+.section:first-child {
+  padding-top: 0;
+}
+
+.lead {
+  overflow: hidden;
+}
+
+/* The lead answer carries the 16px below it, so the row needs none. */
+.disclosure {
+  min-width: 0;
+}
+
+.leadText {
+  padding-bottom: var(--padding-and-gap-16);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+}

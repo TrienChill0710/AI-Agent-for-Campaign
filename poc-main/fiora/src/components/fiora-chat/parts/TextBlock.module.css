@@ -1,0 +1,118 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--padding-and-gap-12);
+  width: 232px;
+  padding: var(--padding-and-gap-12);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-white-default);
+  scroll-snap-align: start;
+  transition: border-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.root[data-selected] {
+  border-color: var(--background-neutral-strong);
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-neutral-medium);
+  border-radius: var(--radius-4);
+  background: var(--background-white-default);
+  color: var(--background-white-default);
+  transition:
+    background-color var(--fiora-duration-fast) var(--fiora-ease),
+    border-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.mark[data-kind="radio"] {
+  border-radius: var(--radius-9999);
+}
+
+.input:checked + .mark {
+  border-color: var(--background-neutral-strong);
+  background: var(--background-neutral-strong);
+}
+
+.input:checked + .mark[data-kind="radio"] {
+  border-width: 5px;
+  background: var(--background-white-default);
+}
+
+.input:focus-visible + .mark {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.title {
+  flex-shrink: 0;
+  font: var(--t14-medium);
+  color: var(--content-neutral-strong);
+}
+
+.meta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font: var(--t12-regular);
+  color: var(--content-neutral-light);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+}
+
+.pair {
+  display: flex;
+  gap: var(--padding-and-gap-8);
+}
+
+.font {
+  flex: 1;
+}
+
+.size {
+  flex-shrink: 0;
+  width: 64px;
+}
+
+/* Fiora carousel: Text blocks side by side, swiped or scrolled sideways. */
+.carousel {
+  display: flex;
+  gap: var(--padding-and-gap-8);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,49 @@
+.root {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+  border-radius: var(--radius-12);
+  background: var(--background-neutral-light);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.region {
+  position: absolute;
+  border: 1px dashed #ffffffe6;
+  border-radius: var(--radius-6);
+  transition:
+    border-color var(--fiora-duration-fast) var(--fiora-ease),
+    background-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.region[data-strong] {
+  border: 2px solid var(--background-neutral-strong);
+  background: #ffffff40;
+}
+
+.number {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-9999);
+  background: var(--background-neutral-strong);
+  color: var(--background-white-default);
+  font: var(--t12-medium);
+  opacity: 0.6;
+  transition: opacity var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.region[data-strong] .number {
+  opacity: 1;
+}

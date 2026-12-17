@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "items": {
+    "67b397c7-7c48-5b9c-83b5-3fd66bbd45de": {
+      "created": [
+        1793724524,
+        1795920928156
+      ],
+      "modified": [
+        1794207446,
+        1795920928156
+      ],
+      "order": [
+        "a2",
+        1795920928412
+      ],
+      "path": [
+        "artwork/personalization-plugins/dynamic-image-poc.md",
+        1795920928156
+      ]
+    }
+  }
+}

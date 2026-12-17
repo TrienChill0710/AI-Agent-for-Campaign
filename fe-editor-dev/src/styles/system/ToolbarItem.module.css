@@ -1,0 +1,77 @@
+/* ── ToolbarItem ─────────────────────────────────────────────────────── */
+/* Specs: Figma 131:66493 — React Aria ToggleButton                    */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-9999);
+  overflow: clip;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 100ms ease;
+  gap: var(--padding-and-gap-0);
+  color: var(--content-neutral-strong);
+}
+
+/* ── Sizes ── */
+.small {
+  width: 24px;
+  height: 24px;
+  padding: var(--padding-and-gap-4);
+}
+
+.medium {
+  width: 36px;
+  height: 36px;
+  padding: var(--padding-and-gap-8);
+}
+
+/* ── Icon ── */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.small .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.medium .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Hover ── */
+.hovered {
+  background-color: var(--background-neutral-light);
+}
+
+/* ── Selected ── */
+.selected {
+  background-color: var(--background-primary-subtle);
+  color: var(--content-primary-default);
+}
+
+/* ── Disabled ── */
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Focus visible ── */
+.focusVisible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}

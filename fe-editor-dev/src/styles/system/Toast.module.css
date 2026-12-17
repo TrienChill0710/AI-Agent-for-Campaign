@@ -1,0 +1,64 @@
+/* ── Toast — Sonner-based ────────────────────────────────────────────── */
+
+.toast {
+  display: flex;
+  width: 371px;
+  padding: var(--padding-and-gap-12);
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+  border-radius: var(--radius-12);
+  background: var(--background-common-inverse);
+  border: 1px solid var(--border-neutral-light);
+  box-shadow: var(--effect-elevation-bottom-100);
+}
+
+/* ── Icon ── */
+.icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.iconSuccess {
+  color: var(--content-success-default, #22c55e);
+}
+
+.iconWarn {
+  color: var(--content-warning-default);
+}
+
+.iconDanger {
+  color: var(--content-danger-default);
+}
+
+/* ── Text ── */
+.textGroup {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--padding-and-gap-2);
+  min-width: 0;
+}
+
+.action {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: var(--t12-semibold);
+  color: var(--content-primary-default);
+  cursor: pointer;
+}
+
+.action:hover {
+  text-decoration: underline;
+}
+
+.title {
+  font: var(--t14-medium);
+  color: var(--content-neutral-strong);
+}
+
+.description {
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}

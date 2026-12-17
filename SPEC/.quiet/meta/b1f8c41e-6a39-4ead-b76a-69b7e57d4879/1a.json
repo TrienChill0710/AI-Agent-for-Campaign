@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "items": {
+    "4619c2e3-43f6-5ff1-a234-b4f61d63da6f": {
+      "created": [
+        1796467276,
+        1796467277137
+      ],
+      "modified": [
+        1796467276,
+        1796467277137
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/image/dynamic-image/product-spec.md",
+        1796483034405
+      ]
+    },
+    "48736ba2-a5a6-5b24-ba49-54ba5f19d8f9": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "aA",
+        1795920928412
+      ],
+      "path": [
+        "mockup/flows-and-analysis/FLOW-warp.md",
+        1795920928156
+      ]
+    },
+    "53d9fed6-5058-5083-bee2-27040ceaf615": {
+      "created": [
+        1795059353,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796484627,
+          "from": "campaign/scenario/README.md"
+        },
+        1796484627110
+      ],
+      "modified": [
+        1795078378,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796484627110
+      ]
+    },
+    "fe1273aa-303d-5f69-9234-26a045320c83": {
+      "created": [
+        1793551739,
+        1796489475184
+      ],
+      "modified": [
+        1796488283,
+        1796489475184
+      ],
+      "path": [
+        "storefront/widget/cart-page/prototype.md",
+        1796489475184
+      ]
+    }
+  }
+}

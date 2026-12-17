@@ -1,0 +1,36 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+}
+
+.text {
+  margin: 0;
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+}
+
+.row {
+  animation: completionIn var(--fiora-duration-slow) var(--fiora-ease) var(--completion-delay, 0ms)
+    backwards;
+}
+
+@keyframes completionIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    animation: none;
+  }
+}

@@ -1,0 +1,237 @@
+/* ── Cart "Edit personalization" editor, drawn inside the cart preview ──
+   Four shells over one body (Figma): desktop Modal `637:77406`, desktop Side
+   drawer `638:78552`, mobile Modal `646:106947`, mobile Bottom sheet
+   `646:107148`. Close/title/artwork/form-column pieces are composed from the
+   Product page's popup so both editors stay visually one family.          */
+
+/* Figma overlay-modal: 10% black wash with a 10px blur, radius/16. */
+.overlay {
+  /* Figma geometry, named once: desktop modal 869 × 604 and drawer 749 wide,
+     each of the 911 × 738 preview frame; drawer close 36px; header row 24px. */
+  --editor-backdrop-blur: 10px;
+  --editor-modal-width: 95.4%;
+  --editor-modal-height: 81.8%;
+  --editor-drawer-width: 82.2%;
+  --editor-drawer-close-size: 36px;
+  --editor-header-min-height: 24px;
+  /* Narrow previews (the app sidebar takes ~260px) shrink the artwork rather
+     than squeezing the form below what its rows can hold. */
+  --editor-form-min-width: 300px;
+
+  /* Queried by the narrow-frame rules at the end of this file. */
+  container: cart-editor / inline-size;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-16);
+  background: color-mix(in srgb, var(--background-neutral-strong) 10%, transparent);
+  backdrop-filter: blur(var(--editor-backdrop-blur));
+  overflow: clip;
+}
+
+.overlay[data-variant="side_drawer"] {
+  justify-content: flex-end;
+}
+
+.overlay[data-variant="bottom_sheet"] {
+  align-items: flex-end;
+}
+
+/* ── Panel ── */
+.panel {
+  /* Receives focus programmatically on open; no ring for a non-control. */
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-24);
+  min-height: 0;
+  padding: var(--padding-and-gap-24);
+  background: var(--background-common-surface);
+  overflow: clip;
+}
+
+/* Desktop modal: 869 × 604 of a 911 × 738 frame. */
+.overlay[data-variant="modal"][data-device="desktop"] .panel {
+  position: relative;
+  width: var(--editor-modal-width);
+  height: var(--editor-modal-height);
+  border-radius: var(--radius-24);
+}
+
+/* Side drawer: 749 of 911 wide, full height, square edge against the frame. */
+.overlay[data-variant="side_drawer"] .panel {
+  width: var(--editor-drawer-width);
+  height: 100%;
+}
+
+/* Mobile modal: 8px inset card. */
+.overlay[data-variant="modal"][data-device="mobile"] .panel {
+  position: relative;
+  width: calc(100% - var(--padding-and-gap-16));
+  height: calc(100% - var(--padding-and-gap-16));
+  padding: var(--padding-and-gap-16);
+  border-radius: var(--radius-24);
+}
+
+/* Bottom sheet: full width, rounded top, 8px of the cart peeking above. */
+.overlay[data-variant="bottom_sheet"] .panel {
+  width: 100%;
+  height: calc(100% - var(--padding-and-gap-8));
+  padding: var(--padding-and-gap-16);
+  border-radius: var(--radius-24) var(--radius-24) 0 0;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-8);
+  flex-shrink: 0;
+  /* Leaves room for the absolutely placed close button in the modal shells. */
+  min-height: var(--editor-header-min-height);
+}
+
+.title {
+  composes: modalTitle from "./personalize-modal-preview.module.css";
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Modal close: 48px hit area pinned to the panel's top-right (Figma
+   `175:72761`, 12px inset). */
+.closeButton {
+  composes: closeButton from "./personalize-modal-preview.module.css";
+  position: absolute;
+  top: var(--padding-and-gap-12);
+  right: var(--padding-and-gap-12);
+  margin: 0;
+}
+
+.overlay[data-device="mobile"] .closeButton {
+  top: var(--padding-and-gap-4);
+  right: var(--padding-and-gap-4);
+}
+
+/* Drawer close: 36px icon button leading the title (Figma `638:78739`). */
+.drawerCloseButton {
+  composes: closeButton from "./personalize-modal-preview.module.css";
+  width: var(--editor-drawer-close-size);
+  height: var(--editor-drawer-close-size);
+  margin: 0;
+}
+
+/* Drawer header Save: small neutral-strong button (Figma `638:78730`). */
+.headerSave {
+  composes: saveButton from "./settings-shell.module.css";
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-12);
+  border-radius: var(--radius-8);
+  font: var(--t12-bold);
+}
+
+/* ── Body ── */
+/* Desktop: artwork and form side by side, 24px apart; the form scrolls. */
+.body {
+  /* Only the mobile body scrolls; the slim bar is inert on desktop. */
+  composes: scrollbarSlim from "./settings-shell.module.css";
+  display: flex;
+  align-items: flex-start;
+  gap: var(--padding-and-gap-24);
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* Mobile: one scrolling column — artwork, form, then the Save button. */
+.overlay[data-device="mobile"] .body {
+  flex-direction: column;
+  align-items: stretch;
+  overflow-y: auto;
+}
+
+.artwork {
+  composes: artwork from "./personalize-modal-preview.module.css";
+  align-self: flex-start;
+  max-height: none;
+  border-radius: var(--radius-12);
+}
+
+.overlay[data-device="mobile"] .artwork {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.artworkImage {
+  composes: artworkImage from "./personalize-modal-preview.module.css";
+}
+
+.formColumn {
+  composes: formColumn from "./personalize-modal-preview.module.css";
+  flex-direction: column;
+  min-width: var(--editor-form-min-width);
+}
+
+/* The clipped form scrolls, so its rows must keep their content height —
+   otherwise flex shrinks them to their `min-height` and wrapped copy (the
+   upload prompt) spills over the next label. Targeted through the form's
+   stable test id: the shared stylesheet is left as the Product page uses it. */
+.formColumn [data-testid="inline-personalize-form"] > * {
+  flex-shrink: 0;
+}
+
+.overlay[data-device="mobile"] .formColumn {
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: var(--padding-and-gap-8);
+}
+
+/* Ring frames for the Save buttons (`HighlightRingFrame`): radius follows the
+   button's own plus the 2px border; the -2px margin cancels that border so the
+   buttons keep their Figma position. */
+.headerSaveFrame {
+  --ring-radius: calc(var(--radius-8) + 2px);
+  flex-shrink: 0;
+  margin: -2px;
+}
+
+.saveFrame {
+  --ring-radius: calc(var(--radius-12) + 2px);
+  width: calc(100% + 4px);
+  margin: -2px;
+}
+
+/* Full-width Save under the fields (Figma `645:86364`). */
+.saveButton {
+  composes: saveButton from "./settings-shell.module.css";
+  width: 100%;
+}
+
+/* ── Narrow desktop frame ──
+   On a small screen the desktop preview frame can be ~340px wide. An 82% drawer
+   (or the inset modal) then cannot seat the artwork beside a 300px form: the
+   form spilled past the panel and the title ran under the header Save. Below
+   this width the desktop shells fill the frame and stack like the mobile ones —
+   artwork over form, one scrolling column. */
+@container cart-editor (max-width: 560px) {
+  .overlay[data-device="desktop"] .panel {
+    width: 100%;
+  }
+
+  .overlay[data-device="desktop"] .body {
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+  }
+
+  .overlay[data-device="desktop"] .artwork {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .overlay[data-device="desktop"] .formColumn {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+}

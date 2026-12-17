@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "items": {
+    "7b1b6177-dd0b-588b-a2a8-2c1ddf462583": {
+      "created": [
+        1796489474,
+        1796489475184
+      ],
+      "modified": [
+        1796489474,
+        1796489475184
+      ],
+      "path": [
+        "storefront/widget/cart-page/",
+        1796489475184
+      ]
+    },
+    "7bc58e55-fcb2-5c17-ae1e-52255d12aacd": {
+      "created": [
+        1796473650,
+        1796473651427
+      ],
+      "modified": [
+        1796473650,
+        1796473651427
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/spotify/product-spec.md",
+        1796473651427
+      ]
+    },
+    "f0120589-1ae5-5d18-93c4-68b28a6ae3d2": {
+      "created": [
+        1789230799,
+        1796489475184
+      ],
+      "modified": [
+        1789230799,
+        1796489475184
+      ],
+      "path": [
+        "storefront/settings/product-page/research/03-button-styles-and-cart.md",
+        1796489475184
+      ]
+    }
+  }
+}

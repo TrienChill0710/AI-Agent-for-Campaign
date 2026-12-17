@@ -1,0 +1,93 @@
+/* ── IconButton ─────────────────────────────────────────────────────── */
+/* Specs: Figma 131:67216 — all values from verified tokens             */
+
+/* ── Base ── */
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-and-gap-0);
+  gap: var(--padding-and-gap-0);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-9999);
+  overflow: clip;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 100ms ease,
+    color 100ms ease;
+}
+
+/* ── Sizes ── */
+.size48 {
+  width: 48px;
+  height: 48px;
+}
+
+.size40 {
+  width: 40px;
+  height: 40px;
+}
+
+.size32 {
+  width: 32px;
+  height: 32px;
+}
+
+.size24 {
+  width: 24px;
+  height: 24px;
+}
+
+.size16 {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Icon ── */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--content-neutral-strong);
+  transition: color 100ms ease;
+}
+
+/* ── Default ── */
+/* bg: transparent, icon: --content-neutral-strong (set in .icon) */
+
+/* ── Hover ── */
+.root[data-hovered] {
+  background-color: var(--background-neutral-medium);
+}
+
+.root[data-hovered] .icon {
+  color: var(--content-neutral-strong);
+}
+
+/* ── Focus visible ── */
+.root[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* ── Disabled ── */
+.root[data-disabled] {
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.root[data-disabled] .icon {
+  color: var(--content-others-disable);
+}
+
+/* ── Hover-Disabled ── */
+.root[data-disabled][data-hovered] {
+  background-color: var(--background-neutral-medium);
+}
+
+.root[data-disabled][data-hovered] .icon {
+  color: var(--content-others-disable);
+}

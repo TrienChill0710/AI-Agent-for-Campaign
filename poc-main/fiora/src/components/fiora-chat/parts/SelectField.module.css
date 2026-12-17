@@ -1,0 +1,38 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.select {
+  width: 100%;
+  height: 28px;
+  padding: 0 26px 0 var(--padding-and-gap-8);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+  color: var(--content-neutral-strong);
+  font: var(--t12-medium);
+  cursor: pointer;
+  appearance: none;
+  transition:
+    background-color var(--fiora-duration-fast) var(--fiora-ease),
+    border-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.select:hover {
+  border-color: var(--border-neutral-medium);
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.icon {
+  position: absolute;
+  right: var(--padding-and-gap-8);
+  color: var(--content-neutral-medium);
+  pointer-events: none;
+}

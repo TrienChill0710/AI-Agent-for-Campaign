@@ -1,0 +1,239 @@
+/* ── Storefront preview overlays ────────────────────────────────────────
+   Zoom lightbox (spec §7.2, Figma `159:65304`).
+
+   Like the personalize modal, this is painted *inside* the preview frame
+   rather than over the editor viewport: the design keeps the sidebar fully
+   visible and usable while the zoom is open, so a merchant can change a
+   setting and watch the zoomed result. Both overlays therefore live in the
+   pane's subtree, not the view's.                                        */
+
+/* ════════ ZOOM LIGHTBOX ════════ */
+/* Fills the storefront frame, which is `position: relative`.
+
+   `absolute`, not `fixed`: a fixed overlay is positioned against the viewport
+   and would cover the sidebar no matter where it sits in the tree. */
+.lightboxOverlay {
+  position: absolute;
+  inset: 0;
+  /* Above the pinned artwork (`1`) and the hint pill (`2`) — see
+     `preview-product.module.css`. Shares the personalize scrim's level, and the
+     two are never open at once. */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* The frame clips its own corners, so the overlay inherits them rather than
+     painting square over a rounded edge. */
+  border-radius: inherit;
+}
+
+/* The scrim: a light wash that blurs the storefront behind it, on its own layer
+   behind the overlay's content.
+
+   The blur is real, and measured rather than assumed — in Figma `159:65304` the
+   product title behind the scrim bottoms out at luminance ~161 where crisp text
+   on white reaches ~30, i.e. washed to a soft grey with no sharp strokes left.
+
+   `backdrop-filter` on this dedicated sibling, never on `.lightboxOverlay`: a
+   filter there makes the overlay the backdrop root for its own children, so the
+   card and the control pill get sampled into their own blur and fringe at the
+   edges. This layer has none of that content to sample.
+
+   A light grey at high opacity, NOT a dark wash at low opacity. Solved from two
+   measurements of that frame rather than guessed: the scrim reads ~#e5e5e5 over
+   the plain storefront, and the storefront's own artwork block shows through at
+   only 12 luminance points below it. A dark scrim cannot satisfy both — at any
+   opacity that reaches #e5e5e5 it leaves the underlying shapes ~24 points
+   apart, which is what made them read as grey blocks. #cfcfcf at 56% lands both
+   numbers (inside ~217, outside ~229). */
+.lightboxScrim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, #cfcfcf 56%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.lightboxModal {
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.lightboxDialog {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Figma places the close glyph at the frame's top-left, over the blurred
+   storefront. It renders ~#616169 there — a mid grey, which
+   `--content-neutral-medium` matches; the near-black strong token would read
+   heavier than the design against this light scrim. */
+.lightboxClose {
+  position: absolute;
+  /* Above the viewport, which fills the frame and follows this button in DOM
+     order — at an equal index the viewport would cover it. */
+  z-index: 2;
+  top: var(--padding-and-gap-12);
+  left: var(--padding-and-gap-12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: var(--radius-9999);
+  background: transparent;
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+  outline: none;
+}
+
+.lightboxClose:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* Above `.lightboxScrim`, which is painted behind everything.
+
+   `pointer-events: none` because this layer fills the whole frame and sits
+   after the close button in DOM order — at an equal index it would otherwise
+   cover the button and swallow its clicks. The artwork inside takes pointer
+   events back, so the image itself stays hit-testable. */
+.lightboxViewport {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* 538 × 538 centred in the 910 × 737 frame (Figma `159:65304`). `max-width`
+   keeps it inside the narrower phone frame, where 538 would overflow.
+
+   Square corners, deliberately: the design draws the enlarged shot as a plain
+   rectangle. A `border-radius` here clips the card's own white fill at each
+   corner, and because the source asset is 1824 × 1140 the `contain` fit
+   letterboxes it — so the rounded corners exposed the blurred storefront behind
+   as four dark marks instead of showing card. */
+/* The card's own size never changes with the zoom: it is the window the
+   magnified image is viewed through, so it stays at the design's 538px and
+   clips whatever the image overflows past it. */
+.lightboxArtwork {
+  width: 538px;
+  max-width: 90%;
+  aspect-ratio: 1 / 1;
+  background: var(--background-common-surface);
+  overflow: hidden;
+  /* The viewport above sets `pointer-events: none` so it cannot swallow the
+     close button's clicks; the artwork takes them back so it stays draggable. */
+  pointer-events: auto;
+}
+
+/* ── Drag to pan while zoomed ──
+   At full zoom the image is scaled past the card that clips it, so its edges
+   sit outside the window. Dragging brings them into view (see `useZoomPan`),
+   bounded so the image always covers the card edge-to-edge. Only offered while
+   zoomed — at fit scale nothing is hidden to pan to. */
+.lightboxArtworkPannable {
+  cursor: grab;
+  /* Stops a drag from being taken as a text/image selection, which aborts the
+     gesture and leaves the browser's own drag ghost trailing the cursor. */
+  user-select: none;
+  /* The gesture is handled from pointer events, so the browser must not also
+     claim the drag for panning or pinch-scrolling on a touch screen. */
+  touch-action: none;
+}
+
+.lightboxArtworkPanning {
+  cursor: grabbing;
+}
+
+/* The design shows the real product shot enlarged, not an empty placeholder.
+   A plain `<img>` for the same reason as `ProductArtwork`: the static import
+   resolves to a bare path in tests, which `next/image` rejects for lacking
+   intrinsic dimensions.
+
+   `pillow-preview.png` was exported from a rounded container and kept the
+   anti-aliased *outside* of that curve as opaque near-black — a dark wedge
+   reaching ~11px into each corner of the 770px file (measured by sampling the
+   asset). A scale crops those corners away: at 538px rendered the widest wedge
+   spans ~8px, so trimming ~2% off every edge clears it with room to spare.
+   `cover` keeps the crop even on all four sides; the pillow is centred with
+   generous margins, so nothing of the product is lost.
+
+   That crop now lives in the component as `BASE_IMAGE_SCALE`, folded into the
+   inline transform the zoom and pan also write — a `transform` here would be
+   overwritten by it and the corners would come back. */
+.lightboxArtworkImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Eased so a zoom step glides; the drag switches it off (below) because the
+     offset already follows the pointer directly and easing makes it lag. */
+  transition: transform 200ms ease;
+}
+
+.lightboxArtworkPanning .lightboxArtworkImage {
+  transition: none;
+}
+
+/* ── Zoom control pill (128 × 40, centred 18px above the bottom) ──
+   Measured off Figma `159:65304`: the pill spans 128 × 40 with a light grey
+   #cdcdcd fill — not the dark wash a viewport lightbox would use. Sampled from
+   that render; no token matches it.
+
+   Above the viewport for the same reason as the close button. */
+.zoomControls {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-16);
+  height: 40px;
+  padding: 0 var(--padding-and-gap-12);
+  border-radius: var(--radius-9999);
+  background: #cdcdcd;
+}
+
+/* All three controls stay mounted at every scale — the design shows `−`, the
+   magnifier and `+` together, greying out whichever action is unavailable
+   rather than removing it, so the pill never changes width. */
+.zoomButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  /* Figma's enabled glyph is #18181b, which `--content-neutral-strong` matches. */
+  color: var(--content-neutral-strong);
+  cursor: pointer;
+  outline: none;
+}
+
+/* #a1a1aa in the design — the same value as `--content-neutral-light`. Used for
+   the static magnifier and for whichever of `−`/`+` cannot act. */
+.zoomButtonMuted {
+  color: var(--content-neutral-light);
+}
+
+.zoomButton:disabled {
+  color: var(--content-neutral-light);
+  cursor: default;
+}
+
+.zoomButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}

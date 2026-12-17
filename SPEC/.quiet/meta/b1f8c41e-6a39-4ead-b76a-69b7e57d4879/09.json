@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "items": {
+    "4970d610-1035-54c4-846d-cbe3d8731b31": {
+      "created": [
+        1796464361,
+        1796464361585
+      ],
+      "modified": [
+        1796464361,
+        1796464361585
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/layer-panel-and-mask/product-spec.md",
+        1796464361585
+      ]
+    },
+    "4dc6d5a5-1345-52cf-8b7a-a3689390290f": {
+      "created": [
+        1794129147,
+        1796483034405
+      ],
+      "modified": [
+        1794207503,
+        1796483034405
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/image/research/meta-filtered-image/README.md",
+        1796483034405
+      ]
+    },
+    "6f6ece7c-b6b0-5e1f-b6da-0c2380781474": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a4",
+        1795920928412
+      ],
+      "path": [
+        "artwork/layout-and-page/",
+        1795920928156
+      ]
+    },
+    "c53b8729-52e2-5982-a0df-5cad689ff760": {
+      "created": [
+        1793870028,
+        1795920928156
+      ],
+      "modified": [
+        1793870028,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "artwork/personalization-plugins/artifacts/plugin-editor-anatomy/",
+        1795920928156
+      ]
+    }
+  }
+}

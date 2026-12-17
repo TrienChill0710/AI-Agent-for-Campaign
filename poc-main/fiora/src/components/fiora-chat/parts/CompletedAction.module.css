@@ -1,0 +1,14 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--padding-and-gap-4);
+  margin: 0;
+  font: var(--t12-medium);
+  color: var(--content-neutral-light);
+  animation: fioraFadeIn var(--fiora-duration-base) var(--fiora-ease) backwards;
+}
+
+.root svg {
+  color: var(--content-success-default);
+}

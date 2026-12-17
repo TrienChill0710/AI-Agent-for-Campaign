@@ -1,0 +1,95 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  min-height: 100dvh;
+  padding: 48px var(--padding-and-gap-32) 96px;
+  background: var(--background-common-canvas);
+}
+
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  max-width: 720px;
+}
+
+.pageTitle {
+  margin: 0;
+  font: var(--t24-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.pageLead {
+  margin: 0;
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+.pageLead a {
+  color: var(--content-primary-default);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-4);
+}
+
+.sectionTitle {
+  margin: 0;
+  font: var(--t18-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.sectionNote {
+  margin: 0;
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 329px);
+  gap: var(--padding-and-gap-24);
+  align-items: start;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+}
+
+.cellLabel {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+.cellBody {
+  padding: var(--padding-and-gap-24) var(--padding-and-gap-16);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+}
+
+.avatarItem {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}

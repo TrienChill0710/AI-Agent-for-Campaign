@@ -1,0 +1,11 @@
+.field {
+  height: 36px;
+}
+
+.segment,
+.segment[data-type="literal"],
+.segment[data-placeholder] {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+  padding: 0;
+}

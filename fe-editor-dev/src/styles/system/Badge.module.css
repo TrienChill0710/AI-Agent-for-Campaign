@@ -1,0 +1,52 @@
+/* ── Badge ─────────────────────────────────────────────────────────────── */
+/* Specs: Figma node 1242:8331 */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Geometry — from specs */
+  padding: var(--padding-and-gap-4) var(--padding-and-gap-8);
+  border-radius: var(--radius-16);
+  gap: var(--padding-and-gap-0);
+  overflow: hidden;
+
+  /* Typography — T12/Semibold → --t12-semibold */
+  font: var(--t12-semibold);
+
+  /* Reset */
+  white-space: nowrap;
+}
+
+/* ── Variant: Active ── */
+.active {
+  background-color: var(--background-success-subtle);
+  color: var(--content-success-strong);
+}
+
+/* ── Variant: Paused ── */
+.paused {
+  background-color: var(--background-warning-subtle);
+  color: var(--content-warning-strong);
+}
+
+/* ── Variant: Draft ── */
+.draft {
+  background-color: var(--background-common-disable);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Variant: Danger ── */
+/* Overdue payments, failed states — signals action is required. */
+.danger {
+  background-color: var(--background-danger-subtle);
+  color: var(--content-danger-default);
+}
+
+/* ── Variant: Info ── */
+/* Neutral status like "Connected" (Figma Badge info, Setting → Integration). */
+.info {
+  background-color: var(--background-info-subtle);
+  color: var(--content-info-strong);
+}

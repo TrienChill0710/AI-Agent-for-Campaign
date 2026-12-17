@@ -1,0 +1,436 @@
+/* ── Storefront Settings shell ──────────────────────────────────────────
+   Figma frame 96:28711 (Live/Storefront Settings).
+
+   Layout: page title + page tab at the top, then a two-column row —
+   sidebar 396.5 and preview 895.5 × 738, 20px gutter, inside a 1312
+   content width with 24px page padding.
+
+   The sidebar stack is taller than the viewport (Figma: 3988px), so it
+   scrolls inside a viewport-height column rather than growing the page. */
+
+.page {
+  /* Vertical rhythm, consumed by sections instead of restating numbers. */
+  --sfs-section-gap: var(--padding-and-gap-20);
+  --sfs-row-height: 48px;
+  --sfs-row-gap: var(--padding-and-gap-12);
+  --sfs-radio-gap: var(--padding-and-gap-8);
+  /* Phone frame (343) + the preview's 16px padding each side: the narrowest the
+     preview column can get before the mock is clipped. */
+  --sfs-preview-min-width: 375px;
+
+  /* Queried by the narrow-width rules at the end of this file. A container,
+     not the viewport: the app sidebar's width decides the room this page has. */
+  container: sfs-page / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-24);
+  width: 100%;
+  /* MainLayout is `h-screen overflow-hidden` and hands children `h-full`, so
+     this fills the slot it is given — 100vh would overflow by the app chrome's
+     height. Anything taller than the viewport scrolls inside the columns.
+
+     `max-height` as well as `height`: the layout's flex child has no
+     `min-height: 0`, so a tall subtree can stretch it past the viewport and
+     push a page-level scrollbar. Capping here keeps the overflow inside the
+     two columns without editing the shared layout. */
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  padding: var(--padding-and-gap-24);
+  background: var(--background-common-canvas);
+  overflow: hidden;
+}
+
+/* ── Top bar: Back · page tabs · Save (Figma 0:408, 1392 × 40) ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-12);
+  flex-shrink: 0;
+}
+
+/* Back and Save share a shape; only the surface differs. */
+.backButton,
+.saveButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding-and-gap-8);
+  flex-shrink: 0;
+  padding: var(--padding-and-gap-10) var(--padding-and-gap-16);
+  border-radius: var(--radius-12);
+  cursor: pointer;
+  outline: none;
+  font: var(--t14-bold);
+  white-space: nowrap;
+}
+
+.backButton {
+  border: 1px solid var(--border-neutral-light);
+  background: var(--background-common-surface);
+  color: var(--content-neutral-strong);
+}
+
+.saveButton {
+  border: 1px solid var(--background-neutral-strong);
+  background: var(--background-neutral-strong);
+  color: var(--content-others-inverse);
+}
+
+.backButton:focus-visible,
+.saveButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* Save is disabled while a save is in flight and while nothing has changed, so
+   the control reads as unavailable rather than merely unresponsive. */
+.saveButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Fills the content row while the settings load or after they fail, so the
+   header keeps its position instead of the page collapsing to the header alone. */
+.status {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding-and-gap-16);
+  min-height: 0;
+  color: var(--content-neutral-medium);
+  font: var(--t14-regular);
+  text-align: center;
+}
+
+.statusRetry {
+  padding: var(--padding-and-gap-10) var(--padding-and-gap-16);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  color: var(--content-neutral-strong);
+  font: var(--t14-bold);
+  cursor: pointer;
+}
+
+.statusRetry:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* ── Content row: sidebar + preview, 20px gutter ── */
+/* ── Content card: sidebar + preview share ONE border (Figma `150:57921`) ──
+   The two columns are panes of a single rounded card, not separate cards —
+   no gap between them, and the card clips so the columns' corners follow it. */
+.content {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  /* Establishes a containing block for the two scrolling panes. Without it,
+     their overflowing content still contributes to the document's height and
+     the whole page gains a scrollbar once a section is expanded, even though
+     every box here is correctly capped to the viewport. */
+  position: relative;
+  border: 1px solid var(--border-common-card-on-surface);
+  /* Literal 20px in Figma — larger than any radius token. */
+  border-radius: 20px;
+  background: var(--background-common-surface);
+  overflow: hidden;
+}
+
+/* A wrapper that exists only to catch pointer and focus events for the preview
+   highlight, grouping the rows that govern one preview element — used by
+   `OptionFormSection` around its three surface-property rows.
+
+   `display: contents` keeps its children as direct flex items of the parent
+   column, so gaps and hairline dividers lay out exactly as they did before the
+   wrapper was introduced. Events still bubble through it: the property removes
+   the box, not the node. */
+.hoverGroup {
+  display: contents;
+}
+
+/* ── Sidebar: fixed width, scrolls within the viewport ── */
+/* Left pane of the content card. Figma: 449 wide, 24 padding → 401 content. */
+.sidebar {
+  /* Shrinks toward 320 once the preview is down to its minimum width. */
+  flex: 0 1 449px;
+  min-width: 320px;
+  /* `min-height: 0` lets this shrink below its content so the overflow scrolls
+     here rather than stretching the card; `position: relative` keeps that
+     overflow from counting toward the document height. */
+  min-height: 0;
+  height: 100%;
+  position: relative;
+  background: var(--background-common-surface);
+  overflow: clip;
+}
+
+/* Two panes side by side (menu, then the active detail screen); sliding this
+   track by one pane width is the menu <-> detail drill-in transition. */
+.sidebarTrack {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  transform: translateX(0%);
+  transition: transform 250ms ease-in-out;
+}
+
+.sidebarTrack[data-open="true"] {
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebarTrack {
+    transition: none;
+  }
+}
+
+.sidebarPane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sfs-section-gap);
+  flex: 0 0 50%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: var(--padding-and-gap-24);
+  overflow-y: auto;
+}
+
+/* ── Scrollbar: slim track, no stepper arrows ──
+   globals.css sets `* { scrollbar-width: thin }`. While `thin` is in effect
+   Chromium uses its native scrollbar renderer, which ignores every
+   `::-webkit-scrollbar-*` rule — that is what drew the wide track with a
+   stepper arrow at each end.
+
+   `auto` releases these panes back to the `::-webkit-` styling below, so
+   the arrows disappear and the width becomes ours. Measured in Chrome 141:
+   `thin` -> 10px native (arrows), `auto` -> webkit track (no arrows).
+
+   BOTH standard properties must be released: globals.css also sets
+   `scrollbar-color`, and either one on its own is enough to keep the native
+   renderer (and its arrows) in play. Measured in Chrome 141 against the real
+   globals — `scrollbar-width:auto` alone still gave 15px with arrows;
+   adding `scrollbar-color:auto` gives the 4px custom bar below.
+
+   NB `scrollbar-width` takes only `auto | thin | none` — a length such as
+   `4px` is invalid, gets dropped, and the global `thin` silently wins again.
+   `none` would hide the bar entirely, so it is not the right answer either.
+   Scoped to this screen; the rest of the app is untouched.
+
+   `.scrollbarSlim` carries the same treatment to the scroll containers inside
+   the preview (the pane body and the option form), which are styled in their own
+   modules and so cannot be reached by the `.sidebar`/`.preview` selectors here.
+   It is exported through `settings-shell` because that is where this behaviour is
+   already explained, and composed in via `composes`. */
+.sidebar,
+.preview,
+.scrollbarSlim {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+.sidebar::-webkit-scrollbar,
+.preview::-webkit-scrollbar,
+.scrollbarSlim::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.preview::-webkit-scrollbar-track,
+.scrollbarSlim::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.preview::-webkit-scrollbar-thumb,
+.scrollbarSlim::-webkit-scrollbar-thumb {
+  background: var(--border-neutral-light);
+  border-radius: 2px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+.preview::-webkit-scrollbar-thumb:hover,
+.scrollbarSlim::-webkit-scrollbar-thumb:hover {
+  background: var(--border-neutral-light);
+}
+
+/* No rule is needed for the stepper arrows: globals.css already hides every
+   `::-webkit-scrollbar-button` variant with `!important`. The arrows that showed
+   up here came from the native renderer, which draws its own and ignores webkit
+   pseudo-elements — releasing `scrollbar-width`/`scrollbar-color` above is what
+   removes them, not a `-button` rule. */
+
+/* ── Menu root: one row per behavior (Figma 190:233693) ── */
+.menuRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+}
+
+.menuRow:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 4px;
+  border-radius: var(--radius-8);
+}
+
+.menuRowMain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+}
+
+.menuRowTitle {
+  font: var(--t18-semibold);
+  letter-spacing: var(--t20-semibold-letter-spacing);
+  color: var(--content-neutral-strong);
+}
+
+.menuRowIcon {
+  flex-shrink: 0;
+  color: var(--content-neutral-strong);
+}
+
+.menuRowDescription {
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Drill-in screen header: back chevron + title (Figma 106:34717) ── */
+/* Pinned to the top of the scrolling sidebar so the screen name and its back
+   affordance stay reachable in a pane far taller than the viewport.
+   `.sidebar` is the scroll container and this is its direct child, so `sticky`
+   resolves against it. The negative insets cancel the sidebar's 24px padding
+   and are paid back as padding, letting the opaque background span the full
+   pane width — otherwise sections would scroll visibly through the gutters.
+
+   `width: auto` + `align-self: stretch` rather than `width: 100%`: 100% would
+   resolve against the sidebar's *content* box (padding excluded) and leave the
+   background 48px narrower than the box the negative margins carve out, so
+   rows would show through at both gutters. Stretching sizes it from the
+   margins instead.
+
+   `isolation: isolate` + a z-index above the controls: section content carries
+   its own small z-indexes — `SegmentedTab`'s `.label` is `position: relative;
+   z-index: 1` so the tab text paints above its sliding pill. Those values live in
+   this same stacking context, so at an equal z-index the later DOM element won
+   and the tab labels ("Square / Rounded / Pill / Custom") scrolled visibly over
+   the header. Isolating makes this a self-contained context and the higher
+   value keeps it above any such incidental control z-index. */
+.screenHeader {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: auto;
+  align-self: stretch;
+  position: sticky;
+  top: calc(var(--padding-and-gap-24) * -1);
+  isolation: isolate;
+  z-index: 10;
+  margin: calc(var(--padding-and-gap-24) * -1) calc(var(--padding-and-gap-24) * -1) 0;
+  padding: var(--padding-and-gap-24) var(--padding-and-gap-24) var(--padding-and-gap-16);
+  background: var(--background-common-surface);
+}
+
+.screenBack {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+}
+
+.screenBack:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 4px;
+  border-radius: var(--radius-8);
+}
+
+.screenBackIcon {
+  flex-shrink: 0;
+  color: var(--content-neutral-strong);
+}
+
+/* Figma `190:231834` — T20/Semibold with letter-spacing/tight (-1px); the
+   shared token is -0.0004em, so the design value is set literally here. */
+.screenTitle {
+  font: var(--t20-semibold);
+  letter-spacing: -1px;
+  color: var(--content-neutral-strong);
+}
+
+/* ── Preview column: header + pane, pinned to the top ── */
+/* Right pane. Canvas-tinted against the white sidebar, as in Figma — the
+   colour change is what separates the panes, not a border. */
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+  /* Basis 0: the preview takes whatever the sidebar leaves and contributes no
+     shrink of its own, so the sidebar keeps its full 449 until the preview is
+     down to its minimum — only then does the sidebar give way. */
+  flex: 1 1 0;
+  min-width: var(--sfs-preview-min-width);
+  /* Scrolls independently of the sidebar — the storefront mock is taller than
+     the viewport on the mobile device setting.
+
+     `hidden`, not `auto`: on desktop the frame is capped to the column height and
+     the option form owns the overflow, so a scrollbar here would mean a sizing
+     bug rather than content to reach. The mobile frame is content-sized and can
+     exceed the column, but it scrolls in its own box inside the pane
+     (`.paneBody`) — keeping the scrollbar in the same place for both devices. */
+  min-height: 0;
+  height: 100%;
+  position: relative;
+  padding: var(--padding-and-gap-16);
+  background: var(--background-common-canvas);
+  overflow-y: hidden;
+}
+
+/* ── Narrow widths ──
+   Below sidebar-min (320) + preview-min (375) the two panes cannot sit side by
+   side, so they stack and split the height, each still scrolling on its own.
+   The top bar may wrap if Back · tabs · Save no longer fit on one row. */
+@container sfs-page (max-width: 700px) {
+  .header {
+    flex-wrap: wrap;
+    row-gap: var(--padding-and-gap-12);
+  }
+
+  .content {
+    flex-direction: column;
+  }
+
+  .sidebar,
+  .preview {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+  }
+
+  .sidebar {
+    border-bottom: 1px solid var(--border-common-card-on-surface);
+  }
+}

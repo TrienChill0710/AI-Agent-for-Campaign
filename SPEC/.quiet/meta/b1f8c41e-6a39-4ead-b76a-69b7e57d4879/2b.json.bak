@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "items": {
+    "1f5e22b6-351d-51a9-92c9-93bf67ce79eb": {
+      "created": [
+        1796489474,
+        1796489475184
+      ],
+      "modified": [
+        1796489474,
+        1796489475184
+      ],
+      "path": [
+        "storefront/widget/",
+        1796489475184
+      ]
+    },
+    "af18c38b-df38-5b65-b017-555bc78436e4": {
+      "created": [
+        1789381276,
+        1796489475184
+      ],
+      "modified": [
+        1794207359,
+        1796489475184
+      ],
+      "path": [
+        "storefront/widget/cart-page/research/shopify-cart-feasibility.md",
+        1796489475184
+      ]
+    },
+    "e4d8fd9a-5670-506b-877a-47f549785746": {
+      "created": [
+        1796489693,
+        1796489693323
+      ],
+      "modified": [
+        1796489693,
+        1796489693323
+      ],
+      "path": [
+        "storefront/widget/product-page/product-spec.md",
+        1796489693323
+      ]
+    }
+  }
+}

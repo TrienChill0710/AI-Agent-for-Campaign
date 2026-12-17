@@ -1,0 +1,85 @@
+.page {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--background-common-surface);
+}
+
+.canvas {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border-neutral-light);
+  background: var(--background-common-surface);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--padding-and-gap-8);
+  padding: var(--padding-and-gap-16);
+  border-bottom: 1px solid var(--border-neutral-light);
+}
+
+.title {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.subtitle {
+  font: var(--t12-regular);
+  color: var(--content-neutral-light);
+}
+
+.scroller {
+  /* Positioned so each turn's offsetTop is measured from the scroll content. */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  /* Scrolls by wheel, trackpad and keys, with no visible scrollbar. */
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+  padding: var(--padding-and-gap-24) var(--padding-and-gap-16);
+}
+
+.turn {
+  min-width: 0;
+}
+
+/* While a sent message glides up, nothing under the pointer reacts to it. */
+.scroller[data-gliding] .messages {
+  pointer-events: none;
+}
+
+.empty {
+  margin: 0;
+  font: var(--t14-regular);
+  color: var(--content-neutral-light);
+}
+
+.empty code {
+  font: var(--t12-regular-mono);
+  color: var(--content-neutral-strong);
+}
+
+.composer {
+  padding: 0 var(--padding-and-gap-16) var(--padding-and-gap-16);
+}

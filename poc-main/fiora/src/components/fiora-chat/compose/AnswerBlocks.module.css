@@ -1,0 +1,17 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Gap as padding, so a leaving block folds its gap away with it. */
+.block {
+  padding-top: var(--padding-and-gap-16);
+}
+
+.block:first-child {
+  padding-top: 0;
+}
+
+.spaced {
+  padding-top: var(--padding-and-gap-16);
+}

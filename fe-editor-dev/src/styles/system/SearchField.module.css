@@ -1,0 +1,150 @@
+/* ── SearchField ────────────────────────────────────────────────────── */
+/* React Aria SearchField wrapper                                      */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+}
+
+/* ── Label ── */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+.required {
+  font: var(--t12-regular);
+  color: var(--content-danger-default);
+}
+
+/* ── Input wrapper ── */
+.inputWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  padding: 0 var(--padding-and-gap-12);
+  background: var(--background-common-inverse);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  overflow: clip;
+  transition:
+    border-color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1),
+    box-shadow 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+  height: 40px;
+}
+
+.inputWrap.small {
+  height: 36px;
+}
+
+/* ── Hover ── */
+.inputWrap[data-hovered] {
+  border-color: var(--border-primary-light-hover);
+}
+
+.root[data-invalid] .inputWrap[data-hovered] {
+  border-color: var(--content-danger-default);
+}
+
+/* ── Focus ── */
+.inputWrap[data-focus-within] {
+  border-color: var(--border-primary-light-selected);
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--border-primary-light-selected) 20%, transparent);
+}
+
+/* ── Disabled ── */
+.root[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.root[data-disabled] .inputWrap {
+  cursor: not-allowed;
+  border-color: var(--border-neutral-light);
+  box-shadow: none;
+}
+
+/* ── Invalid ── */
+.root[data-invalid] .inputWrap {
+  border-color: var(--content-danger-default);
+  outline: none;
+  box-shadow: none;
+}
+
+.root[data-invalid] .inputWrap[data-focus-within] {
+  border-color: var(--content-danger-default);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--content-danger-default) 20%, transparent);
+}
+
+.root[data-invalid] .label {
+  color: var(--content-danger-default);
+}
+
+/* ── Search icon ── */
+.searchIcon {
+  color: var(--content-neutral-medium);
+  flex-shrink: 0;
+}
+
+/* ── Input ── */
+.input {
+  font: var(--t12-medium);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--content-neutral-strong);
+  background: transparent;
+  border: none;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.input::placeholder {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--content-neutral-medium);
+}
+
+.input::selection {
+  background: var(--background-primary-subtle);
+  color: var(--content-primary-default);
+}
+
+/* Hide native search clear button */
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ── Clear button ── */
+.clearBtn {
+  display: none;
+  flex-shrink: 0;
+}
+
+/* Show clear button when field has text */
+.root:not([data-empty]) .clearBtn {
+  display: flex;
+}
+
+/* ── Description ── */
+.description {
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Error ── */
+.errorText {
+  font: var(--t12-regular);
+  color: var(--content-danger-default);
+}

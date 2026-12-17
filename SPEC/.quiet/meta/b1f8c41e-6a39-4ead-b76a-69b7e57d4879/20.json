@@ -1,0 +1,112 @@
+{
+  "v": 1,
+  "items": {
+    "0dedfe8b-23f7-5e92-b499-6fc2e616ac71": {
+      "created": [
+        1796491052,
+        1796491053128
+      ],
+      "modified": [
+        1796491052,
+        1796491053128
+      ],
+      "path": [
+        "mockup/canvas-and-print-area/",
+        1796491053128
+      ]
+    },
+    "39d71bf1-3539-5a20-9617-0701a67e8f08": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796464380,
+          "from": "artwork/layer-panel-and-mask/multiple-layer-behavior/README.md"
+        },
+        1796464380364
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796464380364
+      ]
+    },
+    "39fd8555-a77d-55d1-be96-7cc659b21b96": {
+      "created": [
+        1796464361,
+        1796464361585
+      ],
+      "modified": [
+        1796464361,
+        1796464361585
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/layer-panel-and-mask/multiple-layer-behavior/product-spec.md",
+        1796464361585
+      ]
+    },
+    "3dcf0904-757d-51d8-a8c5-9461400db393": {
+      "created": [
+        1796491052,
+        1796491053128
+      ],
+      "modified": [
+        1796491052,
+        1796491053128
+      ],
+      "path": [
+        "mockup/canvas-and-print-area/product-spec.md",
+        1796491053128
+      ]
+    },
+    "6705935a-e223-51fd-ad74-ade611cc9ead": {
+      "created": [
+        1795789470,
+        1796410603302
+      ],
+      "modified": [
+        1796410601,
+        1796410603302
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "assets/pattern/product-spec.md",
+        1796410603302
+      ]
+    },
+    "ff013523-b309-5fdb-b9a9-d1750e67c88e": {
+      "created": [
+        1796464379,
+        1796464380348
+      ],
+      "modified": [
+        1796464379,
+        1796464380348
+      ],
+      "order": [
+        "Zz",
+        1796484258643
+      ],
+      "path": [
+        "artwork/character/",
+        1796464380348
+      ]
+    }
+  }
+}

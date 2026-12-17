@@ -1,0 +1,68 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+  padding-bottom: var(--padding-and-gap-8);
+}
+
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+  max-width: 100%;
+}
+
+.copy {
+  flex-shrink: 0;
+  opacity: 0;
+  transition:
+    opacity var(--fiora-duration-fast) var(--fiora-ease),
+    color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.root:hover .copy,
+.hover .copy,
+.copy[data-focus-visible] {
+  opacity: 1;
+}
+
+.bubble {
+  max-width: 256px;
+  padding: var(--padding-and-gap-10) var(--padding-and-gap-12);
+  border-radius: var(--radius-16);
+  background: var(--background-neutral-light);
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.withDivider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+}
+
+.chipButton {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-6);
+  background: none;
+  cursor: pointer;
+}
+
+.chipButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 1px;
+}

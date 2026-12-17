@@ -1,0 +1,40 @@
+/* ── Stepper ────────────────────────────────────────────────────────────
+   Design spec §4 Stepper. Tokens for color/typography; literal px only
+   for pure geometry with no token.                                      */
+
+/* A <fieldset> for the accessible grouping, so the UA's default border,
+   margin and padding are reset here. */
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+/* Modal chrome: full-width bordered field, buttons pinned to the edges. */
+.bordered {
+  height: 40px;
+  padding: 0 var(--padding-and-gap-8);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+}
+
+.value {
+  flex: 1 0 0;
+  min-width: 32px;
+  font: var(--t14-medium);
+  color: var(--content-neutral-strong);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.disabled .value {
+  color: var(--content-others-disable);
+}

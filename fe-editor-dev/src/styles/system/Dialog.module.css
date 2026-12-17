@@ -1,0 +1,115 @@
+/* ── Overlay ─────────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-overlay-default);
+}
+
+.overlay[data-entering] {
+  animation: overlayFadeIn 200ms ease-out;
+}
+
+.overlay[data-exiting] {
+  animation: overlayFadeOut 150ms ease-in;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlayFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ── Modal ───────────────────────────────────────────────────────────── */
+.modal {
+  position: relative;
+  outline: none;
+  border-radius: 12px;
+  background: var(--background-common-surface);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  /* Mirrors max-height: a dialog wider than the window would otherwise sit
+     flush against both edges and clip its own toolbar. */
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal[data-entering] {
+  animation: modalSlideIn 250ms ease-out;
+}
+
+.modal[data-exiting] {
+  animation: modalSlideOut 150ms ease-in;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modalSlideOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-neutral-light);
+  flex-shrink: 0;
+}
+
+.title {
+  font: var(--t18-semibold);
+  color: var(--content-neutral-strong);
+  margin: 0;
+}
+
+/* ── Body ────────────────────────────────────────────────────────────── */
+.body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-neutral-light);
+  flex-shrink: 0;
+}

@@ -1,0 +1,221 @@
+/* ── Artwork under edit, inside the personalize popup ────────────────────
+   Figma `179:97087` ("Edit image"). The image frame is 399 × 399 with a 2px
+   info-blue border; the selection box inside it is 286 × 301 with four round
+   grips and a rotate badge centred on its top edge.                       */
+
+.canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* Matches the plain artwork's box exactly, so turning an image tool on never
+     resizes the product shot — the modal grows to fit the toolbar instead. */
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  /* Figma `179:96995`: the edit state swaps the artwork's resting border for
+     a 2px info-blue frame, which is what marks the image as selected. */
+  border: 2px solid var(--background-info-default);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  overflow: clip;
+}
+
+/* Hovering the `Preview with upload image` rows traces this frame with the
+   shared rotating gradient, so the merchant sees which preview element those
+   rows govern. It replaces the resting info-blue border rather than adding to
+   it — both are 2px, so the canvas keeps its exact size and the toolbar
+   beneath never shifts.
+
+   The layout is repeated rather than `composes: canvas`, because that would
+   put two `border` declarations in play — `.canvas`'s info-blue one and the
+   ring's transparent one — with the winner decided by stylesheet order, not
+   by compose order. The blue border won, leaving the gradient invisible
+   behind it. Standing alone, only the ring's border applies. */
+.canvasHighlighted {
+  composes: highlightRing from "./preview-product.module.css";
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-12);
+  /* The colour painted inside the ring: the canvas's own surface, so only the
+     2px gradient band shows. */
+  --highlight-inner: var(--background-common-surface);
+  overflow: clip;
+}
+
+/* The product shot behind the edit, filling the frame edge to edge.
+
+   Painted at its true colour — no dim, no desaturation. The merchant is judging
+   how the buyer's photo will actually sit on this product, and a filtered
+   backdrop would misrepresent the very colours they are checking. The black
+   frame around the photo is what marks the subject, so the separation costs
+   nothing. It is a backdrop, so it never takes pointer events — every press
+   inside the frame belongs to a gesture. */
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Wraps the photo, its box, grips and badge so a single transform moves them
+   as one — the frame is the photo's own edge, not a window it slides behind. */
+.selection {
+  position: absolute;
+  /* 286 / 399 ≈ 71.7% wide, 301 / 399 ≈ 75.4% tall, centred on both axes.
+
+     Sized by symmetric insets rather than by `width`/`height` plus a 50% anchor:
+     the box is the photo's frame, so it must start centred over the image it
+     bounds, and the margin-pullback trick cannot centre it vertically —
+     percentage margins resolve against the container's *width* on every side, so
+     the vertical value would be half the wrong dimension. Insets have no such
+     asymmetry, and they leave `transform` free for the live pan/zoom/rotate the
+     component writes inline. (The design's own `top: calc(50% - 58px)` nudge
+     belonged to a fixed window the artwork slid behind, which this is not.) */
+  inset: 12.3% 14.15%;
+  /* Grabbable: dragging the selection pans the artwork. The grips and badge
+     inside claim their own pointer events for resize and rotate. */
+  pointer-events: auto;
+  /* Stops a drag from selecting the product copy beside the frame, and from
+     starting the browser's native image drag — either would abort the
+     gesture halfway through. */
+  touch-action: none;
+  user-select: none;
+}
+
+/* Only while `Allow move` is on: the cursor is a promise that the box can be
+   dragged, and it must not be made where the gesture is refused. */
+.selectionMovable {
+  cursor: grab;
+}
+
+/* While a gesture runs the cursor must not flip back to `grab` as the pointer
+   crosses a grip, so the active state is painted from the frame down. */
+.selectionDragging,
+.selectionDragging .topLeft,
+.selectionDragging .topRight,
+.selectionDragging .bottomLeft,
+.selectionDragging .bottomRight,
+.selectionDragging .rotateBadge {
+  cursor: grabbing;
+}
+
+/* The uploaded photo, filling the frame the box draws.
+
+   `cover` rather than `contain`: the photo must sit flush against the frame on
+   every side, and `contain` letterboxes anything that is not square — a portrait
+   photo would leave bare gutters left and right, with the black border bounding
+   empty space rather than the image. Covering crops the overflowing axis
+   instead, which is what the buyer's own zoom and pan are then for.
+
+   The photo fills the wrapper, and the wrapper is what the transform moves, so
+   the frame and the image can never come apart. */
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The press belongs to the wrapper's move gesture, not to the image — and a
+     native image drag would abort that gesture mid-stroke. */
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Figma `336:70119`: a hairline box around the photo, with the grips straddling
+   its corners. Flush with the wrapper — the photo fills the same box, so any
+   inset here would draw the frame inside the image instead of on its edge. */
+.selectionBox {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border-neutral-strong);
+}
+
+/* ── Corner grips (Figma `336:70120`–`336:70123`) ──
+   12px filled circles centred on the box's corners. */
+.topLeft,
+.topRight,
+.bottomLeft,
+.bottomRight {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-9999);
+  background: var(--border-neutral-strong);
+  /* Drag a corner to scale. `touch-action` keeps a touch drag from scrolling
+     the settings column instead of resizing. */
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+/* A 12px dot is a small target for a drag, so each grip claims a 32px hit area
+   without growing the circle the design draws. */
+.topLeft::after,
+.topRight::after,
+.bottomLeft::after,
+.bottomRight::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+/* The two trailing corners run along the opposite diagonal, so they take the
+   mirrored resize cursor. */
+.topRight,
+.bottomLeft {
+  cursor: nesw-resize;
+}
+
+/* Centred on the wrapper's four corners, which is where `.selectionBox` now
+   draws its border — the grips have to straddle the frame the buyer sees, so
+   they follow the box rather than carrying insets of their own. */
+.topLeft {
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+.topRight {
+  right: 0;
+  top: 0;
+  transform: translate(50%, -50%);
+}
+
+.bottomLeft {
+  left: 0;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+}
+
+.bottomRight {
+  right: 0;
+  bottom: 0;
+  transform: translate(50%, 50%);
+}
+
+/* Figma `336:70383`: the rotate glyph rides above the box's top edge. */
+.rotateBadge {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -100%);
+  color: var(--content-neutral-strong);
+  /* Drag the badge to rotate. No `grab` here: this turns rather than moves,
+     and the crosshair reads as a pivot. */
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Same reasoning as the grips: a comfortable target around a small glyph. */
+.rotateBadge::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}

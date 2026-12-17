@@ -1,0 +1,23 @@
+.radioGroup > div {
+  gap: var(--padding-and-gap-16);
+}
+
+.radio > span:first-child {
+  width: 18px;
+  height: 18px;
+  border-width: 1.8px;
+}
+
+.radio > span:first-child::after {
+  width: 9px;
+  height: 9px;
+}
+
+.radio > span:last-child {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+.radio[data-selected] > span:last-child {
+  color: var(--content-primary-default);
+}

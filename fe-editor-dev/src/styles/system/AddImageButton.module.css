@@ -1,0 +1,44 @@
+/* ── AddImageButton ─────────────────────────────────────────────────── */
+/* Specs: Figma 131:66482 — React Aria Button                          */
+
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--border-primary-light);
+  border-radius: var(--radius-8);
+  background: transparent;
+  overflow: clip;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 100ms ease;
+}
+
+.icon {
+  color: var(--content-primary-default);
+  flex-shrink: 0;
+}
+
+/* ── Hover ── */
+.hovered {
+  border-color: var(--border-primary-light-hover);
+}
+
+/* ── Press ── */
+.pressed {
+  border-color: var(--border-primary-light-pressed);
+}
+
+/* ── Disabled ── */
+.root[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Focus visible ── */
+.root[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}

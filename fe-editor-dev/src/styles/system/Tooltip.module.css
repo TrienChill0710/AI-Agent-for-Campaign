@@ -1,0 +1,51 @@
+/* ── Tooltip ────────────────────────────────────────────────────────── */
+/* Base styles — customize with your design tokens                     */
+
+.tooltip {
+  font: var(--t12-medium);
+  color: var(--content-others-inverse);
+  background: var(--background-neutral-strong);
+  padding: var(--padding-and-gap-4) var(--padding-and-gap-8);
+  border-radius: var(--radius-12);
+  max-width: 200px;
+  word-wrap: break-word;
+}
+
+/* Tooltip in order details */
+.tooltip.medium {
+  font: var(--t14-medium);
+  padding: var(--padding-and-gap-4) var(--padding-and-gap-12);
+  border: 1px solid var(--border-neutral-light);
+}
+
+/* Exit handled by React Aria */
+.tooltip[data-exiting] {
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+.content {
+  display: block;
+}
+
+/* ── Arrow ── */
+.arrow {
+  display: block;
+}
+
+.arrow svg {
+  fill: var(--background-neutral-strong);
+  stroke: none;
+}
+
+.arrow[data-placement="bottom"] {
+  transform: rotate(180deg);
+}
+
+.arrow[data-placement="left"] {
+  transform: rotate(90deg);
+}
+
+.arrow[data-placement="right"] {
+  transform: rotate(-90deg);
+}

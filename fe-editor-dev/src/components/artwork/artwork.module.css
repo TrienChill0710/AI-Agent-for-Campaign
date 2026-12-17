@@ -1,0 +1,212 @@
+.buttonWrapFull {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.createCard {
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0;
+  height: 88px !important;
+  padding: 20px !important;
+  border: none !important;
+  border-radius: 16px !important;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  isolation: isolate;
+  transition:
+    transform 120ms ease,
+    filter 120ms ease;
+  border-bottom: none !important;
+}
+
+.createCard[data-hovered] {
+  border-bottom: none !important;
+}
+
+.createCard:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.02);
+}
+
+.createCard:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.createCardLabel {
+  position: relative;
+  z-index: 1;
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.createCardBack,
+.createCardFront {
+  position: absolute;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.createCardBack {
+  top: 22px;
+  right: 51px;
+  width: 70px;
+  height: 90px;
+}
+
+.createCardFront {
+  top: 14px;
+  right: -2px;
+  width: 124px;
+  height: 88px;
+}
+
+.createCard.createCardPink {
+  background: var(--background-primary-subtle);
+}
+
+.createCard.createCardBlue {
+  background: #dcecff;
+}
+
+.createCard.createCardPurple {
+  background: #f2e0ff;
+}
+
+.artworkCard {
+  position: relative;
+  display: flex;
+  min-height: 237px;
+  width: 100%;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  border-radius: 24px;
+  background: transparent;
+  padding: 12px;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.artworkCard:hover {
+  background: var(--background-neutral-light);
+}
+
+.artworkCard:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.artworkPreview {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border-neutral-light);
+  border-radius: 16px;
+  background: var(--background-common-canvas);
+}
+
+.artworkCanvas {
+  border-radius: 8px;
+  background: var(--background-common-surface);
+  box-shadow:
+    0 1px 4px rgb(0 0 0 / 0.1),
+    0 0 24px rgb(0 0 0 / 0.1);
+}
+
+.artworkPreviewSelected {
+  border: 2px solid var(--border-primary-default);
+}
+
+.artworkInfoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.artworkTextBlock {
+  min-width: 0;
+  flex: 1;
+}
+
+.artworkMenuButton {
+  display: inline-flex;
+  height: 36px;
+  width: 36px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  padding: 0;
+  color: var(--content-neutral-medium);
+}
+
+.artworkMenuButton[data-hovered] {
+  background: var(--background-neutral-medium);
+  color: var(--content-neutral-strong);
+}
+
+.artworkMenuButton[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.contextMenuList {
+  min-width: 144px !important;
+  gap: 4px !important;
+  padding: 4px !important;
+}
+
+.contextMenuMenuItem {
+  min-height: 36px;
+  padding: 8px 12px !important;
+  font: var(--t14-regular) !important;
+  border-radius: 8px !important;
+}
+
+.contextMenuMenuItem[data-hovered],
+.contextMenuMenuItem[data-focus-visible] {
+  background: var(--background-primary-subtle) !important;
+  color: var(--content-primary-default) !important;
+  font-weight: 500;
+}
+
+.moveFloatingClose span,
+.toolbarDismiss span,
+.toolbarAction span {
+  color: var(--content-neutral-medium);
+}
+
+.moveFloatingClose span {
+  color: var(--content-neutral-strong);
+}
+
+.cardDuplicateHighlight {
+  animation: cardDuplicateHighlight 1.6s ease both;
+}
+
+@keyframes cardDuplicateHighlight {
+  0%,
+  55% {
+    box-shadow: 0 0 0 2px var(--border-primary-default);
+    background: var(--background-primary-subtle);
+  }
+
+  100% {
+    box-shadow: 0 0 0 2px transparent;
+    background: transparent;
+  }
+}

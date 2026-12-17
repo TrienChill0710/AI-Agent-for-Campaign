@@ -1,0 +1,32 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cat body -->
+  <ellipse cx="50" cy="65" rx="25" ry="20" fill="#FF8C42"/>
+  
+  <!-- Cat head -->
+  <circle cx="50" cy="35" r="20" fill="#FF8C42"/>
+  
+  <!-- Cat ears -->
+  <path d="M35 25 L42 15 L48 25 Z" fill="#FF8C42"/>
+  <path d="M52 25 L58 15 L65 25 Z" fill="#FF8C42"/>
+  
+  <!-- Cat eyes -->
+  <circle cx="44" cy="32" r="3" fill="#000"/>
+  <circle cx="56" cy="32" r="3" fill="#000"/>
+  <circle cx="44" cy="31" r="1" fill="#FFF"/>
+  <circle cx="56" cy="31" r="1" fill="#FFF"/>
+  
+  <!-- Cat nose -->
+  <path d="M48 38 L52 38 L50 42 Z" fill="#FF6B1A"/>
+  
+  <!-- Cat mouth -->
+  <path d="M50 42 Q44 45 40 42" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M50 42 Q56 45 60 42" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Cat tail -->
+  <path d="M75 65 Q80 50 75 35 Q70 30 65 35" stroke="#FF8C42" stroke-width="8" fill="none" stroke-linecap="round"/>
+  
+  <!-- Cat stripes -->
+  <path d="M35 30 Q50 28 65 30" stroke="#FF6B1A" stroke-width="2" fill="none"/>
+  <path d="M30 55 Q50 53 70 55" stroke="#FF6B1A" stroke-width="2" fill="none"/>
+  <path d="M30 70 Q50 68 70 70" stroke="#FF6B1A" stroke-width="2" fill="none"/>
+</svg>

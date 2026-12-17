@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "items": {
+    "5ea3ee0a-b378-5a37-97a8-64b166082d4e": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796483034,
+          "from": "artwork/vector/research/RESEARCH-customily-auto-option-generation.md"
+        },
+        1796483034546
+      ],
+      "modified": [
+        1794197439,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796483034546
+      ]
+    },
+    "b1688827-98d0-58c7-9dfc-939df249c319": {
+      "created": [
+        1793726203,
+        1795920928156
+      ],
+      "modified": [
+        1793759629,
+        1795920928156
+      ],
+      "order": [
+        "a5",
+        1795920928412
+      ],
+      "path": [
+        "artwork/personalization-plugins/current-system-assessment.md",
+        1795920928156
+      ]
+    },
+    "f4b500f3-c377-5031-8337-b6e68a5cb5e0": {
+      "created": [
+        1796458475,
+        1796458477620
+      ],
+      "modified": [
+        1796458475,
+        1796458477620
+      ],
+      "path": [
+        "artwork/overview.md",
+        1796458477620
+      ]
+    }
+  }
+}

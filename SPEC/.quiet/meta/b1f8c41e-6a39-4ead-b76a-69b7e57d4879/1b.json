@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "items": {
+    "0478b58f-e7ce-56c7-ad3e-634050276e36": {
+      "created": [
+        1793872256,
+        1795920928156
+      ],
+      "modified": [
+        1793872256,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "artwork/personalization-plugins/artifacts/plugin-editor-anatomy/fixtures/README.md",
+        1795920928156
+      ]
+    },
+    "562676d6-4605-56c9-b7a6-7a6c3954b808": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796465468,
+          "from": "artwork/image/README.md"
+        },
+        1796465468148
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796465468148
+      ]
+    },
+    "d3d9ce64-2137-5a86-9ad0-9ad1d0a4f15a": {
+      "created": [
+        1792339745,
+        1795920928156
+      ],
+      "modified": [
+        1794206953,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "artwork/layout-and-page/research/RESEARCH-customily-page-mechanism.md",
+        1795920928156
+      ]
+    },
+    "f0d33f0b-d1ea-5d71-827a-95ccd0c1aaa6": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "path": [
+        "storefront/",
+        1795920928156
+      ],
+      "root_order": [
+        "a7",
+        1795920928412
+      ]
+    }
+  }
+}

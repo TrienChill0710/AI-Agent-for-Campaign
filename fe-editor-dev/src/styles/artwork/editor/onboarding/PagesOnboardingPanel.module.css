@@ -1,0 +1,22 @@
+/* Pages onboarding overlay (Figma 9924:22760 "Onboard", frame 9924:22761).
+   Figma applies `blur(5px)` directly to the rest of the editor's UI rather
+   than a tinted scrim — the "dimming" in the design is the blur itself, no
+   dark wash. `backdrop-filter` lives on its own layer (`.scrim`), never on
+   `.overlay` alongside the panel: a filter on the same element as other
+   content makes that element the backdrop root for its own children, so the
+   panel would get sampled into its own blur and fringe at the edges (see
+   `storefront-settings/overlays.module.css` for the same gotcha). */
+.overlay {
+  position: fixed;
+  inset: 0;
+  /* Below the Popover (`z-index: 90 !important`, `Popover.module.css`) so the
+     Pages dropdown stays sharp and on top; above the editor's own panels/
+     toolbars (z-10..z-20) per DESIGN.md's z-index scale. */
+  z-index: 50;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(5px);
+}

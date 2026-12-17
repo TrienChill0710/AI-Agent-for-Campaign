@@ -1,0 +1,38 @@
+/* Fiora/Button — 30px pill on top of the system Button.
+   The repeated class beats the system `.fill.small` pair without !important. */
+.button.button.button {
+  height: 30px;
+  padding: 0 var(--padding-and-gap-12);
+  border-radius: var(--radius-9999);
+  gap: var(--padding-and-gap-4);
+  transition:
+    background-color var(--fiora-duration-fast) var(--fiora-ease),
+    border-color var(--fiora-duration-fast) var(--fiora-ease),
+    color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.button.button.button > span {
+  font: var(--t12-medium);
+}
+
+.secondary.secondary.secondary {
+  background-color: var(--background-common-surface);
+}
+
+.secondary.secondary.secondary[data-hovered] {
+  background-color: var(--background-neutral-light);
+}
+
+/* Ghost: same pill as the others, no fill until hover. The hover fill stays
+   inside the button, so it never runs into the button next to it. */
+.ghost.ghost.ghost {
+  background-color: transparent;
+  border: none;
+}
+
+/* Hover = light fill and dark label (Figma). The system ghost's hover
+   underline doesn't belong on a pill. */
+.ghost.ghost.ghost[data-hovered] {
+  background-color: var(--background-neutral-light);
+  border: none;
+}

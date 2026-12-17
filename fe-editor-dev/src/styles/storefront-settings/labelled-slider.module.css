@@ -1,0 +1,80 @@
+/* ── Labelled slider ────────────────────────────────────────────────────
+   Design spec §4 Slider: numeric field above-right, rail labels below.  */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  width: 100%;
+}
+
+/* ── Caption group left, numeric field right (Figma `336:66781`) ────────
+   Mirrors the `Option styles` custom-size row so both blocks read alike. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+  width: 100%;
+}
+
+/* Takes the remaining width so the field is pushed to the trailing edge;
+   with no caption the field alone still lands right. */
+.captionGroup {
+  display: flex;
+  flex: 1 0 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--padding-and-gap-4);
+}
+
+/* 12px Medium — sub-block label, smaller than the 14px semibold heading. */
+.caption {
+  font: var(--t12-medium);
+  color: var(--content-neutral-strong);
+}
+
+.helper {
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Numeric read-out ──
+   Sized by content like `Option styles`, not the old fixed 61 × 36 box. */
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-16);
+  border: 1.5px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* `system/Slider` hardcodes a 200px root shared by many call sites — widen
+   it here only, so no other slider changes. */
+.slider {
+  width: 100%;
+}
+
+/* ── Min/max rail labels ── */
+.rail {
+  display: flex;
+  justify-content: space-between;
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+.disabled .field,
+.disabled .rail {
+  color: var(--content-others-disable);
+}

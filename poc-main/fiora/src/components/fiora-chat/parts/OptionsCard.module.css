@@ -1,0 +1,41 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  width: 100%;
+  padding: var(--padding-and-gap-16);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  box-shadow: var(--fiora-shadow-raised);
+}
+
+.question {
+  margin: 0;
+  font: var(--t14-medium);
+  color: var(--content-neutral-strong);
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* A small label inside the slot, e.g. "Preview". */
+.slotLabel {
+  margin: var(--padding-and-gap-4) 0 0;
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}

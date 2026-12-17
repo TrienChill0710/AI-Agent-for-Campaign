@@ -1,0 +1,170 @@
+.popover {
+  position: absolute;
+  top: calc(100% + 11px);
+  left: 0;
+  z-index: 20;
+  width: 292px;
+  background: #fff;
+  box-shadow: var(--effect-elevation-bottom-100);
+  cursor: default;
+}
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+  border: 1px solid #ebebeb;
+  border-radius: 12px;
+}
+
+.monthSelector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 16px;
+}
+
+.monthDropdowns {
+  display: flex;
+  gap: 8px;
+}
+
+.monthDropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font: var(--t12-medium);
+  color: #333;
+}
+
+.monthDropdown select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.arrows {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.arrow {
+  display: flex;
+  color: #18181b;
+  cursor: pointer;
+  outline: none;
+}
+
+.arrow[data-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.grid {
+  width: calc(100% + 44px);
+  margin: 0 -22px;
+  border-collapse: separate;
+  border-spacing: 22px 0;
+  table-layout: fixed;
+}
+
+.weekday {
+  padding: 0;
+  font: var(--t12-semibold);
+  color: #333;
+  text-align: center;
+}
+
+.grid tbody td {
+  padding: 16px 0 0;
+}
+
+.grid tbody tr:first-child td {
+  padding-top: 9px;
+}
+
+.day {
+  position: relative;
+  isolation: isolate;
+  font: var(--t12-medium);
+  color: #666;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.day::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+.day[data-hovered]::before,
+.day[data-focus-visible]::before {
+  background: var(--background-neutral-light-hover);
+}
+
+.day[data-selected] {
+  color: #fff;
+}
+
+.day[data-selected]::before {
+  background: var(--background-primary-default);
+}
+
+.day[data-outside-month] {
+  visibility: hidden;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.option[data-active] {
+  background: var(--background-neutral-light);
+}
+
+.optionTitle {
+  overflow: hidden;
+  font: var(--t14-medium);
+  color: var(--content-neutral-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.optionDescription {
+  overflow: hidden;
+  font: var(--t12-regular);
+  color: #757575;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  padding: 8px 12px;
+  font: var(--t14-medium);
+  color: var(--content-neutral-light);
+}

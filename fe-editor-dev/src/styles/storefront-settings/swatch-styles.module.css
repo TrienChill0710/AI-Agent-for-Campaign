@@ -1,0 +1,131 @@
+/* ── Swatch styles section ──────────────────────────────────────────────
+   Design spec §5.2 / §4 Radio card — icon grid. `IconRadioCard` is a single
+   cell by design; the 3-up grid and the size sub-group stack live here so
+   they don't leak into the shared primitive.                             */
+
+/* Type — 3-up icon radio grid, 8px gaps (spec §4: 128.33 × 70 each).
+
+   `RadioGroup` puts `className` on its root and stacks the options in an inner
+   `.options` div, so the grid has to target that child — setting it on the root
+   leaves the options column-stacked. Scoped here rather than in the shared
+   RadioGroup module so no other radio group changes. */
+.typeGrid > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+}
+
+/* Size — segmented control plus the dependent custom-size sub-group. */
+.sizeGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  width: 100%;
+}
+
+/* Custom size sub-group — row then slider, 12px apart. Figma draws no card
+   here: the row sits directly on the sidebar surface, no padding or fill. */
+.customSize {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  width: 100%;
+}
+
+/* Label group left, numeric field right, 4px apart (Figma `336:66781`). */
+.customSizeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+  width: 100%;
+}
+
+/* Takes the remaining width so the field is pushed to the trailing edge. */
+.customSizeLabelGroup {
+  display: flex;
+  flex: 1 0 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--padding-and-gap-4);
+}
+
+/* 12px Medium — the sub-block label, deliberately smaller than the 14px
+   semibold "Type"/"Size" headings above it. */
+.customSizeLabel {
+  font: var(--t12-medium);
+  color: var(--content-neutral-strong);
+}
+
+.customSizeHelper {
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* Field + unit suffix. Figma sizes this by content; a fixed width is kept so
+   the native number spinner doesn't clip two-digit values. */
+.customSizeField {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+  flex-shrink: 0;
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-16);
+  border: 1.5px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+}
+
+/* Borderless — the surrounding `.customSizeField` draws the box. */
+.customSizeInput {
+  width: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.customSizeInput:focus-visible {
+  outline: none;
+}
+
+.customSizeUnit {
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* `system/Slider` hardcodes a 200px root shared by 25 call sites — widen it
+   here only, so no other slider changes. */
+.customSizeSlider {
+  width: 100%;
+}
+
+.customSizeRail {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Type glyphs ────────────────────────────────────────────────────────
+   Figma (`336:66781`) draws these as bordered boxes that differ only in
+   corner radius, not as icons — a 24px box holding a 22px 1.5px-stroked
+   shape. Colour is inherited so the selected card tints the glyph. */
+.shapeSquare,
+.shapeCircle,
+.shapeRound {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid currentColor;
+}
+
+.shapeCircle {
+  border-radius: 100px;
+}
+
+.shapeRound {
+  border-radius: 6px;
+}

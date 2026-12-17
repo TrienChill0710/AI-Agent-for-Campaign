@@ -1,0 +1,225 @@
+{
+  "name": "Campaign agent",
+  "revision": 9,
+  "pages": [
+    {
+      "id": "c932cfb5-b72f-433a-90f1-83309ba44d4c",
+      "title": "Campaign agent"
+    },
+    {
+      "id": "0e19ea02-2c07-4e73-a097-00bb3ad3e415",
+      "title": "Page 2"
+    }
+  ],
+  "frames": [
+    {
+      "title": "Create option sets",
+      "width": 1440,
+      "height": 1024,
+      "entry": "index.html",
+      "x": 56,
+      "y": 56,
+      "id": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+      "version": "f57d5d35-75ba-4513-b1e3-494fca621f51",
+      "pageId": "c932cfb5-b72f-433a-90f1-83309ba44d4c"
+    },
+    {
+      "title": "Fiora – Artwork Editor (POC)",
+      "width": 1440,
+      "height": 900,
+      "entry": "index.html",
+      "id": "b6f1bbe3-13f0-4f15-a261-887482b5d3b7",
+      "version": "b08d58b8-c3d9-4cbf-b8ae-49327d4b1936",
+      "liveTarget": "http://127.0.0.1:5174/",
+      "pageId": "c932cfb5-b72f-433a-90f1-83309ba44d4c",
+      "x": 1568,
+      "y": 56
+    },
+    {
+      "title": "Campaign Settings · Fiora",
+      "width": 1280,
+      "height": 800,
+      "entry": "Campaign-Settings-Fiora.html",
+      "x": 3080,
+      "y": 56,
+      "id": "acf40200-b626-428d-ad40-3a3d45bf64f7",
+      "version": "19f26470-97e9-476a-8f0f-dacb3c8e2cac",
+      "pageId": "c932cfb5-b72f-433a-90f1-83309ba44d4c",
+      "device": "desktop"
+    }
+  ],
+  "comments": [],
+  "texts": [],
+  "refine": {
+    "revision": 1,
+    "revertRevision": 0,
+    "groups": [],
+    "copies": [],
+    "history": [
+      {
+        "frameId": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+        "title": "Create option sets",
+        "previousVersion": "a0f1d356-3ba5-4976-a94f-20d302c93940",
+        "newVersion": "f57d5d35-75ba-4513-b1e3-494fca621f51",
+        "replacedAt": "2026-12-14T14:40:36.722Z"
+      }
+    ],
+    "redo": []
+  },
+  "frameVersions": [
+    {
+      "frameId": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+      "version": "a0f1d356-3ba5-4976-a94f-20d302c93940",
+      "entry": "index.html",
+      "publishedAt": "2026-12-14T14:40:28.402Z"
+    },
+    {
+      "frameId": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+      "version": "f57d5d35-75ba-4513-b1e3-494fca621f51",
+      "entry": "index.html",
+      "publishedAt": "2026-12-14T14:40:36.722Z"
+    },
+    {
+      "frameId": "acf40200-b626-428d-ad40-3a3d45bf64f7",
+      "version": "19f26470-97e9-476a-8f0f-dacb3c8e2cac",
+      "entry": "Campaign-Settings-Fiora.html",
+      "publishedAt": "2026-12-16T15:50:40.001Z"
+    }
+  ],
+  "frameVerifications": [
+    {
+      "frameId": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+      "version": "a0f1d356-3ba5-4976-a94f-20d302c93940",
+      "verification": {
+        "comparison": {
+          "status": "skipped",
+          "reason": "Rendering only. No app route URL was supplied."
+        },
+        "status": "passed",
+        "tailwind": {
+          "status": "skipped",
+          "reason": "No Tailwind CSS was detected and no app source was supplied."
+        },
+        "buildId": "b1ab9123d06e01d5c58c3966bfa880e0a7ca3c5dd70c3bdbb5702478d859444b",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "verifiedAt": "2026-12-14T14:40:28.387Z",
+        "durationMs": 2978,
+        "id": "cfd80bfb-ed30-487f-b21b-26d71a57ccf8",
+        "screenshot": "/Users/nguyentoan/Documents/Campaign agent/.collab/verifications/cfd80bfb-ed30-487f-b21b-26d71a57ccf8/b1ab9123d06e01d5c58c3966bfa880e0a7ca3c5dd70c3bdbb5702478d859444b.png",
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "frameId": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+      "version": "f57d5d35-75ba-4513-b1e3-494fca621f51",
+      "verification": {
+        "comparison": {
+          "status": "skipped",
+          "reason": "Rendering only. No app route URL was supplied."
+        },
+        "status": "passed",
+        "tailwind": {
+          "status": "skipped",
+          "reason": "No Tailwind CSS was detected and no app source was supplied."
+        },
+        "buildId": "87108ef66337938ad89404b51ad71d68b088c8b7df9fcbdad490d43da755b0fa",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "verifiedAt": "2026-12-14T14:40:36.717Z",
+        "durationMs": 1689,
+        "id": "e3df45d2-af6e-48ee-8ba3-8c6258b66ce0",
+        "screenshot": "/Users/nguyentoan/Documents/Campaign agent/.collab/verifications/e3df45d2-af6e-48ee-8ba3-8c6258b66ce0/87108ef66337938ad89404b51ad71d68b088c8b7df9fcbdad490d43da755b0fa.png",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  ],
+  "publicationRefs": [
+    {
+      "ref": "figma-2922-94072-v1",
+      "target": null,
+      "base": null,
+      "hash": "f5a63c92cf1c9195e734d0709a61f5ac77dd0f2b1e317d5b03bc15200e1a5ece",
+      "frame": {
+        "title": "Create option sets",
+        "width": 1440,
+        "height": 1024,
+        "entry": "index.html",
+        "x": 56,
+        "y": 56,
+        "id": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+        "version": "a0f1d356-3ba5-4976-a94f-20d302c93940",
+        "pageId": "c932cfb5-b72f-433a-90f1-83309ba44d4c",
+        "verificationStatus": "verified",
+        "verification": {
+          "comparison": {
+            "status": "skipped",
+            "reason": "Rendering only. No app route URL was supplied."
+          },
+          "status": "passed",
+          "tailwind": {
+            "status": "skipped",
+            "reason": "No Tailwind CSS was detected and no app source was supplied."
+          },
+          "buildId": "b1ab9123d06e01d5c58c3966bfa880e0a7ca3c5dd70c3bdbb5702478d859444b",
+          "browser": {
+            "name": "Chrome",
+            "version": "159.0.8154.58"
+          },
+          "verifiedAt": "2026-12-14T14:40:28.387Z",
+          "durationMs": 2978,
+          "id": "cfd80bfb-ed30-487f-b21b-26d71a57ccf8",
+          "screenshot": "/Users/nguyentoan/Documents/Campaign agent/.collab/verifications/cfd80bfb-ed30-487f-b21b-26d71a57ccf8/b1ab9123d06e01d5c58c3966bfa880e0a7ca3c5dd70c3bdbb5702478d859444b.png",
+          "width": 1280,
+          "height": 800
+        }
+      }
+    },
+    {
+      "ref": "figma-2922-94072-v2",
+      "target": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+      "base": "a0f1d356-3ba5-4976-a94f-20d302c93940",
+      "hash": "3261b4744e1343b3dc7a77c9bfe45199eeda976d74a2bce95c6629bc1227f92c",
+      "frame": {
+        "title": "Create option sets",
+        "width": 1440,
+        "height": 1024,
+        "entry": "index.html",
+        "x": 56,
+        "y": 56,
+        "id": "1b0e588f-c5f3-4752-bd36-2bf147c611f3",
+        "version": "f57d5d35-75ba-4513-b1e3-494fca621f51",
+        "pageId": "c932cfb5-b72f-433a-90f1-83309ba44d4c",
+        "verificationStatus": "verified",
+        "verification": {
+          "comparison": {
+            "status": "skipped",
+            "reason": "Rendering only. No app route URL was supplied."
+          },
+          "status": "passed",
+          "tailwind": {
+            "status": "skipped",
+            "reason": "No Tailwind CSS was detected and no app source was supplied."
+          },
+          "buildId": "87108ef66337938ad89404b51ad71d68b088c8b7df9fcbdad490d43da755b0fa",
+          "browser": {
+            "name": "Chrome",
+            "version": "159.0.8154.58"
+          },
+          "verifiedAt": "2026-12-14T14:40:36.717Z",
+          "durationMs": 1689,
+          "id": "e3df45d2-af6e-48ee-8ba3-8c6258b66ce0",
+          "screenshot": "/Users/nguyentoan/Documents/Campaign agent/.collab/verifications/e3df45d2-af6e-48ee-8ba3-8c6258b66ce0/87108ef66337938ad89404b51ad71d68b088c8b7df9fcbdad490d43da755b0fa.png",
+          "width": 1280,
+          "height": 800
+        }
+      }
+    }
+  ]
+}

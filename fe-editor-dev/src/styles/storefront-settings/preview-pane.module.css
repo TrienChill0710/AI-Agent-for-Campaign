@@ -1,0 +1,202 @@
+/* ── Storefront preview pane ────────────────────────────────────────────
+   Design spec §6: 943 × 808 target, device toggle above the storefront.
+   Desktop vs mobile is one tree switched by [data-device], not two
+   component trees — so switching cannot remount the preview.           */
+
+/* Fills the preview column rather than growing past it. Without the height cap
+   the storefront frame's `min-height` stretched this box, the column scrolled
+   the whole mock, and the option form never received a bound to scroll inside —
+   so the overflow surfaced as an outer scrollbar instead of an inner one. */
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ── Pane header: title left, device toggle right (Figma 0:1642) ── */
+/* The design paints no pane title, so the toggle is centred on its own row. */
+.paneHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ── Device toggle ── */
+/* Figma `175:72807`: 88 × 32 tab — 4px padding, 8px gap, radius/12 on a
+   neutral-light track, matching the page selector rather than a pill. */
+.deviceToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  padding: var(--padding-and-gap-4);
+  border: 1px solid var(--border-common-card-on-surface);
+  border-radius: var(--radius-12);
+  background: var(--background-neutral-light);
+}
+
+/* Segment: a 12px glyph in 4/12 padding → 24 high, radius/8. */
+.deviceButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-and-gap-4) var(--padding-and-gap-12);
+  border: none;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+/* Selected segment lifts onto a white chip, as the page selector does. */
+.deviceButton[aria-pressed="true"] {
+  background: var(--content-others-inverse);
+  color: var(--content-neutral-strong);
+}
+
+.deviceButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* ── Pane body: the box the storefront frame lives in ──
+   Takes the pane's remaining height under the device toggle. On desktop the frame
+   is capped to this height so nothing overflows. On mobile the frame is
+   content-sized and taller boards scroll here — inside the preview, which is what
+   keeps the editor column itself from ever gaining a scrollbar. */
+.paneBody {
+  /* Same slim, arrowless bar as the settings panes — see `.scrollbarSlim` there
+     for why releasing the standard scrollbar properties is what achieves it. */
+  composes: scrollbarSlim from "./settings-shell.module.css";
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+.pane[data-device="mobile"] .paneBody {
+  overflow-y: auto;
+}
+
+/* ── Storefront frame ── */
+/* Figma `175:72808` is `w-full` inside the pane — the mock fills the column
+   rather than sitting in a fixed-width block with dead space beside it.
+   738px tall on desktop (`336:66781`); `position: relative` anchors the hint
+   pill, which is absolutely placed against this frame's bottom edge.
+
+   The design's 738px is a target height, not a floor: `min-height` here made the
+   frame overflow any viewport shorter than ~930px and pushed a scrollbar onto the
+   preview column. `max-height` keeps the design size where there is room and
+   lets the frame shrink where there is not, so the overflow always lands on the
+   option form inside — never on the column. `min-height: 0` is what permits that
+   shrink; `flex-basis: 738px` still asks for the design height first. */
+.storefront {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 738px;
+  width: 100%;
+  min-height: 0;
+  max-height: 738px;
+  border: 1px solid var(--border-common-card-on-surface);
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  overflow: clip;
+}
+
+/* Mobile is a narrow device frame, centred in the pane rather than pinned
+   left (Figma `190:227016`). The desktop height is a desktop-only figure, so
+   the phone frame keeps sizing to its content.
+
+   390px rather than Figma's 343px: at 343 the upload zone's prompt wraps to
+   three lines, which reads as cramped. 390 is a real phone width (iPhone 14/15)
+   and gives the prompt the two lines the design shows. */
+/* The phone frame sizes to its content, so it releases the desktop height cap
+   and scrolls inside the pane instead (see `.pane[data-device="mobile"]`). */
+.pane[data-device="mobile"] .storefront {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: none;
+  max-width: 390px;
+  margin-inline: auto;
+}
+
+/* ── Hint pill ── */
+/* Centred, 15px above the frame's bottom edge, overlaying the storefront.
+
+   `z-index: 2` clears the pinned artwork, which carries `1` so scrolling
+   content passes beneath it (see `.artworkSticky`). Without this the pill would
+   be painted behind the pinned image on mobile, where the two overlap. */
+.hintPill {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 15px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding-and-gap-8);
+  margin: 0;
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-16);
+  border-radius: var(--radius-9999);
+  background: var(--background-neutral-strong);
+  font: var(--t14-regular);
+  color: var(--content-others-inverse);
+  white-space: nowrap;
+}
+
+/* ── Product region: 2-col on desktop, stacked on mobile ── */
+.product {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--padding-and-gap-24);
+  padding: var(--padding-and-gap-24);
+}
+
+/* Product-page layout: the region takes the frame's remaining height so the
+   option form beside the artwork has a bound to scroll within, rather than
+   stretching the storefront frame past its 738px. */
+.product[data-layout="inline-form"] {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.pane[data-device="mobile"] .product[data-layout="inline-form"] {
+  /* The phone frame sizes to content, so there is no height to divide up. */
+  flex: 0 0 auto;
+}
+
+.pane[data-device="mobile"] .product {
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+  padding: var(--padding-and-gap-16);
+}
+
+.productSide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Product-page layout: the option form owns the right column and scrolls
+   within it, so the column is bounded by the artwork beside it instead of
+   growing the frame. `min-height: 0` lets the form shrink and clip. */
+.productSide[data-layout="inline-form"] {
+  align-self: stretch;
+  min-height: 0;
+}
+
+.pane[data-device="mobile"] .productSide {
+  width: 100%;
+}

@@ -1,0 +1,57 @@
+.edge[data-hidden="true"] {
+  visibility: hidden;
+}
+
+.edge .arrow {
+  background: var(--background-neutral-medium);
+  border-radius: var(--radius-8);
+}
+
+.edge .arrow[data-hovered] {
+  background: color-mix(
+    in srgb,
+    var(--background-neutral-medium),
+    var(--content-neutral-strong) 10%
+  );
+}
+
+.edge .arrow[data-disabled] {
+  background: var(--background-neutral-medium);
+}
+
+.panelEdge {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 36px;
+  pointer-events: none;
+}
+
+.panelEdgeLeft {
+  left: 0.5rem;
+  border-radius: var(--radius-8) 0 0 var(--radius-8);
+  background: linear-gradient(
+    89.7deg,
+    var(--background-common-surface) 27.458%,
+    transparent 99.408%
+  );
+}
+
+.panelEdgeRight {
+  right: 0.5rem;
+  border-radius: 0 var(--radius-8) var(--radius-8) 0;
+  background: linear-gradient(
+    -89.7deg,
+    var(--background-common-surface) 27.458%,
+    transparent 99.408%
+  );
+}
+
+.edge .arrow.panelArrow,
+.edge .arrow.panelArrow[data-disabled] {
+  background: var(--background-neutral-light);
+}
+
+.edge .arrow.panelArrow[data-hovered] {
+  background: var(--background-neutral-medium);
+}

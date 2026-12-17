@@ -1,0 +1,132 @@
+/* ── React Aria Checkbox ────────────────────────────────────────────── */
+
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  cursor: pointer;
+  outline: none;
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  -webkit-tap-highlight-color: transparent;
+  forced-color-adjust: none;
+}
+
+/* ── Box ── */
+.box {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-neutral-medium);
+  border-radius: var(--radius-6);
+  background: var(--background-common-inverse);
+  flex-shrink: 0;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+/* ── Large box (24px) ── */
+.large .box {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-8);
+}
+
+/* ── Check / minus icon ── */
+.icon {
+  width: 12px;
+  height: 12px;
+  color: var(--content-others-inverse);
+  display: none;
+}
+
+.large .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+}
+
+.label {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--padding-and-gap-12) var(--padding-and-gap-16);
+}
+
+.description {
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+.errorText {
+  font: var(--t12-regular);
+  color: var(--content-danger-default);
+}
+
+.group[data-invalid] .label {
+  color: var(--content-danger-default);
+}
+
+.group[data-invalid] .box {
+  border-color: var(--content-danger-default);
+}
+
+/* ── Hover ── */
+.checkbox[data-hovered] .box {
+  border-color: var(--border-neutral-strong);
+}
+
+/* ── Selected ── */
+.checkbox[data-selected] .box {
+  background: var(--background-neutral-strong);
+  border-color: transparent;
+}
+
+.checkbox[data-selected] .icon {
+  display: block;
+}
+
+/* ── Indeterminate ── */
+.checkbox[data-indeterminate] .box {
+  background: var(--background-common-disable);
+  border-color: transparent;
+}
+
+.checkbox[data-indeterminate] .icon {
+  display: block;
+}
+
+/* ── Selected + Hover ── */
+.checkbox[data-selected][data-hovered] .box {
+  background: var(--background-neutral-strong-hover);
+}
+
+/* ── Indeterminate + Hover ── */
+.checkbox[data-indeterminate][data-hovered] .box {
+  background: var(--background-neutral-medium);
+}
+
+/* ── Focus visible ── */
+.checkbox[data-focus-visible] .box {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* ── Disabled ── */
+.checkbox[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

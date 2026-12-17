@@ -1,0 +1,134 @@
+/* ── Cart Page settings sidebar (Figma `640:79007`, side bar `640:79374`) ──
+   A flat column, unlike the Product page's drill-in track: title, then the
+   sections separated by hairlines. 449 wide with 24px padding, scrolling
+   inside the content card like the Product sidebar.
+
+   Every block is a flex column (`.stack`); each one only sets its gap via
+   `--stack-gap`. `composes` needs a single-class selector, hence one rule per
+   block rather than grouped selectors. */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--padding-and-gap-12));
+}
+
+.pane {
+  composes: scrollbarSlim from "./settings-shell.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  height: 100%;
+  min-height: 0;
+  padding: var(--padding-and-gap-24);
+  overflow-y: auto;
+}
+
+/* T20/Semibold, letter-spacing tight — same treatment as the drill-in title. */
+.title {
+  composes: screenTitle from "./settings-shell.module.css";
+  margin: 0;
+}
+
+/* Figma `608:74934`: 20px vertical padding, 20px between sections. */
+.sections {
+  composes: stack;
+  --stack-gap: var(--padding-and-gap-20);
+  padding: var(--padding-and-gap-20) 0;
+}
+
+/* Sections revealed by the edit-button toggle: same rhythm, no padding. */
+.dependentSections {
+  composes: stack;
+  --stack-gap: var(--padding-and-gap-20);
+}
+
+/* Section = intro (title + description, 4px apart), then a 12px-gap body. */
+.section {
+  composes: stack;
+  width: 100%;
+}
+
+.sectionIntro {
+  composes: stack;
+  --stack-gap: var(--padding-and-gap-4);
+}
+
+.sectionDescription {
+  margin: 0;
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+.sectionBody {
+  composes: stack;
+}
+
+/* ── Editor layout: Desktop / Mobile groups, 24px apart ── */
+.deviceGroups {
+  composes: stack;
+  --stack-gap: var(--padding-and-gap-24);
+}
+
+.deviceGroup {
+  composes: stack;
+  --stack-gap: var(--padding-and-gap-8);
+}
+
+/* Shared `.deviceLabel` (StorefrontSettings.module.css) with the Cart's
+   tighter 4px gap — the glyph carries its own 4px padding (Figma `608:74941`). */
+.deviceLabel {
+  gap: var(--padding-and-gap-4);
+}
+
+.deviceLabelIcon {
+  display: flex;
+  padding: var(--padding-and-gap-4);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Edit button placement ── */
+.radioCards {
+  composes: stack;
+  --stack-gap: var(--padding-and-gap-8);
+  width: 100%;
+}
+
+/* Manual selector fields, then the validate button 20px below. The 12px
+   above them lives inside the collapsible, so a collapsed (Auto) section
+   leaves no gap under the cards. */
+.manualFields {
+  composes: stack;
+  --stack-gap: var(--padding-and-gap-20);
+  padding-top: var(--padding-and-gap-12);
+}
+
+.fieldStack {
+  composes: stack;
+}
+
+.field {
+  composes: stack;
+  --stack-gap: var(--padding-and-gap-8);
+}
+
+.fieldHeading {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.fieldHint {
+  margin: 0;
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* Figma `644:81133`: the top bar's outline button, full width. */
+.validateButton {
+  composes: backButton from "./settings-shell.module.css";
+  width: 100%;
+}
+
+.validateButton:hover {
+  background: var(--background-neutral-light);
+}

@@ -1,0 +1,147 @@
+/* ── RadioGroup ─────────────────────────────────────────────────────── */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+}
+
+/* ── Label ── */
+.label {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.required {
+  font: var(--t12-regular);
+  color: var(--content-danger-default);
+}
+
+/* ── Options container ── */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+}
+
+.root[data-orientation="horizontal"] .options {
+  flex-direction: row;
+  /* Wrap instead of overflowing when options exceed the container width */
+  flex-wrap: wrap;
+  /* Consumers may override the gap via --radio-group-gap */
+  gap: var(--radio-group-gap, var(--padding-and-gap-16));
+}
+
+/* ── Description ── */
+.description {
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Error ── */
+.errorText {
+  font: var(--t12-regular);
+  color: var(--content-danger-default);
+}
+
+/* ════════════════════════════════════════════════
+   RADIO ITEM
+   ════════════════════════════════════════════════ */
+.radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ── Indicator (circle) ── */
+.indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-neutral-medium);
+  border-radius: var(--radius-9999);
+  flex-shrink: 0;
+  transition:
+    border-color 100ms ease,
+    background-color 100ms ease;
+}
+
+.indicator::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-9999);
+  background: transparent;
+  transition:
+    background-color 100ms ease,
+    transform 100ms ease;
+  transform: scale(0);
+}
+
+/* ── Label text ── */
+.radioLabel {
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+}
+
+/* ── Hover ── */
+.radio[data-hovered] .indicator {
+  border-color: var(--border-primary-default);
+}
+
+/* ── Focus visible ── */
+.radio[data-focus-visible] .indicator {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* ── Selected ── */
+.radio[data-selected] .indicator {
+  border-color: var(--border-primary-default);
+}
+
+.radio[data-selected] .indicator::after {
+  background: var(--background-primary-default);
+  transform: scale(1);
+}
+
+/* ── Pressed ── */
+.radio[data-pressed] .indicator {
+  transform: scale(0.92);
+}
+
+/* ── Disabled ── */
+.radio[data-disabled] {
+  cursor: not-allowed;
+}
+
+.radio[data-disabled] .indicator {
+  border-color: var(--border-neutral-light);
+  opacity: 0.5;
+}
+
+.radio[data-disabled] .radioLabel {
+  color: var(--content-others-disable);
+}
+
+/* ── Invalid ── */
+.root[data-invalid] .indicator {
+  border-color: var(--content-danger-default);
+}
+
+.root[data-invalid] .radio[data-selected] .indicator::after {
+  background: var(--background-danger-default);
+}
+
+.root[data-invalid] .label {
+  color: var(--content-danger-default);
+}

@@ -1,0 +1,12 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18px;
+}
+
+.time {
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+  white-space: nowrap;
+}

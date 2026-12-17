@@ -1,0 +1,26 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--padding-and-gap-12);
+  font: var(--t14-regular);
+}
+
+.number {
+  width: 12px;
+  flex-shrink: 0;
+  color: var(--content-neutral-light);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  color: var(--content-neutral-strong);
+}

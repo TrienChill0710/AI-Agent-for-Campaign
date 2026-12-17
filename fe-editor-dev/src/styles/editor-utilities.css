@@ -1,0 +1,134 @@
+@utility editor-side-panel-height {
+  height: calc(100vh - 96px);
+}
+
+@utility editor-side-panel-max-height {
+  max-height: calc(100vh - 96px);
+}
+
+@utility panel-width-260 {
+  /* 262px total so inner content is exactly 260px after 1px border on each side */
+  width: 262px;
+}
+
+@utility panel-width-273 {
+  width: 273px;
+}
+
+@utility square-size-110 {
+  width: 110px;
+  height: 110px;
+}
+
+@utility square-size-54 {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+}
+
+@utility radius-10 {
+  border-radius: 10px;
+}
+
+@utility radius-3 {
+  border-radius: 3px;
+}
+
+@utility width-37 {
+  width: 37px;
+}
+
+@utility width-25 {
+  width: 25px;
+}
+
+@utility max-height-313 {
+  max-height: 313px;
+}
+
+@utility min-height-316 {
+  min-height: 316px;
+}
+
+@utility width-88 {
+  width: 88px;
+}
+
+@utility height-88 {
+  height: 88px;
+}
+
+@utility min-height-48 {
+  min-height: 48px;
+}
+
+@utility width-180 {
+  width: 180px;
+}
+
+@utility width-148 {
+  width: 148px;
+}
+
+@utility width-210 {
+  width: 210px;
+}
+
+@utility height-148 {
+  height: 148px;
+}
+
+@utility height-461 {
+  height: 461px;
+}
+
+@utility height-504 {
+  height: 504px;
+}
+
+@utility height-543 {
+  height: 543px;
+}
+
+@utility max-width-450 {
+  max-width: 450px;
+}
+
+@utility min-height-262 {
+  min-height: 262px;
+}
+
+@utility border-3 {
+  border-width: 3px;
+}
+
+@utility max-height-180 {
+  max-height: 180px;
+}
+
+@utility ring-inset-primary-hover {
+  box-shadow: inset 0 0 0 1px var(--border-primary-light-hover);
+}
+
+@utility bg-vector-illus-blue {
+  background-color: #def1ff;
+}
+
+@utility canvas-dots {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--background-overlay-default) 25%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+@utility color-picker-tall {
+  & .react-colorful__saturation {
+    height: 150px !important;
+  }
+}
+
+@utility border-1-5 {
+  border-width: 1.5px;
+}

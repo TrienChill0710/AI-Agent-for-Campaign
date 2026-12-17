@@ -1,0 +1,148 @@
+{
+  "v": 1,
+  "items": {
+    "50b53a39-4e65-57d7-96b5-411ddb075e24": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796474860,
+          "from": "artwork/elements/product-spec.md"
+        },
+        1796474860552
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796474860552
+      ]
+    },
+    "59f26604-015c-5006-8afe-0788f30ae9f8": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796489475,
+          "from": "storefront/cart-editing/design-handoff.md"
+        },
+        1796489475248
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796489475248
+      ]
+    },
+    "5f6ed52d-214f-5b1d-9914-80216bbc83a5": {
+      "created": [
+        1794835425,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796489475,
+          "from": "storefront/buyer-widget/engineering-handoff.md"
+        },
+        1796489475248
+      ],
+      "modified": [
+        1794837429,
+        1795920928156
+      ],
+      "order": [
+        "a3",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796489475248
+      ]
+    },
+    "828beaeb-d687-5490-99d8-5a5f4148e678": {
+      "created": [
+        1794129145,
+        1795920928156
+      ],
+      "modified": [
+        1794129145,
+        1795920928156
+      ],
+      "order": [
+        "a4",
+        1795920928412
+      ],
+      "path": [
+        "store-setup/storage-management/",
+        1795920928156
+      ]
+    },
+    "a9cbf01f-8da3-5761-9668-667c78f73d69": {
+      "created": [
+        1793866811,
+        1795920928156
+      ],
+      "modified": [
+        1794197300,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        "artwork/personalization-plugins/artifacts/plugin-editor-anatomy/logic-source-audit.md",
+        1795920928156
+      ]
+    },
+    "c30dd164-a676-56f2-95f5-2a798c5e2ff9": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a2",
+        1795920928412
+      ],
+      "path": [
+        "artwork/layer-panel-and-mask/shared-layer/",
+        1795920928156
+      ]
+    },
+    "cd61618d-15fe-5085-8d6e-32d20086370a": {
+      "created": [
+        1796484728,
+        1796484728963
+      ],
+      "modified": [
+        1796484728,
+        1796484728963
+      ],
+      "path": [
+        "campaign/overview.md",
+        1796484728963
+      ]
+    }
+  }
+}

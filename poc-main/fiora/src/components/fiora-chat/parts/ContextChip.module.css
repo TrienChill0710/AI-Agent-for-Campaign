@@ -1,0 +1,142 @@
+.chip {
+  --chip-bg: var(--background-neutral-light);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+  max-width: 180px;
+  padding: 3px 6px;
+  border-radius: var(--radius-6);
+  background: var(--chip-bg);
+  color: var(--content-neutral-strong);
+  overflow: hidden;
+  transition: background-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.image {
+  gap: 6px;
+  padding-left: var(--padding-and-gap-4);
+}
+
+.lead {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--content-neutral-medium);
+}
+
+.image .lead {
+  width: 16px;
+  height: 16px;
+}
+
+.thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.label {
+  min-width: 0;
+  font: var(--t12-medium);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.uploading .label,
+.uploading .lead {
+  color: var(--content-neutral-light);
+}
+
+.spinner {
+  animation: fioraSpin 1s linear infinite;
+}
+
+@keyframes fioraSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+.error {
+  --chip-bg: var(--background-danger-subtle);
+}
+
+.error .lead {
+  color: var(--content-danger-default);
+}
+
+.error .label {
+  color: var(--content-danger-strong);
+}
+
+/* Hover: darker fill, a fade over the label end, and × on top of it. */
+.removable:hover,
+.removable:focus-within,
+.hover {
+  --chip-bg: var(--background-neutral-medium);
+}
+
+.error.removable:hover,
+.error.removable:focus-within {
+  --chip-bg: var(--background-danger-subtle-hover);
+}
+
+.fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  background: linear-gradient(90deg, transparent, var(--chip-bg) 45%, var(--chip-bg));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.remove {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition:
+    opacity var(--fiora-duration-fast) var(--fiora-ease),
+    color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.remove:hover {
+  color: var(--content-neutral-strong);
+}
+
+.remove:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+}
+
+.removable:hover .fade,
+.removable:hover .remove,
+.removable:focus-within .fade,
+.removable:focus-within .remove,
+.hover .fade,
+.hover .remove {
+  opacity: 1;
+}

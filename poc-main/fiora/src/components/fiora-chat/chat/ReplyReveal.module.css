@@ -1,0 +1,43 @@
+.root {
+  --reply-gap: var(--padding-and-gap-16);
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: calc(-1 * var(--reply-gap));
+  opacity: 0;
+  transition:
+    grid-template-rows var(--fiora-duration-base) var(--fiora-ease),
+    opacity var(--fiora-duration-base) var(--fiora-ease),
+    margin-top var(--fiora-duration-base) var(--fiora-ease);
+}
+
+.root > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.root[data-allow-bleed] {
+  --reply-bleed: var(--padding-and-gap-8);
+  margin-inline: calc(-1 * var(--reply-bleed));
+}
+
+.root[data-allow-bleed] > div {
+  padding-inline: var(--reply-bleed);
+}
+
+.root[data-visible] {
+  grid-template-rows: 1fr;
+  margin-top: 0;
+  opacity: 1;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-16);
+  min-width: 0;
+  align-content: start;
+}
+
+.stack:empty {
+  display: none;
+}

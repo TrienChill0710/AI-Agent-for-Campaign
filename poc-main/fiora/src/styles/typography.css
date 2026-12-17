@@ -1,0 +1,192 @@
+/* typography.css
+ * Tailwind v4 @utility aliases for typography tokens declared in tokens.css.
+ * Map each `--t{size}-{weight}` font shorthand to a single utility class.
+ * Class name matches token name 1:1 — e.g. `t14-medium` → `font: var(--t14-medium)`.
+ *
+ * Sizes ≥18 with semibold/bold also receive their letter-spacing token.
+ *
+ * Usage:
+ *   <span class="t14-medium text-(--content-neutral-medium)">Label</span>
+ *   <h2 class="t24-semibold">Modal title</h2>
+ *   <span class="t12-regular-mono">⌘K</span>
+ *
+ * `@source inline()` below safelists every utility so consumers (e.g. the Text
+ * component) can build class names from props at runtime without enumerating
+ * a duplicate lookup. This file stays the single source of truth.
+ */
+
+@source inline("t10-{regular,medium,bold}");
+@source inline("t12-regular-mono");
+@source inline("t{12,14,16,18,20,24}-{regular,medium,semibold,bold}");
+@source inline("t{30,36,48,60,72,96,128}-{semibold,bold}");
+
+@utility t10-regular {
+  font: var(--t10-regular);
+}
+@utility t10-medium {
+  font: var(--t10-medium);
+}
+@utility t10-bold {
+  font: var(--t10-bold);
+}
+
+@utility t12-regular-mono {
+  font: var(--t12-regular-mono);
+}
+@utility t12-regular {
+  font: var(--t12-regular);
+}
+@utility t12-medium {
+  font: var(--t12-medium);
+}
+@utility t12-semibold {
+  font: var(--t12-semibold);
+}
+@utility t12-bold {
+  font: var(--t12-bold);
+}
+
+@utility t14-regular {
+  font: var(--t14-regular);
+}
+@utility t14-medium {
+  font: var(--t14-medium);
+}
+@utility t14-semibold {
+  font: var(--t14-semibold);
+}
+@utility t14-bold {
+  font: var(--t14-bold);
+}
+
+@utility t16-regular {
+  font: var(--t16-regular);
+}
+@utility t16-medium {
+  font: var(--t16-medium);
+}
+@utility t16-semibold {
+  font: var(--t16-semibold);
+}
+@utility t16-bold {
+  font: var(--t16-bold);
+}
+
+@utility t18-regular {
+  font: var(--t18-regular);
+}
+@utility t18-medium {
+  font: var(--t18-medium);
+}
+@utility t18-semibold {
+  font: var(--t18-semibold);
+  letter-spacing: var(--t18-semibold-letter-spacing);
+}
+@utility t18-bold {
+  font: var(--t18-bold);
+  letter-spacing: var(--t18-bold-letter-spacing);
+}
+
+@utility t20-regular {
+  font: var(--t20-regular);
+}
+@utility t20-medium {
+  font: var(--t20-medium);
+}
+@utility t20-semibold {
+  font: var(--t20-semibold);
+  letter-spacing: var(--t20-semibold-letter-spacing);
+}
+@utility t20-bold {
+  font: var(--t20-bold);
+  letter-spacing: var(--t20-bold-letter-spacing);
+}
+
+@utility t24-regular {
+  font: var(--t24-regular);
+}
+@utility t24-medium {
+  font: var(--t24-medium);
+}
+@utility t24-semibold {
+  font: var(--t24-semibold);
+  letter-spacing: var(--t24-semibold-letter-spacing);
+}
+@utility t24-bold {
+  font: var(--t24-bold);
+  letter-spacing: var(--t24-bold-letter-spacing);
+}
+
+@utility t30-semibold {
+  font: var(--t30-semibold);
+  letter-spacing: var(--t30-semibold-letter-spacing);
+}
+@utility t30-bold {
+  font: var(--t30-bold);
+  letter-spacing: var(--t30-bold-letter-spacing);
+}
+
+@utility t36-semibold {
+  font: var(--t36-semibold);
+  letter-spacing: var(--t36-semibold-letter-spacing);
+}
+@utility t36-bold {
+  font: var(--t36-bold);
+  letter-spacing: var(--t36-bold-letter-spacing);
+}
+
+@utility t48-semibold {
+  font: var(--t48-semibold);
+  letter-spacing: var(--t48-semibold-letter-spacing);
+}
+@utility t48-bold {
+  font: var(--t48-bold);
+  letter-spacing: var(--t48-bold-letter-spacing);
+}
+
+@utility t60-semibold {
+  font: var(--t60-semibold);
+  letter-spacing: var(--t60-semibold-letter-spacing);
+}
+@utility t60-bold {
+  font: var(--t60-bold);
+  letter-spacing: var(--t60-bold-letter-spacing);
+}
+
+@utility t72-semibold {
+  font: var(--t72-semibold);
+  letter-spacing: var(--t72-semibold-letter-spacing);
+}
+@utility t72-bold {
+  font: var(--t72-bold);
+  letter-spacing: var(--t72-bold-letter-spacing);
+}
+
+@utility t96-semibold {
+  font: var(--t96-semibold);
+  letter-spacing: var(--t96-semibold-letter-spacing);
+}
+@utility t96-bold {
+  font: var(--t96-bold);
+  letter-spacing: var(--t96-bold-letter-spacing);
+}
+
+@utility t128-semibold {
+  font: var(--t128-semibold);
+  letter-spacing: var(--t128-semibold-letter-spacing);
+}
+@utility t128-bold {
+  font: var(--t128-bold);
+  letter-spacing: var(--t128-bold-letter-spacing);
+}
+
+/* Brand display heading (Kurlbit, 400/36px/56px) — see --t36-display token.
+   Declared after t36-* utilities so it wins over the default t36 font. */
+@utility t36-display {
+  font: var(--t36-display);
+}
+
+/* Small display heading (Kurlbit Wide, 400/20px/24px) — Fiora integration intro cards. */
+@utility t20-display {
+  font: var(--t20-display);
+}

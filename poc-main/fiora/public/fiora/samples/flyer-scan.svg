@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="340" viewBox="0 0 616 340">
+  <defs>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="4.5"/></filter>
+  </defs>
+  <rect width="616" height="340" fill="#ece7dc"/>
+  <rect x="18" y="16" width="580" height="308" fill="none" stroke="#c9c1b1" stroke-width="2"/>
+  <g filter="url(#soft)" fill="#2b2a27" font-family="Helvetica, Arial, sans-serif">
+    <text x="308" y="110" text-anchor="middle" font-size="46" font-weight="700">NIGHT MARKET</text>
+    <text x="308" y="178" text-anchor="middle" font-size="24">Friday 7 PM · North Hall</text>
+  </g>
+  <text x="308" y="262" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#2b2a27" filter="url(#blur)">Street food, live music &amp; vinyl</text>
+</svg>

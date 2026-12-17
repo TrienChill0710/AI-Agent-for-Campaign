@@ -1,0 +1,16 @@
+<svg viewBox="0 0 224 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M21.1275 4H202.873C212.332 4 220 12.058 220 21.9985V58.0021C220 67.942 212.332 76 202.873 76H21.1275C11.6681 76 4.00013 67.942 4 58.0021V21.9985C4 12.058 11.6681 4 21.1275 4Z" fill="url(#paint0_linear_library_flap)" fill-opacity="0.8"/>
+<path d="M202.873 2C213.529 2.00005 222 11.0479 222 21.998V58.002C222 68.9517 213.529 77.9999 202.873 78H21.1279C10.4716 78 2.00015 68.9518 2 58.002V21.998C2.00024 11.0478 10.4718 2 21.1279 2H202.873Z" stroke="url(#paint1_linear_library_flap)" stroke-opacity="0.1" stroke-width="4"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_library_flap" x1="112" y1="-14.8251" x2="112" y2="129.213" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1890FF" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#1890FF" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint1_linear_library_flap" x1="-44.0624" y1="33.5116" x2="218.905" y2="-85.1527" gradientUnits="userSpaceOnUse">
+<stop stop-color="#69C0FF"/>
+<stop offset="1" stop-color="#BAE7FF"/>
+</linearGradient>
+</defs>
+</svg>

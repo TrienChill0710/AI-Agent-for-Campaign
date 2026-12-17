@@ -1,0 +1,45 @@
+.text {
+  margin: 0;
+  font: var(--t14-regular);
+  line-height: 24px;
+  color: var(--content-neutral-strong);
+}
+
+/* Same word-by-word fade as StreamedText. */
+.word {
+  animation: fioraFadeIn var(--fiora-duration-word) var(--fiora-ease) both;
+  animation-delay: calc(var(--fiora-word-index) * var(--fiora-word-stagger));
+}
+
+.layer {
+  display: inline-flex;
+  margin: 0 2px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-6);
+  background: none;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.layer > span {
+  transition: background-color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.layer:hover > span {
+  --chip-bg: var(--background-neutral-medium);
+}
+
+.layer:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 1px;
+}
+
+@keyframes fioraFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

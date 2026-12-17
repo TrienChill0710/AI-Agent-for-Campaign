@@ -1,0 +1,114 @@
+.slotButton {
+  position: absolute;
+  pointer-events: auto;
+  inset: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.quad {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: #8cc4fd;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.slotButton[data-hovered] .quad,
+.slotButton[aria-expanded="true"] .quad,
+.slotButton[data-focus-visible] .quad {
+  background: #67b3ff;
+}
+
+.slotButton[data-focus-visible] .quad {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: -2px;
+}
+
+.circle {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--base-neutral-600);
+  background: var(--background-white-default);
+  border-radius: var(--radius-9999);
+  box-shadow: var(--shadow-option-preview);
+  pointer-events: none;
+}
+
+.slotButton[data-hovered] .circle,
+.slotButton[aria-expanded="true"] .circle,
+.slotButton[data-focus-visible] .circle {
+  color: var(--content-on-subtle-action-primary);
+  background: var(--background-info-default);
+}
+
+.canvasOverlay {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--content-on-subtle-action-primary);
+  background: var(--base-overlay-black-alpha-200);
+  border: none;
+  backdrop-filter: blur(2px);
+}
+
+.circleButton {
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto;
+}
+
+.circleButton[data-disabled] {
+  cursor: default;
+}
+
+.circleButton[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.circleButton[data-hovered],
+.circleButton[aria-expanded="true"],
+.circleButton[data-focus-visible] {
+  color: var(--content-on-subtle-action-primary);
+  background: var(--background-info-default);
+}
+
+.circleStatic {
+  position: static;
+}
+
+.tooltip.tooltip {
+  font: var(--t10-medium);
+}
+
+.panel[data-placement] {
+  z-index: 200 !important;
+  border: none;
+  box-shadow: var(--effect-elevation-bottom-100);
+}
+
+.fade {
+  background: linear-gradient(to bottom, var(--background-common-surface), transparent);
+}
+
+.adjustPanel {
+  box-shadow:
+    0 0 12px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+}

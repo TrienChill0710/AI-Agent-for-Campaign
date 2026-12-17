@@ -1,0 +1,18 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* popLayout lifts the leaving state out of the flow, positioned in here. */
+.slot {
+  position: relative;
+}
+
+.slotItem {
+  min-width: 0;
+}
+
+.spaced {
+  padding-top: var(--padding-and-gap-16);
+}

@@ -1,0 +1,5 @@
+/* Panels drawn with the design's inside strokes: the tab list keeps its 1px border inside
+   a 32px height, so its 4px inset becomes 3px of padding. */
+.insetTabs [role="tablist"] {
+  padding: 3px;
+}

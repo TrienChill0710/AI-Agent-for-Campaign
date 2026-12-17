@@ -1,0 +1,91 @@
+/* ── Breadcrumbs ────────────────────────────────────────────────────── */
+
+.root {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: var(--padding-and-gap-8);
+}
+
+/* ── Item ── */
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+}
+
+.item:not(:last-child) {
+  flex-shrink: 0;
+}
+
+.item:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* ── Link ── */
+.link {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--t20-semibold);
+  letter-spacing: var(--t20-semibold-letter-spacing);
+  color: var(--content-neutral-medium);
+  text-decoration: none;
+  outline: none;
+  border-radius: 0;
+  padding: 0;
+  transition:
+    color 100ms ease,
+    background-color 100ms ease;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--content-neutral-strong);
+}
+
+.item:not(:last-child) .link,
+.item:not(:last-child) .link:hover {
+  color: var(--content-neutral-light);
+}
+
+.link[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* Current page (last item) — no link, strong color */
+.item:last-child .link {
+  color: var(--content-neutral-strong);
+  cursor: default;
+  pointer-events: none;
+  font: var(--t20-semibold);
+}
+
+/* Disabled */
+.disabled .link {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Separator ── */
+.separator {
+  display: inline-flex;
+  align-items: center;
+  color: var(--content-neutral-light);
+  flex-shrink: 0;
+}
+
+/* Hide separator on last item */
+.item:last-child .separator {
+  display: none;
+}

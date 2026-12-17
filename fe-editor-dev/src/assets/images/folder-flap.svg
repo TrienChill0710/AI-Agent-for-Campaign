@@ -1,0 +1,16 @@
+<svg viewBox="0 0 211 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g data-figma-bg-blur-radius="16.489">
+<path d="M20.0571 4H190.443C199.311 4 206.5 12.058 206.5 21.9985V58.0021C206.5 67.942 199.311 76 190.443 76H20.0571C11.1888 76 4.00012 67.942 4 58.0021V21.9985C4 12.058 11.1888 4 20.0571 4Z" fill="url(#paint0_linear_0_797)" fill-opacity="0.8"/>
+<path d="M190.443 2C200.624 2 208.5 11.1739 208.5 21.998V58.002C208.5 68.8257 200.624 78 190.443 78H20.0566C9.87555 77.9997 2.00014 68.8255 2 58.002V21.998C2.00023 11.1741 9.87567 2.00026 20.0566 2H190.443Z" stroke="url(#paint1_linear_0_797)" stroke-opacity="0.1" stroke-width="4"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_797" x1="105.25" y1="-14.8251" x2="105.25" y2="129.213" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1890FF" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#1890FF" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_797" x1="-41.0585" y1="33.5116" x2="210.629" y2="-72.9645" gradientUnits="userSpaceOnUse">
+<stop stop-color="#69C0FF"/>
+<stop offset="1" stop-color="#BAE7FF"/>
+</linearGradient>
+</defs>
+</svg>

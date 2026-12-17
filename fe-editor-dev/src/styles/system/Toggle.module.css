@@ -1,0 +1,82 @@
+/* ── Toggle ─────────────────────────────────────────────────────────── */
+/* Specs: Figma 1079:2454 — React Aria Switch                          */
+
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--padding-and-gap-0);
+  padding: var(--padding-and-gap-0);
+  border-radius: var(--radius-9999);
+  overflow: clip;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ── Sizes ── */
+.small {
+  width: 28px;
+  height: 16px;
+}
+
+.large {
+  width: 44px;
+  height: 24px;
+}
+
+/* ── Track ── */
+.track {
+  display: flex;
+  flex: 1 0 0;
+  align-items: flex-start;
+  min-height: 1px;
+  min-width: 1px;
+  padding: var(--padding-and-gap-2);
+  border-radius: 100px;
+  background-color: var(--background-common-disable);
+  transition: background-color 150ms ease;
+}
+
+/* ── Thumb ── */
+.thumb {
+  flex-shrink: 0;
+  border-radius: 1000px;
+  background-color: var(--background-common-surface);
+  box-shadow: var(--effect-elevation-bottom-200);
+}
+
+.small .thumb {
+  width: 12px;
+  height: 12px;
+}
+
+.large .thumb {
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Hover (unselected) ── */
+.root[data-hovered] .track {
+  background-color: var(--background-primary-subtle-hover);
+}
+
+/* ── Selected ── */
+.root[data-selected] .track {
+  background-color: var(--background-primary-default);
+}
+
+.root[data-selected] .thumb {
+  background-color: var(--background-white-default);
+}
+
+/* ── Disabled ── */
+.root[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Focus visible ── */
+.root[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}

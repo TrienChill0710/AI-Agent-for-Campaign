@@ -1,0 +1,204 @@
+/* ── Menu ───────────────────────────────────────────────────────────── */
+
+/* ── Popover container ── */
+.popover {
+  background: var(--background-common-surface);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  box-shadow: var(--effect-elevation-bottom-200);
+  outline: none;
+}
+
+.popover[data-entering] {
+  animation: popoverIn 200ms ease;
+}
+
+.popover[data-exiting] {
+  animation: popoverOut 150ms ease;
+}
+
+/* ── Menu list ── */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--padding-and-gap-4);
+  outline: none;
+  overflow: auto;
+  max-height: 320px;
+  min-width: 256px;
+}
+
+/* ════════════════════════════════════════════════
+   ITEM
+   ════════════════════════════════════════════════ */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-12);
+  font: var(--t14-medium);
+  color: var(--content-neutral-strong);
+  border-radius: var(--radius-8);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 100ms ease,
+    color 100ms ease,
+    transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Slots ── */
+.startContent {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--content-neutral-medium);
+}
+
+.itemContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.description {
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+.shortcut {
+  font: var(--t10-regular);
+  color: var(--content-neutral-light);
+  flex-shrink: 0;
+}
+
+.endContent {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--content-neutral-medium);
+}
+
+/* ── Hover slot colors ── */
+.item[data-hovered] .startContent,
+.item[data-hovered] .endContent {
+  color: var(--content-primary-default);
+}
+
+.item[data-hovered] .shortcut {
+  color: var(--content-primary-default);
+  opacity: 0.6;
+}
+
+.item[data-hovered] .description {
+  color: var(--content-primary-default);
+  opacity: 0.7;
+}
+
+/* ── Hover ── */
+.item[data-hovered] {
+  background: var(--background-primary-subtle);
+  color: var(--content-primary-default);
+}
+
+/* ── Focus visible ── */
+.item[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: -2px;
+}
+
+/* ── Pressed ── */
+.item[data-pressed] {
+  background: var(--background-primary-subtle);
+  transform: scale(0.98);
+  transition: transform 80ms ease-out;
+}
+
+/* ── Disabled ── */
+.item[data-disabled] {
+  color: var(--content-others-disable);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ── Danger variant ── */
+.danger {
+  color: var(--content-danger-default);
+}
+
+.danger[data-hovered] {
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--content-danger-default);
+}
+
+.danger[data-pressed] {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--content-danger-default);
+}
+
+/* ════════════════════════════════════════════════
+   SECTION
+   ════════════════════════════════════════════════ */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.section:not(:first-child) {
+  margin-top: var(--padding-and-gap-4);
+  border-top: 1px solid var(--border-neutral-light);
+  padding-top: var(--padding-and-gap-4);
+  margin-left: calc(-1 * var(--padding-and-gap-4));
+  margin-right: calc(-1 * var(--padding-and-gap-4));
+  padding-left: var(--padding-and-gap-4);
+  padding-right: var(--padding-and-gap-4);
+}
+
+.sectionHeader {
+  font: var(--t10-medium);
+  color: var(--content-neutral-medium);
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-12);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ════════════════════════════════════════════════
+   SEPARATOR
+   ════════════════════════════════════════════════ */
+.separator {
+  height: 1px;
+  background: var(--border-neutral-light);
+  border: none;
+  margin: var(--padding-and-gap-4) calc(-1 * var(--padding-and-gap-4));
+}
+
+/* ════════════════════════════════════════════════
+   ANIMATIONS
+   ════════════════════════════════════════════════ */
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popoverOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

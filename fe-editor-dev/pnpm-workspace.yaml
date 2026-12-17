@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+  lefthook: false
+  sharp: false
+# pnpm 11 leaves the tarball URL out of the lockfile and then guesses the npmjs-style
+# path, which GitHub Packages answers with 404 (@makeit-pod/core). Keep every URL.
+lockfileIncludeTarballUrl: true
+minimumReleaseAgeExclude:
+  - '@makeit-pod/core'
+overrides:
+  '@types/react': ^19.1.0
+  '@types/react-dom': ^19.1.0

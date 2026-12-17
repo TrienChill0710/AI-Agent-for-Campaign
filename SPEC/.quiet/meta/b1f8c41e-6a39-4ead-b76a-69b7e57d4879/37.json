@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "items": {
+    "5715a909-a7d4-5d4a-8a38-77d09a6bbccb": {
+      "created": [
+        1793551726,
+        1795920928156
+      ],
+      "modified": [
+        1794196359,
+        1795920928156
+      ],
+      "order": [
+        "a3",
+        1795920928412
+      ],
+      "path": [
+        "templates/feature-home.md",
+        1795920928156
+      ]
+    },
+    "8df9a6ff-7441-5e8e-8a42-e8838d5fc844": {
+      "created": [
+        1795789470,
+        1796484258361
+      ],
+      "modified": [
+        1795789470,
+        1796484258361
+      ],
+      "path": [
+        "assets/",
+        1796484258361
+      ],
+      "root_order": [
+        "a2",
+        1796484258361
+      ]
+    },
+    "a92268d2-bf44-536b-a266-aaabdc2aa080": {
+      "created": [
+        1796458538,
+        1796458540483
+      ],
+      "modified": [
+        1796458538,
+        1796458540483
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/create-artwork/product-spec.md",
+        1796458540483
+      ]
+    },
+    "b477a4da-cd9a-5138-b238-975f2d06e161": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796489475,
+          "from": "storefront/product-page-settings/product-spec.md"
+        },
+        1796489475248
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796489475248
+      ]
+    },
+    "d72e0b95-575e-5ab0-a496-848ed2913db4": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "modified": [
+        1794207457,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "artwork/elements/vector/research/SPEC-dynamic-vector-vector-placeholder.md",
+        1796483034405
+      ]
+    }
+  }
+}

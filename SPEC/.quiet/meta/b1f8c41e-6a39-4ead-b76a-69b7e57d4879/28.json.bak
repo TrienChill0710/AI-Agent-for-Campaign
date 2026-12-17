@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "items": {
+    "79f5d556-dcfc-5a2f-bf7a-71f371cbc08d": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "path": [
+        null,
+        1796484258361
+      ],
+      "root_order": [
+        "a2",
+        1795920928412
+      ]
+    },
+    "7f08046b-0dcb-553d-9de5-d5d752a31249": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "modified": [
+        1789230799,
+        1795920928156
+      ],
+      "order": [
+        "a2",
+        1795920928412
+      ],
+      "path": [
+        "storefront/product-page-settings/research/02-widget-appearance.md",
+        1795920928156
+      ]
+    },
+    "88a37750-bb5e-5bb8-bf6c-ffa80e220589": {
+      "created": [
+        1796484786,
+        1796484787050
+      ],
+      "modified": [
+        1796484786,
+        1796484787050
+      ],
+      "path": [
+        "campaign/step3-option-set/",
+        1796484787050
+      ]
+    },
+    "db8e21e5-31a2-5909-8978-0d9aadb97c94": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "modified": [
+        1789230799,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        "store-setup/general-settings/research/SETTING.md",
+        1795920928156
+      ]
+    }
+  }
+}

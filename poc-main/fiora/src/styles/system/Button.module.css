@@ -1,0 +1,292 @@
+/* ── Button ─────────────────────────────────────────────────────────── */
+/* Specs: Figma 131:67333 — all values from verified tokens              */
+
+/* ── Base ── */
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+  background: transparent;
+  gap: var(--padding-and-gap-8);
+  transition:
+    background-color 100ms ease,
+    border-color 100ms ease,
+    color 100ms ease;
+}
+
+.root[data-disabled] {
+  cursor: not-allowed;
+}
+
+.root[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+.label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Sizes: fill & outline ── */
+.fill.large,
+.outline.large {
+  height: 48px;
+  padding: var(--padding-and-gap-12) var(--padding-and-gap-24);
+  border-radius: var(--radius-16);
+}
+
+.fill.large .label,
+.outline.large .label {
+  font: var(--t16-bold);
+}
+
+.fill.large .icon,
+.outline.large .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.fill.medium,
+.outline.medium {
+  height: 40px;
+  padding: var(--padding-and-gap-10) var(--padding-and-gap-16);
+  border-radius: var(--radius-12);
+}
+
+.fill.medium .label,
+.outline.medium .label {
+  font: var(--t14-bold);
+}
+
+.fill.medium .icon,
+.outline.medium .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.fill.small,
+.outline.small {
+  height: 32px;
+  padding: var(--padding-and-gap-8) var(--padding-and-gap-12);
+  border-radius: var(--radius-8);
+}
+
+.fill.small .label,
+.outline.small .label {
+  font: var(--t12-bold);
+}
+
+.fill.small .icon,
+.outline.small .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Sizes: ghost ── */
+.ghost {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  height: auto;
+  border-bottom: 1px solid transparent;
+}
+
+.ghost.large .label {
+  font: var(--t16-medium);
+}
+
+.ghost.large .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.ghost.medium .label {
+  font: var(--t14-medium);
+}
+
+.ghost.medium .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.ghost.small .label {
+  font: var(--t12-medium);
+}
+
+.ghost.small .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ════════════════════════════════════════════════
+   FILL — PRIMARY
+   ════════════════════════════════════════════════ */
+.fill.primary {
+  background-color: var(--background-primary-default);
+}
+
+.fill.primary .label,
+.fill.primary .icon {
+  color: var(--content-on-subtle-action-primary);
+}
+
+.fill.primary[data-hovered] {
+  background-color: var(--background-primary-hover);
+}
+
+.fill.primary[data-pressed] {
+  background-color: var(--background-primary-press);
+}
+
+.fill.primary[data-disabled] {
+  background-color: var(--background-common-disable);
+}
+
+.fill.primary[data-disabled] .label,
+.fill.primary[data-disabled] .icon {
+  color: var(--content-others-disable);
+}
+
+/* ════════════════════════════════════════════════
+   FILL — NEUTRAL
+   ════════════════════════════════════════════════ */
+.fill.neutral {
+  background-color: var(--background-neutral-strong);
+}
+
+.fill.neutral .label,
+.fill.neutral .icon {
+  color: var(--content-others-inverse);
+}
+
+.fill.neutral[data-hovered] {
+  background-color: var(--background-neutral-strong-hover);
+}
+
+.fill.neutral[data-pressed] {
+  background-color: var(--background-neutral-strong-press);
+}
+
+.fill.neutral[data-disabled] {
+  background-color: var(--background-common-disable);
+}
+
+.fill.neutral[data-disabled] .label,
+.fill.neutral[data-disabled] .icon {
+  color: var(--content-others-disable);
+}
+
+/* ════════════════════════════════════════════════
+   OUTLINE — PRIMARY
+   ════════════════════════════════════════════════ */
+.outline.primary {
+  background-color: transparent;
+  border: 1px solid var(--border-primary-light);
+}
+
+.outline.primary .label,
+.outline.primary .icon {
+  color: var(--content-primary-default);
+}
+
+.outline.primary[data-hovered] {
+  border-color: var(--border-primary-light-hover);
+}
+
+.outline.primary[data-pressed] {
+  background-color: var(--background-primary-subtle);
+  border-color: var(--border-primary-light-pressed);
+}
+
+.outline.primary[data-disabled] {
+  background-color: transparent;
+  border-color: var(--border-neutral-light);
+}
+
+.outline.primary[data-disabled] .label,
+.outline.primary[data-disabled] .icon {
+  color: var(--content-others-disable);
+}
+
+/* ════════════════════════════════════════════════
+   OUTLINE — NEUTRAL
+   ════════════════════════════════════════════════ */
+.outline.neutral {
+  background-color: transparent;
+  border: 1px solid var(--border-neutral-light);
+}
+
+.outline.neutral .label,
+.outline.neutral .icon {
+  color: var(--content-neutral-strong);
+}
+
+.outline.neutral[data-hovered] {
+  border-color: var(--border-neutral-light-hover);
+}
+
+.outline.neutral[data-pressed] {
+  background-color: var(--background-neutral-light);
+  border-color: var(--border-neutral-light-pressed);
+}
+
+.outline.neutral[data-disabled] {
+  background-color: transparent;
+  border-color: var(--border-neutral-light);
+}
+
+.outline.neutral[data-disabled] .label,
+.outline.neutral[data-disabled] .icon {
+  color: var(--content-others-disable);
+}
+
+/* ════════════════════════════════════════════════
+   GHOST — PRIMARY (no press state in Figma)
+   ════════════════════════════════════════════════ */
+.ghost.primary .label,
+.ghost.primary .icon {
+  color: var(--content-primary-default);
+}
+
+.ghost.primary[data-hovered] {
+  border-bottom: 1px solid var(--border-primary-default);
+}
+
+.ghost.primary[data-disabled] .label,
+.ghost.primary[data-disabled] .icon {
+  color: var(--content-others-disable);
+}
+
+/* ════════════════════════════════════════════════
+   GHOST — NEUTRAL (no press state in Figma)
+   ════════════════════════════════════════════════ */
+.ghost.neutral .label,
+.ghost.neutral .icon {
+  color: var(--content-neutral-medium);
+}
+
+.ghost.neutral[data-hovered] {
+  border-bottom: 1px solid var(--border-neutral-strong);
+}
+
+.ghost.neutral[data-hovered] .label,
+.ghost.neutral[data-hovered] .icon {
+  color: var(--content-neutral-strong);
+}
+
+.ghost.neutral[data-disabled] .label,
+.ghost.neutral[data-disabled] .icon {
+  color: var(--content-others-disable);
+}

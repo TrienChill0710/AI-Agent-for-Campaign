@@ -1,0 +1,404 @@
+/* ── Inline personalize form ─────────────────────────────────────────────
+   The compact option stack shown beside the product (PreviewStyle.
+   PRODUCT_PAGE) and reused inside the personalize modal. Split out of
+   preview-product so both files stay under the 200-line limit.        */
+
+.inlineForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  /* The panel owns its width: fields shrink to it rather than widening it, so
+     the popup body never gains a horizontal scrollbar at phone widths. */
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--padding-and-gap-16);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+}
+
+/* Hovering any row on the `Option styles` screen traces the form with the
+   shared rotating gradient, so the merchant sees which preview element that
+   screen governs. Every section there styles some part of this one panel, so
+   the whole panel lights rather than a per-section fragment.
+
+   The layout is repeated rather than `composes: inlineForm`, for the same
+   reason as `.canvasHighlighted` in image-edit-canvas: composing would put two
+   `border` declarations in play — the resting 1px grey and the ring's 2px
+   transparent one — with the winner decided by stylesheet order rather than
+   compose order, which would leave the gradient hidden behind the grey.
+
+   The border widens 1px → 2px on hover. `box-sizing: border-box` is the app
+   default, so the panel keeps its exact outer size and the fields inside
+   absorb the extra pixel — the modal column never reflows on hover. */
+.inlineFormHighlighted {
+  composes: highlightRing from "./preview-product.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--padding-and-gap-16);
+  border-radius: var(--radius-12);
+  /* The colour painted inside the ring: the panel's own surface, so only the
+     2px gradient band shows. */
+  --highlight-inner: var(--background-common-surface);
+}
+
+/* Bounded variant: the panel is sized by its container, so the field stack
+   scrolls inside it and clips mid-field exactly as the designs show — Figma
+   `0:655` in the modal, and the scrolled-mid-list product-page layout.
+   `min-height: 0` is required for a flex child to shrink below its content. */
+.isClipped {
+  /* This is the bar the merchant actually sees on the product-page layout, so it
+     matches the settings panes' slim, arrowless 4px bar — see `.scrollbarSlim`
+     in settings-shell for why the standard properties must be released. */
+  composes: scrollbarSlim from "./settings-shell.module.css";
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  /* Same reasoning as the popup body: the field stack scrolls vertically, and
+     any horizontal scroll would be a layout bug. */
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ── Kid name rows ── */
+/* A <label> wrapping its own input, so the row is one hit target and the name
+   is bound without an id round-trip. */
+.kidField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-4);
+  min-width: 0;
+}
+
+/* `width: 100%` is load-bearing: an <input> carries a UA intrinsic width from
+   its default `size`, which ignores the flex parent and would widen the panel
+   rather than fit it. */
+.kidInput {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--padding-and-gap-12);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+  outline: none;
+}
+
+.kidInput::placeholder {
+  color: var(--content-neutral-light);
+}
+
+.kidInput:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: -1px;
+}
+
+.inlineFormTitle {
+  font: var(--t14-semibold);
+  color: var(--content-neutral-strong);
+}
+
+.inlineFieldLabel {
+  font: var(--t12-medium);
+  color: var(--content-neutral-medium);
+}
+
+/* Wrap rather than overflow: at phone widths a long swatch set would push
+   the panel sideways. */
+/* A <fieldset>, so its UA border, margin and padding are cleared — the row is
+   a plain flex line and the grouping is semantic only. */
+.sizeRow,
+.swatchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--padding-and-gap-8);
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+/* Figma `184:131511` — same 40px swatch frame as the pattern thumbnails, with
+   a T12/Semibold label on content/neutral/medium. */
+.sizeChip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--border-common-card-on-surface);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+  font: var(--t12-semibold);
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+}
+
+/* The radio itself is visually hidden, so the chip wrapping it shows the ring
+   on its behalf when it takes keyboard focus. */
+.sizeChip:has(:focus-visible),
+.patternSwatch:has(:focus-visible) {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* Figma `184:131449` (option-item/swatch): a 40px clipart thumbnail — 1.5px
+   card border, radius/8, 8px inset. Not a colour chip: the design shows the
+   pattern artwork itself, scaled to fit. */
+.patternSwatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: var(--padding-and-gap-8);
+  border: 1.5px solid var(--border-common-card-on-surface);
+  border-radius: var(--radius-8);
+  /* A button's UA background would paint grey behind the artwork. */
+  background: var(--background-common-surface);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* The frame's `overflow: hidden` already clips the artwork to whatever shape
+   `--chip-radius` gives it, so the image needs no radius of its own — and a
+   `calc()` subtracting the inset would go negative (invalid) on a Square chip. */
+.patternSwatchImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Hovering a `Swatch option` property traces every chip in both rows with the
+   shared rotating gradient, so the merchant sees which preview elements that
+   section governs. Each chip is ringed individually rather than the row as a
+   whole, because the section styles the chips themselves.
+
+   The ring is rebuilt here at the chip's own 1.5px width instead of composing
+   `highlightRing` (2px): at 40px square a 2px band is visually heavy, and the
+   width change would eat another half-pixel of the artwork inset. The gradient
+   stops are the same three hues, so the cue still reads as one system.
+
+   `--chip-radius` is set inline from the merchant's `Swatch option > Type`, so
+   the ring follows a Circle chip as a circle and a Square one as a square. */
+.chipHighlighted {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--background-common-surface), var(--background-common-surface)) padding-box,
+    conic-gradient(
+      from var(--highlight-angle),
+      #1c8cff 0deg,
+      #ffffff 60deg,
+      #f5a524 120deg,
+      #ffffff 180deg,
+      #ec3d9d 240deg,
+      #ffffff 300deg,
+      #1c8cff 360deg
+    )
+    border-box;
+  animation: chip-highlight-spin 5s linear infinite;
+}
+
+/* The angle property and keyframes are re-declared rather than imported: CSS
+   modules scope `@property` and `@keyframes` names per file, so the ones
+   registered in preview-product are not reachable from here. */
+@property --highlight-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes chip-highlight-spin {
+  to {
+    --highlight-angle: 360deg;
+  }
+}
+
+/* Same reasoning as the artwork ring: the gradient is the cue, the rotation is
+   decoration on top of it. */
+@media (prefers-reduced-motion: reduce) {
+  .chipHighlighted {
+    animation: none;
+  }
+}
+
+/* The chosen size or pattern. Only the border colour changes and the width
+   stays at the resting 1.5px, so selecting never nudges the row's layout.
+
+   Declared after BOTH chip rules on purpose: all three are single-class
+   selectors, so the cascade settles them by source order alone. Placed above
+   `.patternSwatch`, that rule's resting `border` would win and a selected
+   swatch would show no border at all. */
+.chipSelected {
+  /* `--chip-selection-color` is set inline from the merchant's `Swatch option >
+     Check mark color`; the token is the fallback for a preview rendered without
+     settings, and for a colour still on its default. */
+  border-color: var(--chip-selection-color, var(--border-primary-default));
+  color: var(--content-neutral-strong);
+}
+
+/* ── Upload photo row ──
+   A dashed drop zone: placeholder left, `Select photos` right. `min-width: 0`
+   lets the row shrink below its content inside a flex column, so it can never
+   push the panel wider than the popup body. */
+.uploadRow {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--padding-and-gap-10);
+  /* Dashed, not solid — the design reads this as a drop target. */
+  border: 1px dashed var(--border-neutral-light);
+  /* Figma `336:76628` — radius/12. */
+  border-radius: var(--radius-12);
+}
+
+/* Hovering the `Preview with upload image` rows traces this row with the shared
+   rotating gradient, so the merchant sees which preview element those rows
+   govern. This row is the one they reach: it holds the buyer's photo and the
+   `Edit` button that opens the image editor.
+
+   The layout is repeated rather than `composes: uploadRow`, because that would
+   put two `border` declarations in play — the row's dashed one and the ring's
+   transparent one — with the winner decided by stylesheet order rather than
+   compose order. The same trap is documented on `.canvasHighlighted` in
+   `image-edit-canvas.module.css`. Standing alone, only the ring's border
+   applies. */
+.uploadRowHighlighted {
+  composes: highlightRing from "./preview-product.module.css";
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--padding-and-gap-10);
+  border-radius: var(--radius-12);
+  /* The colour painted inside the ring: the form's own surface, so only the
+     gradient band shows. */
+  --highlight-inner: var(--background-common-surface);
+}
+
+/* Once a photo is in place the zone is no longer a drop target, so it takes the
+   solid border the design draws. Declared after `.uploadRow`: both are
+   single-class rules, so source order is what settles the `border`.
+
+   Only meaningful on the resting row. While the row is highlighted the ring owns
+   the border (`2px solid transparent`), so this rule lands on an already-solid
+   border and changes nothing — the gradient band replaces the dashed edge as the
+   affordance for those few hover seconds, which is the intended cue. */
+.uploadRowFilled {
+  border-style: solid;
+}
+
+/* Wraps to two lines at narrow widths rather than truncating: the full prompt
+   matters more than keeping the row one line high, and an ellipsis here would
+   hide what the zone is for. */
+.uploadPlaceholder {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* ── Chosen photo ──
+   Replaces the placeholder once a file passes validation: a thumbnail and the
+   design's short prompt. The row keeps its height, so choosing a photo never
+   shifts the fields beneath it. */
+.uploadPreview {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.uploadThumb {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-8);
+  object-fit: cover;
+}
+
+/* A rejected file, in the danger tone the rest of the app uses. */
+.uploadError {
+  font: var(--t12-medium);
+  color: var(--content-danger-default);
+}
+
+/* Reads as a button and now behaves as one: it opens the file picker, so the
+   preview shows the buyer's real first step.
+
+   Holds its full label on one line (`flex-shrink: 0` + `nowrap`); the
+   placeholder beside it is what gives up width. */
+.uploadButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--padding-and-gap-8);
+  min-height: 40px;
+  padding: var(--padding-and-gap-10) var(--padding-and-gap-16);
+  border: 1px solid var(--border-neutral-light);
+  /* Figma `I336:76631` — radius/12, T14/Bold. */
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  font: var(--t14-bold);
+  color: var(--content-neutral-strong);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.uploadButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* The chosen state's control. Same shell as the picker button but label-only,
+   so it takes tighter side padding rather than the icon's allowance. */
+.uploadEditButton {
+  composes: uploadButton;
+  padding: var(--padding-and-gap-10) var(--padding-and-gap-20);
+}
+
+/* The icon must not shrink with the label, or it distorts. */
+.uploadButton > svg {
+  flex-shrink: 0;
+}
+
+/* ── Option select ──
+   The system `Select` brings its own trigger styling, which belongs to the
+   editor's chrome. Overridden here so the field reads as part of the
+   storefront form it sits in — the popover keeps the system look, since a
+   storefront menu has no design of its own in the spec. */
+/* The system root is `width: fit-content; min-width: 200px`, which keeps the
+   field from filling the column and overflows it on the phone layout.
+   Doubled selector (`.a.a`) so this wins on specificity rather than on which
+   stylesheet the bundler happens to emit last — both are single-class rules
+   otherwise, and source order between CSS modules is not ours to control. */
+.selectRoot.selectRoot {
+  width: 100%;
+  min-width: 0;
+}
+
+.selectTrigger.selectTrigger {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--padding-and-gap-12);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-8);
+  background: var(--background-common-surface);
+  font: var(--t14-regular);
+  color: var(--content-neutral-strong);
+}
+
+/* Matches the muted placeholder the rest of the form uses. */
+.selectPlaceholder {
+  color: var(--content-neutral-light);
+}

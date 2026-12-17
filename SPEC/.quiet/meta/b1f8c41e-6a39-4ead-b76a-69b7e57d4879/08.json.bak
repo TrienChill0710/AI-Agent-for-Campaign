@@ -1,0 +1,97 @@
+{
+  "v": 1,
+  "items": {
+    "054cce56-262d-5dfc-986a-68ba15d36a55": {
+      "created": [
+        1796474602,
+        1796474603401
+      ],
+      "modified": [
+        1796474602,
+        1796474603401
+      ],
+      "path": [
+        "artwork/elements/map/product-spec.md",
+        1796474603401
+      ]
+    },
+    "4e4e80b6-3148-5787-80a0-0f74fce081d2": {
+      "created": [
+        1794779888,
+        1796464380348
+      ],
+      "gone": [
+        {
+          "at": 1796464424,
+          "from": "artwork/character/working-notes.md"
+        },
+        1796464424202
+      ],
+      "modified": [
+        1794779888,
+        1796464380348
+      ],
+      "path": [
+        null,
+        1796464424202
+      ]
+    },
+    "9417130c-2538-5fce-9433-4b0917749e48": {
+      "created": [
+        1795059601,
+        1795920928156
+      ],
+      "modified": [
+        1795078378,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        "campaign/scenario/examples.md",
+        1795920928156
+      ]
+    },
+    "d39ee236-4131-5615-a2c6-502f3e85ded7": {
+      "created": [
+        1795789470,
+        1796410603302
+      ],
+      "modified": [
+        1796410601,
+        1796410603302
+      ],
+      "path": [
+        "assets/font/product-spec.md",
+        1796410603302
+      ]
+    },
+    "f7628c5e-a466-5c50-8634-00d554a77669": {
+      "created": [
+        1789462839,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796483034,
+          "from": "artwork/image/research/meta-filtered-image/research/RESEARCH-meta-filtered-image-competitor.md"
+        },
+        1796483034546
+      ],
+      "modified": [
+        1794197305,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796483034546
+      ]
+    }
+  }
+}

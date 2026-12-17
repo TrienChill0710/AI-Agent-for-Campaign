@@ -1,0 +1,25 @@
+<svg viewBox="0 0 85 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="21.6725" y="8.74695" width="50.6195" height="37.8583" rx="6.16556" transform="rotate(9.15564 21.6725 8.74695)" fill="#FDC5E4" stroke="url(#paint0_linear_1420_42950)" stroke-width="0.425211"/>
+<g filter="url(#filter0_d_1420_42950)">
+<path d="M13.7845 19.2015H49.2824C51.8759 19.2015 54.0595 21.5437 54.0596 24.5502V51.1355C54.0596 54.1421 51.8759 56.4842 49.2824 56.4842H13.7845C13.3477 56.4842 12.9453 56.4265 12.5878 56.3005L12.5751 56.2957L12.5614 56.2917C10.535 55.7016 9.00732 53.6404 9.00732 51.1355V24.5502L9.01319 24.2708C9.14352 21.3998 11.272 19.2015 13.7845 19.2015Z" fill="white" stroke="#F4F4F5"/>
+<path d="M21.9385 29.3358C21.9385 31.6848 20.2203 33.5892 18.101 33.5892C15.9814 33.5892 14.2632 31.6848 14.2632 29.3358C14.2632 26.9863 15.9814 25.0819 18.101 25.0819C20.2203 25.0819 21.9385 26.9863 21.9385 29.3358Z" fill="#FF98D1"/>
+<path d="M54.5566 46.2234V51.1361C54.5566 54.3693 52.1966 56.9851 49.2797 56.9851H13.7813C13.3013 56.9851 12.8411 56.9213 12.4188 56.7725L35.8672 30.782C37.1718 29.336 39.321 29.336 40.6259 30.782L54.5566 46.2234Z" fill="#FF98D1"/>
+<path d="M41.2425 56.985H13.7841C13.3041 56.985 12.8439 56.9212 12.4216 56.7724C10.1575 56.1131 8.50713 53.8372 8.50713 51.136V50.4767L19.5596 38.226C20.8645 36.7797 23.0137 36.7797 24.3183 38.226L41.2425 56.985Z" fill="#FF3FA8"/>
+</g>
+<defs>
+<filter id="filter0_d_1420_42950" x="-0.00031197" y="18.7013" width="63.0675" height="55.2987" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8.50422"/>
+<feGaussianBlur stdDeviation="4.25211"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.921569 0 0 0 0 0.184314 0 0 0 0 0.588235 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1420_42950"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1420_42950" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_1420_42950" x1="12.9891" y1="6.77952" x2="72.0885" y2="55.6452" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F8B0D8"/>
+<stop offset="1" stop-color="#FFD5EC" stop-opacity="0.2"/>
+</linearGradient>
+</defs>
+</svg>

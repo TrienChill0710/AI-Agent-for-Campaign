@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "items": {
+    "315815a8-0f01-501e-9e9e-34ea2d7ee3ee": {
+      "created": [
+        1796473263,
+        1796473266114
+      ],
+      "modified": [
+        1796473263,
+        1796473266114
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/word-search/product-spec.md",
+        1796473266114
+      ]
+    },
+    "889c637a-f5f8-5497-9db1-b88f4bfee161": {
+      "created": [
+        1796473079,
+        1796473082004
+      ],
+      "modified": [
+        1796473079,
+        1796473082004
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/starmap/product-spec.md",
+        1796473082004
+      ]
+    },
+    "bf3072e3-dafb-5d15-af14-41e8412d2828": {
+      "created": [
+        1794129115,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796484248,
+          "from": "artwork/personalization-plugins/README.md"
+        },
+        1796484248223
+      ],
+      "modified": [
+        1794212296,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796484248223
+      ]
+    },
+    "bfcbff7a-ae38-5dd9-ae1f-873012fe16a7": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a2",
+        1795920928412
+      ],
+      "path": [
+        "store-setup/general-settings/",
+        1795920928156
+      ]
+    }
+  }
+}

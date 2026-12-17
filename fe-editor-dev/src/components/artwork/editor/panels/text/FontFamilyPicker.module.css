@@ -1,0 +1,54 @@
+.categorySelect.categorySelect {
+  width: 100%;
+  min-width: 0;
+}
+
+.categoryTrigger.categoryTrigger {
+  height: 36px;
+  gap: var(--padding-and-gap-12);
+}
+
+.categoryValue.categoryValue {
+  font: var(--t12-regular);
+}
+
+.categoryListbox.categoryListbox {
+  gap: var(--padding-and-gap-4);
+}
+
+.categoryListbox [role="option"] {
+  height: 32px;
+  gap: var(--padding-and-gap-12);
+  font: var(--t12-regular);
+  color: var(--content-neutral-medium);
+}
+
+.categoryListbox [role="option"][data-selected],
+.categoryListbox [role="option"][data-hovered] {
+  color: var(--content-primary-default);
+}
+
+.categoryListbox [role="option"].categoryUploaded {
+  font: var(--t12-medium);
+}
+
+.categorySection.categorySection {
+  gap: var(--padding-and-gap-4);
+}
+
+.categorySection.categorySection:not(:first-child) {
+  margin: 0;
+  padding: 3px 0 0;
+}
+
+.categorySerif {
+  font-family: Garamond, "EB Garamond", serif;
+}
+
+.categoryHandwriting {
+  font-family: cursive;
+}
+
+.categoryDisplay {
+  font-family: fantasy;
+}

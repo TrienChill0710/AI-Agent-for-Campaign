@@ -1,0 +1,43 @@
+.slot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30.773px;
+  height: 30.773px;
+  margin-right: -8px;
+}
+
+.slot:last-child {
+  margin-right: 0;
+}
+
+.thumb {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  rotate: 6deg;
+  background: var(--background-common-surface);
+  border: 1.5px solid var(--border-common-inverse);
+  border-radius: var(--radius-6);
+  box-shadow: var(--effect-elevation-bottom-100);
+}
+
+.popover[data-placement] {
+  z-index: 200 !important;
+  background: var(--background-neutral-strong);
+  border: none;
+  border-radius: var(--radius-16);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .popover[data-placement] {
+  --content-others-inverse: var(--content-neutral-strong);
+  background: var(--background-common-surface);
+}

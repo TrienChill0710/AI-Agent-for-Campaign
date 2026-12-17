@@ -1,0 +1,33 @@
+.edge[data-hidden="true"] {
+  visibility: hidden;
+}
+
+.edgeLeft {
+  background: linear-gradient(
+    to right,
+    var(--background-neutral-medium) 15.109%,
+    color-mix(in srgb, var(--background-neutral-medium) 0%, transparent)
+  );
+}
+
+.edgeRight {
+  background: linear-gradient(
+    to left,
+    var(--background-neutral-medium) 15.109%,
+    color-mix(in srgb, var(--background-neutral-medium) 0%, transparent)
+  );
+}
+
+.edge .arrow,
+.edge .arrow[data-disabled] {
+  background: var(--background-neutral-light);
+  border-radius: var(--radius-8);
+}
+
+.edge .arrow[data-hovered]:not([data-disabled]) {
+  background: color-mix(
+    in srgb,
+    var(--background-neutral-light),
+    var(--content-neutral-strong) 10%
+  );
+}

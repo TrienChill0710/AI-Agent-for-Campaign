@@ -1,0 +1,34 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--padding-and-gap-8);
+}
+
+.chip {
+  height: 28px;
+  padding: 0 var(--padding-and-gap-12);
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-9999);
+  background: var(--background-common-surface);
+  color: var(--content-neutral-strong);
+  font: var(--t12-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--fiora-duration-fast) var(--fiora-ease),
+    border-color var(--fiora-duration-fast) var(--fiora-ease),
+    scale var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.chip[data-hovered] {
+  background: var(--background-neutral-light);
+}
+
+.chip[data-pressed] {
+  scale: var(--fiora-chip-scale);
+}
+
+.chip[data-focus-visible] {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}

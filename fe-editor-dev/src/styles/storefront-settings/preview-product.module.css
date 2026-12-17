@@ -1,0 +1,448 @@
+/* ── Storefront preview: header, artwork, product copy, CTAs ────────────
+   Design spec §6. Everything here is inert mock chrome — the CTA styling
+   that merchants control arrives as inline CSS from buttonStyleToCss.   */
+
+/* ════════ HEADER ════════ */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+  padding: var(--padding-and-gap-12) var(--padding-and-gap-16);
+  border-bottom: 1px solid var(--border-neutral-light);
+}
+
+/* Figma header glyphs are content/neutral/strong (#18181b), not medium. */
+.headerIcon {
+  flex-shrink: 0;
+  color: var(--content-neutral-strong);
+}
+
+/* Figma `109:39221` — T16/Semibold, letter-spacing/none. */
+.brand {
+  font: var(--t16-semibold);
+  color: var(--content-neutral-strong);
+}
+
+/* Figma `109:39222` — T12/Regular on content/neutral/light. */
+.navLabel {
+  font: var(--t12-regular);
+  color: var(--content-neutral-light);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+  margin-left: auto;
+}
+
+.cart {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-and-gap-4);
+}
+
+/* Figma `109:39228` — T14/Medium on content/neutral/medium. */
+.cartCount {
+  font: var(--t14-medium);
+  color: var(--content-neutral-medium);
+}
+
+/* ════════ ARTWORK ════════ */
+.artworkColumn {
+  flex: 0 0 345px;
+  max-width: 100%;
+}
+
+/* Pinned while the options scroll past.
+
+   The `z-index` is what keeps the artwork on top: as a positioned element with
+   `auto`, it would paint in DOM order and every later sibling — the option form
+   and CTA stack, which follow it — would scroll over it. Most visible on
+   mobile, where the region stacks into a single column so the content passes
+   directly beneath the pinned image.
+
+   `isolation: isolate` scopes the index to this column, so it cannot compete
+   with the hint pill or the personalize popup that overlay the frame. */
+.artworkSticky {
+  position: sticky;
+  top: var(--padding-and-gap-16);
+  z-index: 1;
+  /* Matches the `.artwork` frame inside, so the opaque fill below does not
+     paint square corners just outside that frame's curve. */
+  border-radius: var(--radius-12);
+  /* The image is transparent-cornered against the storefront, so content
+     sliding under it would show through the rounded corners.
+
+     Deliberately no `isolation: isolate` here. It made this column its own
+     compositing layer, which the zoom overlay's `backdrop-filter` then had to
+     blur across as a separate surface — a source of edge artifacts. The hint
+     pill and the popup scrim carry explicit indexes (2 and 3), so the plain
+     `z-index: 1` above keeps the ordering without it. */
+  background: var(--background-common-surface);
+}
+
+.artwork {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 1px solid var(--border-neutral-light);
+  border-radius: var(--radius-12);
+  background: var(--background-neutral-light);
+  overflow: hidden;
+}
+
+/* The Figma export is 1824 × 1140 with the pillow centred, so it is cropped to
+   the square frame rather than letterboxed. */
+.artworkImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ════════ SAVED BUYER PHOTO ════════
+   The photo `Save` committed in the `Edit image` modal, placed on the product.
+
+   The box repeats `image-edit-canvas.module.css`'s `.selection` geometry —
+   71.7% × 75.4%, centred — so the placement the merchant committed in the editor
+   is the placement that lands here. These insets must stay in step with that
+   rule's: if the two boxes disagree, a saved photo lands somewhere other than
+   where it was left. Not `composes`: that stylesheet's version carries the drag
+   affordances (`cursor`, `pointer-events`, `touch-action`) which have no
+   business on a finished, inert result.
+
+   Inert on purpose: the artwork's own click-to-zoom and hover lens own the
+   pointer, and a layer that swallowed events would break both. */
+.savedPhoto {
+  position: absolute;
+  inset: 12.3% 14.15%;
+  /* Lifts the photo over the product shot. The zoom badge and the hover lens
+     carry this same index and are painted after it in the markup, so DOM order
+     keeps both of them legible above whatever the buyer placed — which is why
+     this must not be raised any higher. */
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* `cover`, matching the editor's `.photo` exactly. The two must agree: a photo
+   fitted one way in the modal and the other way here would land cropped
+   differently from how the buyer placed it. */
+.savedPhotoImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ════════ HOVER MAGNIFIER LENS ════════
+   `Zoom on hover` raises a square panel over the artwork holding its own 2×
+   copy of it, positioned so the hovered region shows through (Figma
+   `159:65201` node `175:82774`, see `useHoverZoom`). The artwork below is left
+   untouched — the lens is a separate layer above it, not a scaled image.
+
+   Size and position are cursor-derived and set inline; this rule owns only the
+   appearance. `z-index` lifts it over the artwork and the zoom badge, but stays
+   below the sticky column's own index so a hovered lens cannot paint over the
+   personalize popup or the hint pill. */
+.zoomLens {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: var(--radius-12);
+  /* The design names $elevation-bottom-300, which this token matches exactly —
+     a wide ambient ring plus a tighter lifted shadow below, so the panel reads
+     as raised off the image it covers. */
+  box-shadow: var(--effect-elevation-bottom-300);
+  /* Inert: swallowing pointermove would stop the events that position the lens,
+     leaving it to flicker as it chased itself across the frame. */
+  pointer-events: none;
+}
+
+/* Absolutely placed rather than laid out: its offset is what selects the
+   magnified region, and it is deliberately larger than the lens that clips it.
+   `max-width: none` guards against a global `img { max-width: 100% }`, which
+   would shrink it back to the lens and undo the magnification. */
+.zoomLensImage {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* ════════ HOVER HIGHLIGHT ════════
+   Hovering a settings section traces the preview element that section governs
+   with the design's tri-colour gradient, rotating around it. Applied to the
+   artwork frame (Sticky preview) and to a CTA button (its style block).
+
+   Colours are sampled off Figma's own render of `109:40819` rather than read
+   from a layer list — the frame binds no colour variables, so its stroke is
+   raw hex that no project token matches. The design strokes it with a conic
+   gradient reaching a pure hue at three corners and passing through white
+   between them: blue #1c8cff (top-left), orange #f5a524 (top-right), magenta
+   #ec3d9d (bottom-right), measured 2px wide.
+
+   Registering the angle with @property is what makes it animatable — a bare
+   custom property is an untyped string, so a gradient built on it would jump
+   between keyframes instead of sweeping. */
+@property --highlight-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes highlight-spin {
+  to {
+    --highlight-angle: 360deg;
+  }
+}
+
+/* The element paints the gradient in its own 2px border, with its content
+   layered over the padding box on top of it.
+
+   `border-image` cannot follow a rounded corner and an `outline` cannot take a
+   gradient, so the ring is two stacked background layers on the element
+   itself: the conic gradient clipped to the border box, and an inner surface
+   colour clipped to the padding box, which the content then covers. Only the
+   2px band shows.
+
+   Deliberately NOT a masked `::after` with `mask-composite: xor` — that needs
+   the overlay to grow via `box-sizing: content-box`, and if either that or
+   mask compositing fails to apply, the gradient floods the whole element
+   rather than degrading to no highlight. Background clipping has no such
+   failure mode.
+
+   `--highlight-inner` is the colour painted inside the ring; each user sets it
+   to whatever that element's own surface is. */
+.highlightRing {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--highlight-inner), var(--highlight-inner)) padding-box,
+    conic-gradient(
+      from var(--highlight-angle),
+      #1c8cff 0deg,
+      #ffffff 60deg,
+      #f5a524 120deg,
+      #ffffff 180deg,
+      #ec3d9d 240deg,
+      #ffffff 300deg,
+      #1c8cff 360deg
+    )
+    border-box;
+  animation: highlight-spin 5s linear infinite;
+}
+
+.artworkHighlighted {
+  /* Widened from the frame's 1px grey to the design's 2px stroke. The image is
+     `width/height: 100%` of the *content* box, so it absorbs the extra 1px
+     instead of the frame growing — the product copy beside it does not shift. */
+  composes: highlightRing;
+  --highlight-inner: var(--background-neutral-light);
+}
+
+/* Every CTA sits in this wrapper so the highlight can be switched on by class
+   alone — see `PreviewCtaButton`, which must not remount the button on hover.
+   A 2px transparent border reserves the ring's space up front, so turning the
+   highlight on never resizes the button or shifts the stack. */
+/* `--cta-ring-radius` is set inline per button from its own `ButtonStyle`, so
+   the ring traces a Pill button as a pill and a Square one as a square. The
+   fallback covers CTAs with no merchant style (`Add to cart`). */
+.ctaFrame {
+  display: block;
+  border: 2px solid transparent;
+  border-radius: var(--cta-ring-radius, var(--radius-12));
+}
+
+/* A CTA keeps its merchant-authored fill inside the ring. That fill can be an
+   inline `background` from `buttonStyleToCss`, which would otherwise replace
+   the gradient outright — hence the ring on the wrapper.
+
+   The inner layer must be opaque card surface, not `transparent`: the conic
+   layer is clipped to `border-box`, so it also paints under the padding box.
+   A transparent inner let that rainbow show through any merchant fill with
+   alpha < 100% (and the primary CTA's glow), tinting the button itself
+   instead of only drawing a border. */
+.ctaHighlighted {
+  composes: ctaFrame highlightRing;
+  --highlight-inner: var(--background-common-surface);
+}
+
+/* Reduced motion keeps the border and its colours but stops the rotation —
+   the cue is the gradient, and the spin is decoration on top of it. */
+@media (prefers-reduced-motion: reduce) {
+  .highlightRing {
+    animation: none;
+  }
+}
+
+.artworkInteractive {
+  cursor: zoom-in;
+}
+
+.artworkInteractive:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* The lens replaces the pointer: it is centred on the cursor and already shows
+   where it is, so an arrow on top would only obscure the magnified region it
+   points at. Hidden on the frame and inherited by the artwork inside it.
+
+   Applied on the class rather than `:hover` so the cursor is already gone on
+   the first frame the lens paints — a `:hover` rule leaves an arrow visible
+   during the entry frame. */
+.artworkHoverZoom {
+  cursor: none;
+}
+
+.zoomBadge {
+  position: absolute;
+  right: var(--padding-and-gap-8);
+  bottom: var(--padding-and-gap-8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-9999);
+  background: var(--background-neutral-strong);
+  color: var(--content-others-inverse);
+}
+
+/* ════════ PRODUCT COPY ════════ */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+}
+
+/* Figma `98:32917` — T14/Regular on content/neutral/light, letter-spacing/none. */
+.eyebrow {
+  font: var(--t14-regular);
+  color: var(--content-neutral-light);
+}
+
+/* T20/Semibold (20/28) + letter-spacing/tight.
+
+   The two frames of this screen disagree: `109:37538` (popup-modal state) sets
+   font/size/20 on `20:9682`, while `109:37540` (inline-form state) sets
+   font/size/24 on `98:32918` — same 343px `Live` container, so it is not
+   responsive. Following 37538: its 28px line-height matches the rendered
+   two-line title, which 24/32 would not. */
+.title {
+  margin: 0;
+  font: var(--t20-semibold);
+  /* Figma `font/letter-spacing/tight` is -1px. The shared
+     `--t20-semibold-letter-spacing` is -0.0004em (≈-0.008px here), so it is
+     set literally until that global token is corrected. */
+  letter-spacing: -1px;
+  color: var(--content-neutral-strong);
+}
+
+.prices {
+  display: flex;
+  align-items: baseline;
+  gap: var(--padding-and-gap-8);
+  margin: 0;
+}
+
+/* Figma `98:32920` (`£18.45`) — T18/Medium (18/28), letter-spacing/none. */
+.price {
+  font: var(--t18-medium);
+  color: var(--content-neutral-strong);
+}
+
+.comparePrice {
+  font: var(--t16-regular);
+  color: var(--content-neutral-light);
+}
+
+/* ════════ CTA STACK ════════ */
+.ctaStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-and-gap-8);
+  margin-top: var(--padding-and-gap-8);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--padding-and-gap-10) var(--padding-and-gap-16);
+  border: 1px solid transparent;
+  /* Figma `98:32955` — radius/12 and T14/Bold. */
+  border-radius: var(--radius-12);
+  cursor: pointer;
+  outline: none;
+  font: var(--t14-bold);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* Fallbacks when no ButtonStyle is supplied — inline CSS overrides these. */
+
+/* Figma `175:89288`: a pink fill lit from above by a blurred white ellipse,
+   over an inset shadow that darkens the rim.
+
+   Values are sampled from Figma's own render of the node rather than read off
+   the layer list — the button binds no colour variables, so its fill, border
+   and glow are all raw hex that no project token matches. Down the centre the
+   render runs #fac9e5 at the top edge to #e950a3 at the bottom; the sides stay
+   near #eb3e9d, which is what places the highlight in the middle.
+
+   The highlight is painted white rather than pink so a merchant `ButtonStyle`
+   can repaint `background` without the glow clashing. */
+.ctaPrimary {
+  position: relative;
+  border-color: #fef2f9;
+  background: #e950a3;
+  color: var(--content-on-subtle-action-primary);
+  overflow: hidden;
+  isolation: isolate;
+  /* Figma's inset shadow is 4px at 25%, but that alpha darkens the left and
+     right edges well past the sampled #eb3e9d, so it is eased back. */
+  box-shadow: inset 0 0 4px rgb(0 0 0 / 0.12);
+}
+
+/* `z-index: -1` puts the glow above the button's background but below its text,
+   which is a bare node that cannot be raised on its own. `isolation: isolate`
+   on `.ctaPrimary` stops the negative index escaping behind the card. */
+.ctaPrimary::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  /* Sized and placed so the ellipse's soft lower edge covers the upper half of
+     the button, matching the sampled falloff: strongest just above the top
+     edge, gone by roughly 60% down. */
+  left: 50%;
+  top: -150%;
+  width: 78%;
+  height: 210%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgb(255 255 255 / 0.92),
+    rgb(255 255 255 / 0.55) 55%,
+    transparent
+  );
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.ctaOutline {
+  border-color: var(--border-neutral-light);
+  background: var(--background-common-surface);
+  color: var(--content-neutral-strong);
+}
+
+.ctaIcon {
+  display: flex;
+  flex-shrink: 0;
+}

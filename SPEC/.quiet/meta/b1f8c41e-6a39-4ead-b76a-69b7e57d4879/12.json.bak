@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "items": {
+    "7d206874-3199-5bb6-bd2d-43c64dd2b7b7": {
+      "created": [
+        1795789470,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796488077,
+          "from": "storefront/product-page-settings/README.md"
+        },
+        1796488077681
+      ],
+      "modified": [
+        1795789470,
+        1795920928156
+      ],
+      "order": [
+        "a0",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796488077681
+      ]
+    },
+    "87b10717-c959-5ccb-a36b-31e7c9370546": {
+      "created": [
+        1789462758,
+        1796483034405
+      ],
+      "modified": [
+        1794207504,
+        1796483034405
+      ],
+      "order": [
+        "a0",
+        1796484258643
+      ],
+      "path": [
+        "artwork/elements/image/research/meta-filtered-image/research/WORKBOOK-meta-filtered-image-competitor-research.md",
+        1796483034405
+      ]
+    },
+    "f4649e8e-12d8-5c09-918d-175041ce56c0": {
+      "created": [
+        1789230799,
+        1795920928156
+      ],
+      "gone": [
+        {
+          "at": 1796483034,
+          "from": "artwork/vector/research/"
+        },
+        1796483034546
+      ],
+      "modified": [
+        1789230799,
+        1795920928156
+      ],
+      "order": [
+        "a1",
+        1795920928412
+      ],
+      "path": [
+        null,
+        1796483034546
+      ]
+    }
+  }
+}

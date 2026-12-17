@@ -1,0 +1,48 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: var(--padding-and-gap-4) 0;
+  border: none;
+  background: none;
+  color: var(--content-neutral-medium);
+  cursor: pointer;
+  outline: none;
+  transition: color var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--padding-and-gap-8));
+  border-radius: var(--radius-8);
+  background: var(--background-neutral-light);
+  opacity: 0;
+  transition: opacity var(--fiora-duration-fast) var(--fiora-ease);
+}
+
+.root > svg,
+.root > span {
+  position: relative;
+}
+
+.root[data-hovered],
+.root[data-active] {
+  color: var(--content-neutral-strong);
+}
+
+.root[data-hovered]::before {
+  opacity: 1;
+}
+
+.root[data-focus-visible]::before {
+  opacity: 1;
+  outline: 2px solid var(--border-primary-default);
+}
+
+.root[data-disabled] {
+  cursor: default;
+  color: var(--content-others-disable);
+}

@@ -1,0 +1,333 @@
+/* ── Personalize modal, drawn inside the live preview ───────────────────
+   Figma `175:71938` ("Modal open") → node `0:626`. Geometry is taken from
+   that frame: the modal is 869 × 604 centred in the 911 × 738 preview,
+   i.e. 21px inset horizontally and 67px from the top. Expressed as
+   percentages so it tracks the preview frame, which is `w-full`.        */
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  /* Above the pinned artwork, which carries `1` so scrolling content passes
+     beneath it. At an equal index the scrim would win only by DOM order —
+     stated explicitly so reordering the tree cannot uncover the artwork. */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-and-gap-16);
+  /* Figma `0:627` overlay-modal: a neutral scrim over the storefront. No
+     token exists for a storefront-mock scrim, so it is mixed from the
+     neutral-strong token rather than hard-coded to a hex. */
+  background: color-mix(in srgb, var(--background-neutral-strong) 45%, transparent);
+}
+
+/* 869 / 911 ≈ 95.4% wide, 604 / 738 ≈ 81.8% tall. */
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 95.4%;
+  max-height: 81.8%;
+  /* Rises with its content up to the frame: the edit state stacks a toolbar
+     under a full-size artwork, and the popup must grow to seat it rather than
+     shrink the artwork the merchant is judging. */
+  height: auto;
+  border-radius: var(--radius-12);
+  background: var(--background-common-surface);
+  /* The design system defines no elevation tokens, so this is a literal — the
+     design lifts the popup off the dimmed storefront behind it. */
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+  overflow: clip;
+}
+
+/* ── Header ── */
+/* Figma `0:631`: 24px inset, the close button sitting in the same band. */
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-and-gap-16);
+  padding: var(--padding-and-gap-24) var(--padding-and-gap-24) 0;
+}
+
+.modalTitle {
+  font: var(--t16-semibold);
+  color: var(--content-neutral-strong);
+}
+
+/* Mobile only: the merchant must never mistake this demo for a real storefront
+   action. Not `sr-only` — the pane's hidden note serves assistive tech, this
+   line is the one the design paints. */
+.disclaimer {
+  margin: var(--padding-and-gap-4) 0 0;
+  padding: 0 var(--padding-and-gap-16);
+  font: var(--t14-regular);
+  color: var(--content-neutral-medium);
+}
+
+/* Figma `0:1103` / `0:1363`: a 48px icon button. Sized to the design rather
+   than shrunk to the glyph, so it keeps a comfortable touch target. */
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  /* Cancels the button's own box so the glyph still lines up with the title
+     despite the larger hit area. */
+  margin: -12px -12px -12px 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--content-neutral-strong);
+  cursor: pointer;
+  outline: none;
+}
+
+.closeButton:hover {
+  background: var(--background-neutral-light);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
+
+/* ── Body: two equal columns (Figma `0:646`, 398.5px each of 821) ── */
+.modalColumns {
+  /* The edit state can turn this into a scroll container (see below); the slim
+     bar matches every other scrolling surface inside the preview. */
+  composes: scrollbarSlim from "./settings-shell.module.css";
+  display: flex;
+  align-items: flex-start;
+  gap: var(--padding-and-gap-24);
+  min-height: 0;
+  padding: var(--padding-and-gap-24);
+}
+
+.artwork {
+  /* The containing block for a saved buyer photo, which is absolutely
+     positioned against this frame — without it the layer would escape to the
+     modal and be placed against the wrong box entirely. */
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  /* The square is driven by the column's width, which on a wide preview makes
+     it taller than the body can seat — it would then run under the modal's
+     bottom edge and eat the 24px inset. Capping it to the body's own height
+     lets the square shrink instead, so the artwork always clears the padding.
+     `align-self` overrides the row's `flex-start`, which would otherwise leave
+     the cap with no resolved height to measure against. */
+  align-self: stretch;
+  height: auto;
+  max-height: 100%;
+  border-radius: var(--radius-8);
+  background: var(--background-neutral-light);
+  overflow: clip;
+}
+
+/* The same hover cue as the edit state, for the branch shown when the
+   storefront offers no image tools.
+
+   Layout repeated rather than `composes: artwork`, for the same reason as
+   `.canvasHighlighted`: `.artwork`'s `background` would race the ring's own
+   background layers, with stylesheet order picking the winner — and a flat
+   background painted over the gradient hides it entirely. */
+.artworkHighlighted {
+  composes: highlightRing from "./preview-product.module.css";
+  /* Same containing block as `.artwork`: a saved photo is positioned against
+     this frame, and the ring carries no `position` of its own. */
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  align-self: stretch;
+  height: auto;
+  max-height: 100%;
+  border-radius: var(--radius-8);
+  /* The surface inside the ring — the frame's own resting fill. */
+  --highlight-inner: var(--background-neutral-light);
+  overflow: clip;
+}
+
+.artworkImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The edit state stacks a toolbar under a same-size artwork, so the popup needs
+   the frame's full height rather than the design's 81.8%. Scoped to that state:
+   the plain popup keeps the shorter box the design specifies. */
+.scrim[data-editing="true"] .modal {
+  max-height: 100%;
+}
+
+/* Once the popup has taken the whole frame there is nowhere left to grow, so
+   the body scrolls — the toolbar stays reachable on a short viewport instead
+   of being clipped by the modal's bottom edge. Vertical only: sideways scroll
+   here would always be a layout bug rather than content to reach. */
+.scrim[data-editing="true"] .modalColumns {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Edit state (Figma `179:96584`): the canvas keeps the artwork's column width
+   and the toolbar sits 12px beneath it. The artwork holds the same size it has
+   without the image tools, so the toolbar adds height rather than taking it. */
+.editColumn {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--padding-and-gap-12);
+  min-width: 0;
+}
+
+/* A backdrop file `Replace` rejected, in the same danger tone as the upload
+   row's own error beside it. Centred because the column is. */
+.panelError {
+  font: var(--t12-medium);
+  color: var(--content-danger-default);
+  text-align: center;
+}
+
+/* The form column is clipped by the modal, so it owns the overflow rather
+   than pushing the modal taller. */
+.formColumn {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+}
+
+/* ── Mobile ── */
+/* The phone frame is ~390px wide, so two columns cannot both hold their
+   content — the artwork stacks above the form. Keyed off the scrim's own
+   `data-device` rather than the pane's, because `.pane` belongs to another
+   CSS module and is not addressable from here. */
+.scrim[data-device="mobile"] {
+  /* The popup nearly fills the phone frame, so the scrim adds no inset of its
+     own beyond the frame's own breathing room. */
+  padding: var(--padding-and-gap-8);
+}
+
+.scrim[data-device="mobile"] .modal {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
+/* 16px insets throughout on mobile, and the close button rides the title's
+   line rather than centring against a taller band. */
+.scrim[data-device="mobile"] .modalHeader {
+  align-items: flex-start;
+  gap: var(--padding-and-gap-8);
+  padding: var(--padding-and-gap-16) var(--padding-and-gap-16) 0;
+}
+
+/* The body is the only scrolling region: header and footer hold their size so
+   the buy action stays put while the options move under it. Figma `0:728`
+   starts at y=108 with a 16px inset, and `0:742` sits 24px under the artwork. */
+.scrim[data-device="mobile"] .modalColumns {
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--padding-and-gap-24);
+  padding: var(--padding-and-gap-16);
+  /* Vertical only. `overflow-x: hidden` rather than `auto`: the options are
+     meant to scroll up and down, and a sideways scrollbar here is always a
+     layout bug rather than content the merchant needs to reach. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* Firefox: a slim scrollbar, which has no stepper buttons to begin with. */
+  scrollbar-width: thin;
+}
+
+/* ── Scrollbar: no stepper arrows ──
+   The popup mocks a phone, where scrollbars are thin overlays with no buttons.
+   The desktop UA's arrows break that illusion, so they are removed. Declaring
+   `::-webkit-scrollbar-button` with zero size is what actually drops them —
+   `display: none` on the button alone is ignored by some Chromium builds. */
+.scrim[data-device="mobile"] .modalColumns::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrim[data-device="mobile"] .modalColumns::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.scrim[data-device="mobile"] .modalColumns::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrim[data-device="mobile"] .modalColumns::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-9999);
+  background: var(--border-neutral-light);
+}
+
+/* Figma `0:735`: 295 × 295 — the artwork spans the body's full width. */
+.scrim[data-device="mobile"] .artwork {
+  width: 100%;
+  flex: 0 0 auto;
+  /* The desktop height cap does not apply here: the body scrolls, so the square
+     is meant to run past the visible area and be scrolled to, not be squashed
+     to fit. `stretch` would likewise fight the stacked layout. */
+  align-self: auto;
+  max-height: none;
+}
+
+/* The edit panel spans the body's full width, like the plain artwork it
+   replaces (Figma `0:735`).
+
+   Needed because the mobile body stacks: `.editColumn`'s `flex: 1 1 0` is a
+   *main-axis* basis, which in a row is the column's width but in this column
+   is its height — leaving the width to fall back to the content, so the canvas
+   sat narrower than the panel it is in. `.artwork` and `.formColumn` above take
+   this same override for the same reason; only the edit state was missed. */
+.scrim[data-device="mobile"] .editColumn {
+  width: 100%;
+  flex: 0 0 auto;
+  align-self: auto;
+}
+
+/* The form is inside a scrolling parent here, so it must not also scroll —
+   nested scroll areas would trap the gesture in the inner one. */
+.scrim[data-device="mobile"] .formColumn {
+  flex: 0 0 auto;
+  width: 100%;
+  align-self: auto;
+}
+
+/* ── Pinned footer (mobile only) ── */
+/* Figma `0:1354`: the button is 295 × 40 and sits 8px under the form, inside
+   the body's 16px inset. */
+.modalFooter {
+  flex: 0 0 auto;
+  padding: 0 var(--padding-and-gap-16) var(--padding-and-gap-16);
+}
+
+.addToCart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding-and-gap-8);
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: var(--radius-8);
+  background: var(--background-primary-default);
+  font: var(--t14-semibold);
+  color: var(--content-on-subtle-action-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.addToCart:focus-visible {
+  outline: 2px solid var(--border-primary-default);
+  outline-offset: 2px;
+}
