@@ -1,7 +1,7 @@
 import type { GenderChange, GenderReply } from './GenderScenarios';
 import type { NameOption } from './options';
 
-export function nameRequest(text: string, option: NameOption): GenderReply | undefined {
+export function nameRequest(text: string, option: NameOption, saved: boolean): GenderReply | undefined {
   const message = text.trim().replaceAll('’', "'");
   if (message.toLowerCase() === '/test baby-name-error') {
     return { type: 'proposal', option, intro: 'Here’s your name field, set up with your rules.', fail: true };
@@ -65,6 +65,9 @@ export function nameRequest(text: string, option: NameOption): GenderReply | und
       action: 'Turn it on anyway', warning: { title: 'This would remove the blank option',
         body: 'A single space means “no text” right now. Trimming turns it into an empty name, so buyers couldn’t leave it blank.',
         cancel: 'Keep it off' } };
+  }
+  if (changes.length === 1 && label && !saved) {
+    return { type: 'proposal', option: next, intro: 'Love it! Short and sweet. Better?' };
   }
   const uniqueChanges = [...new Map(changes.map((change) => [change.label, change])).values()];
   if (!uniqueChanges.length) return;

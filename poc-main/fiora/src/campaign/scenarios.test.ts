@@ -9,6 +9,12 @@ describe('campaign follow-up scenarios', () => {
     const option = options.find((item) => item.id === id);
     if (option?.kind !== 'swatch') throw new Error('Expected a swatch option');
     expect(genderRequest('Show me other looks', option, [], true)?.type).toBe('styles');
+    const namesRequest = id === 'skin-color' ? 'Just show the tone names' : 'Just show the style names';
+    expect(genderRequest(namesRequest, option, [], true)).toMatchObject({
+      type: 'proposal', option: { style: 'Text swatch' },
+    });
+    const missingRequest = id === 'skin-color' ? 'Add a deeper skin tone too' : 'Add a red hair style too';
+    expect(genderRequest(missingRequest, option, [], true)).toMatchObject({ type: 'missing-look' });
     const value = option.swatches[0].value;
     expect(genderRequest(`Start with ${value}`, option, [option.id], true)).toMatchObject({
       type: 'settings', option: { defaultIndex: 0 },
@@ -16,10 +22,10 @@ describe('campaign follow-up scenarios', () => {
   });
 
   it('proposes the related emoji changes and warns about removing the blank-name behavior', () => {
-    expect(nameRequest('Let buyers use emojis too', nameOption)).toMatchObject({
+    expect(nameRequest('Let buyers use emojis too', nameOption, true)).toMatchObject({
       action: 'Save 3 changes', option: { allowEmoji: true },
     });
-    expect(nameRequest('Trim extra spaces from names', nameOption)).toMatchObject({
+    expect(nameRequest('Trim extra spaces from names', nameOption, true)).toMatchObject({
       warning: { cancel: 'Keep it off' }, option: { trim: true },
     });
   });
@@ -27,7 +33,7 @@ describe('campaign follow-up scenarios', () => {
   it('applies AND and OR with the selected values and uses saved rules to detect a loop', () => {
     const and = conditionRequest('Show boy hair style when the gender is boy and the skin color is dark', []);
     if (!and) throw new Error('Expected a condition');
-    const or = conditionRequest('Use Or instead', [], and);
+    const or = conditionRequest('Make it either one', [], and);
     if (!or) throw new Error('Expected a revised condition');
     const values = { 'baby-gender': 'Boy', 'skin-color': 'Light' } as const;
     expect(conditionVisible('boy-hair', and.rules, values)).toBe(false);

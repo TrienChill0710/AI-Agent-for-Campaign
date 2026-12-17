@@ -1,4 +1,4 @@
-import { Fragment, useRef } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { CircleAlert } from 'lucide-react';
 import { FioraButton } from '../components/fiora-chat/parts/FioraButton';
 import { Completion } from '../components/fiora-chat/parts/Completion';
@@ -40,6 +40,7 @@ export function FioraSidebar({
   player, saved, onAdd, onReview, onTry, onCancel, onBuyerPreview, onReset,
   onApplyConditions, onLoadConditionOptions, settings, onSaveOption, rules,
 }: Props) {
+  const [savingCondition, setSavingCondition] = useState(false);
   const viewport = useRef<HTMLDivElement>(null);
   const thread = useRef<HTMLDivElement>(null);
   const lastAssistant = player.turns.findLast((turn) => turn.role === 'assistant');
@@ -70,6 +71,7 @@ export function FioraSidebar({
   }
 
   function submit(text: string) {
+    if (savingCondition) return;
     const priorCondition = getConditionDraft(activeProposal?.scenario);
     const condition = conditionRequest(text, rules,
       activeProposal && !canceled.current.has(activeProposal.id) ? priorCondition : undefined);
@@ -84,20 +86,22 @@ export function FioraSidebar({
     }
 
     const normalized = text.trim().replaceAll('’', "'");
+    const contextOption = optionInTurn(activeProposal);
     const named = optionForMessage(text);
+    const usesCurrentOption = /^(?:call it|rename it|change (?:the )?(?:title|label) to)\b/i.test(normalized);
     const latestSaved = options.find(({ id }) => id === saved.at(-1));
     const errorExample = options.find(({ id }) => normalized.toLowerCase() === `/test ${id}-error`);
-    const target = errorExample ?? named ?? optionInTurn(activeProposal) ?? latestSaved;
+    const target = errorExample ?? (usesCurrentOption ? contextOption : named) ?? contextOption ?? named ?? latestSaved;
     const recent = target && player.turns.findLast((turn): turn is AssistantTurn =>
       turn.role === 'assistant' && optionInTurn(turn)?.id === target.id && !canceled.current.has(turn.id)
-      && !replaced.current.has(turn.id));
+      && !replaced.current.has(turn.id) && getGenderReply(turn.scenario)?.type !== 'batch');
     const previousReply = getGenderReply(recent?.scenario);
     const config = target && (!saved.includes(target.id) && previousReply && 'option' in previousReply
       ? previousReply.option : settings[target.id] ?? target);
     const testCommand = /^\/test\b/i.test(normalized) && !errorExample;
     const initialName = named?.kind === 'text' && !recent && /^(?:let|allow) buyers.*\btype\b/i.test(normalized);
     let reply: GenderReply | undefined;
-    if (!testCommand && config?.kind === 'text' && !initialName) reply = nameRequest(text, config);
+    if (!testCommand && config?.kind === 'text' && !initialName) reply = nameRequest(text, config, saved.includes(config.id));
     if (!testCommand && !reply) {
       reply = genderRequest(text, config?.kind === 'swatch' ? config : genderOption, saved, config?.kind === 'swatch');
     }
@@ -131,7 +135,7 @@ export function FioraSidebar({
           blocks: [{ type: 'text', text: `Click **${lastReply.action}** to confirm these changes.` }] } }] }, text);
         return;
       }
-      if (optionInTurn(lastProposal)) {
+      if (lastReply?.type === 'proposal' || options.some(({ id }) => id === lastProposal.scenario.id)) {
         player.send(reminder, text);
         return;
       }
@@ -153,7 +157,7 @@ export function FioraSidebar({
     <section className={`${chat.chat} campaign-chat`} aria-label="Fiora">
       <header className="campaign-chat-header">
         <h2>Fiora</h2>
-        <button type="button" className="plain-action" onClick={onReset}>Reset demo</button>
+        <button type="button" className="plain-action" onClick={() => { setSavingCondition(false); onReset(); }}>Reset demo</button>
       </header>
       <div className={chat.scroll} ref={viewport} aria-label="Conversation">
         <div className={chat.thread} ref={thread}>
@@ -231,7 +235,7 @@ export function FioraSidebar({
                   const condition = getConditionDraft(turn.scenario);
                   if (blockId === conditionBlockId && condition) {
                     return <ConditionProposal draft={condition} active={active} replaced={replaced.current.has(turn.id)}
-                      onApply={onApplyConditions} onPreview={onBuyerPreview}
+                      onApply={onApplyConditions} onPreview={onBuyerPreview} onSaving={setSavingCondition}
                       onApplied={() => { applied.current.add(turn.id); }} onCancel={cancel} />;
                   }
                   const option = options.find(({ id }) => id === blockId);
@@ -255,7 +259,7 @@ export function FioraSidebar({
         </div>
       </div>
       <div className={chat.composer}>
-        <Composer running={player.running} onStop={player.stop} onSend={submit}
+        <Composer running={player.running} disabled={savingCondition} onStop={player.stop} onSend={submit}
           placeholder="Ask Fiora about your campaign…" />
       </div>
     </section>

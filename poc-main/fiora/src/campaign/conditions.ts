@@ -13,6 +13,7 @@ export type ConditionDraft = {
   intro: string;
   summary?: string;
   fail?: boolean;
+  displayRules?: { rule: ConditionRule; number: number }[];
   warning?: { title: string; body: string; confirm?: string; cancel?: string };
   remove?: OptionId;
 };
@@ -98,21 +99,43 @@ export function conditionRequest(text: string, current: ConditionRule[], pending
         body: `Removing ${conditionLabel(removeId)} will remove its rules. The affected options will show without those conditions.`,
         confirm: 'Remove anyway', cancel: 'Keep it' } };
   }
-  if (pending && pending.rules.some(({ when }) => when.length > 1) && /\b(?:use|change|switch|make)\b.*\b(?:or|and)\b/.test(message)
-    && !/\bshow\b/.test(message)) {
-    const logic = /\bor\b/.test(message) ? 'Or' : 'And';
-    return { ...pending, rules: pending.rules.map((rule) => ({ ...rule, logic })),
-      intro: `Got it! I changed the join to ${logic}.`, fail: false };
+  const join = /\b(?:either one|either condition|or instead|use or|switch to or|change.* to or)\b/.test(message) ? 'Or'
+    : /\b(?:both|and instead|use and|switch to and|change.* to and)\b/.test(message) ? 'And' : undefined;
+  if (pending && !/\bshow\b/.test(message) && join && pending.rules.some(({ when }) => when.length > 1)) {
+    return { ...pending, rules: pending.rules.map((rule) => rule.when.length > 1 ? { ...rule, logic: join } : rule),
+      intro: join === 'Or' ? 'No problem! Now it shows when either is true:' : 'Now it shows when both conditions are true:', fail: false };
   }
   const source = pending?.rules ?? current;
   const hide = message.match(/^hide\s+(.+?)\s+for\s+(girls?|boys?)\b/);
   if (hide) {
     const targets = targetsIn(hide[1]);
-    const value = hide[2].startsWith('girl') ? 'Girl' : 'Boy';
-    const rules = source.map((rule) => rule.when.some(({ option, values }) => option === 'baby-gender' && values.includes(value))
-      ? { ...rule, show: rule.show.filter((id) => !targets.includes(id)) } : rule).filter(({ show }) => show.length);
-    if (targets.length && rules.length) return { rules, targets: [...new Set(source.flatMap(({ show }) => show))],
-      intro: `Sure! I took it out of the ${value.toLowerCase()} rule:` };
+    const hiddenValue = hide[2].startsWith('girl') ? 'Girl' : 'Boy';
+    const changedRules: NonNullable<ConditionDraft['displayRules']> = [];
+    const rules = source.flatMap((rule, index) => {
+      const clause = rule.when.find(({ option, values }) => option === 'baby-gender' && values.includes(hiddenValue));
+      const affected = rule.show.filter((id) => targets.includes(id));
+      if (!clause || !affected.length) return [rule];
+      const revised = { ...rule, when: rule.when.map((item) => item === clause ? { ...item, values: [hiddenValue] } : item),
+        show: rule.show.filter((id) => !targets.includes(id)) };
+      changedRules.push({ rule: revised, number: index + 1 });
+      const otherValues = clause.values.filter((value) => value !== hiddenValue);
+      if (!otherValues.length) return [revised];
+      const other = { ...rule, when: rule.when.map((item) => item === clause ? { ...item, values: otherValues } : item) };
+      return [revised, other];
+    });
+    if (changedRules.length) {
+      const hasRemaining = rules.some(({ show }) => show.some((id) => targets.includes(id)));
+      if (!hasRemaining) {
+        rules.push({ when: [{ option: 'baby-gender', values: [hiddenValue === 'Girl' ? 'Boy' : 'Girl'] }], show: targets });
+      }
+      return { rules: rules.filter(({ show }) => show.length), displayRules: changedRules,
+        targets: [...new Set(source.flatMap(({ show }) => show))],
+        intro: `Sure! I took it out of the ${hiddenValue.toLowerCase()} rule:` };
+    }
+    if (targets.length) {
+      return { rules: [{ when: [{ option: 'baby-gender', values: [hiddenValue === 'Girl' ? 'Boy' : 'Girl'] }], show: targets }],
+        targets, intro: `Here’s the rule to hide those options for ${hiddenValue.toLowerCase()}s:` };
+    }
   }
   const request = message.match(/\bshow\s+(.+?)\s+(?:only\s+)?(?:when|if|for)\s+(.+)/);
   if (!request) return;
@@ -168,7 +191,7 @@ export function missingConditionOptions(missing: OptionId[], draft: ConditionDra
 }
 
 export const conditionAction = (draft: ConditionDraft) => draft.warning?.confirm
-  ?? (draft.rules.length === 1 ? 'Apply rule' : `Apply ${draft.rules.length} rules`);
+  ?? ((draft.displayRules ?? draft.rules).length === 1 ? 'Apply rule' : `Apply ${(draft.displayRules ?? draft.rules).length} rules`);
 
 export function isConditionReminder(scenario?: Scenario) {
   return scenario?.id === 'confirm-conditions';

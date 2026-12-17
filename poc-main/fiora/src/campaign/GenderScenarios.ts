@@ -21,7 +21,7 @@ export type GenderReply =
   | { type: 'proposal'; option: CampaignOption; intro: string; fail?: boolean }
   | { type: 'styles'; option: SwatchOption }
   | SettingReply
-  | { type: 'batch'; ids: OptionId[] }
+  | { type: 'batch'; ids: OptionId[]; option: SwatchOption }
   | { type: 'missing-look'; option: SwatchOption };
 
 export type GenderScenario = Scenario & { genderReply: GenderReply };
@@ -55,16 +55,17 @@ export function genderRequest(text: string, option: SwatchOption, saved: OptionI
     const ids: OptionId[] = /\bhair\b.*\bskin\b|\bskin\b.*\bhair\b/.test(normalized) && !matches.some((id) => id === 'boy-hair' || id === 'girl-hair')
       ? ['boy-hair', 'girl-hair', 'skin-color'] : matches;
     const missing = ids.filter((id) => !saved.includes(id));
-    if (ids.length > 1 && missing.length) return { type: 'batch', ids: missing };
+    if (ids.length > 1 && missing.length) return { type: 'batch', ids: missing, option };
   }
   if (!inContext) return;
-  if (/\badd\b/.test(normalized) && (/\b(?:third|new|another|extra)\s+(?:baby\s+|hair\s+|skin\s+)?(?:gender|look|value|colou?r|tone|shade|style|hairstyle)\b/.test(normalized)
-    || /\badd\s+(?:a |an )?.+\s+(?:look|shade|tone|hairstyle)\b/.test(normalized))) {
+  if (/\badd\s+(?:(?:a|an)\s+)?(?:third|new|another|extra)\s+(?:(?:baby|hair|skin)\s+)?(?:gender|look|value|colou?r|tone|shade|style|hairstyle)\b/.test(normalized)
+    || /\badd\s+(?:a|an)\s+.+?\s+(?:look|shade|(?:skin )?tone|hair ?style|hair colou?r)\b/.test(normalized)) {
     return { type: 'missing-look', option };
   }
   const style = (['Dropdown swatch', 'Text swatch', 'Image swatch', 'Dropdown'] as const)
-    .find((candidate) => normalized.includes(candidate.toLowerCase())) ??
-    (/\b(?:show (?:me )?the words|words only|text only|just (?:use |show )?words|just words|just the names)\b/.test(normalized) ? 'Text swatch' : undefined);
+    .find((candidate) => new RegExp(`\\b${candidate.toLowerCase()}\\b`).test(normalized)) ??
+    (/\b(?:show (?:me )?the words|words only|text only|just (?:use |show )?words|just words|(?:just|only) (?:show |use )?(?:the )?(?:(?:tone|style|hair ?style|colou?r|look) )?names|names only)\b/.test(normalized)
+      ? 'Text swatch' : undefined);
   if (style) {
     const changed = { ...option, style };
     if (saved.includes(option.id)) return {
@@ -92,9 +93,9 @@ export function genderRequest(text: string, option: SwatchOption, saved: OptionI
       detail: required ? 'Buyers must pick a value before they can add to cart.' : 'Buyers can skip this and keep the original look.' });
     next.required = required;
   }
-  const helpText = text.match(/(?:help text(?:\s+(?:to|say))?|use this)\s*[:“"]\s*(.+?)["”]?$/i)?.[1] ??
-    text.match(/[“"]([^“”"]+)[”"]/)?.[1];
-  if (/\bhelp text\b/.test(normalized) || (/\buse this\b/.test(normalized) && helpText)) {
+  const helpRequest = /\bhelp text\b/.test(normalized);
+  const helpText = text.match(/(?:help text\s*(?:to|say|:)|use this\s*:?)\s*["“]?(.+?)["”]?$/i)?.[1]?.trim();
+  if (helpRequest || (/\buse this\b/.test(normalized) && helpText)) {
     next.help = helpText || (option.id === genderOption.id ? suggestedHelp : `Choose ${option.label.toLowerCase()} to see it on your artwork.`);
     changes.push({ label: 'Help text', from: option.help || 'None', to: next.help });
   }
@@ -109,7 +110,7 @@ export function genderRequest(text: string, option: SwatchOption, saved: OptionI
     changes.push({ label: 'Default value', from: option.swatches[option.defaultIndex]?.value ?? 'None',
       to: option.swatches[next.defaultIndex].value });
   }
-  const first = values.find(({ value }) => normalized.includes(`${value.toLowerCase()} first`))?.value;
+  const first = values.find(({ value }) => /\b(?:put|move|show|order)\b/.test(normalized) && normalized.includes(`${value.toLowerCase()} first`))?.value;
   if (first) {
     const defaultValue = next.swatches[next.defaultIndex]?.value;
     next.swatches = [...option.swatches].sort((a, b) =>

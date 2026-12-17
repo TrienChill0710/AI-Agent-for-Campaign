@@ -35,18 +35,18 @@ function RuleCard({ number, when, show, status, logic }: ConditionRule & {
           <div key={option}>
             {index > 0 && <p className="condition-join">{logic ?? 'And'}</p>}
             <div className="condition-when-row">
-          <div className="condition-expression">
-            <div className="condition-source">
-              <Images size={16} aria-hidden="true" />
-              <span>{conditionLabel(option)}</span>
-              <ChevronDown size={14} aria-hidden="true" />
-            </div>
-            <div className="condition-match">
-              <span>is any of <ChevronDown size={14} aria-hidden="true" /></span>
-              <span>{values.join(', ')} <ChevronDown size={14} aria-hidden="true" /></span>
-            </div>
-          </div>
-          <Trash2 size={13} aria-hidden="true" />
+              <div className="condition-expression">
+                <div className="condition-source">
+                  <Images size={16} aria-hidden="true" />
+                  <span>{conditionLabel(option)}</span>
+                  <ChevronDown size={14} aria-hidden="true" />
+                </div>
+                <div className="condition-match">
+                  <span>is any of <ChevronDown size={14} aria-hidden="true" /></span>
+                  <span>{values.join(', ')} <ChevronDown size={14} aria-hidden="true" /></span>
+                </div>
+              </div>
+              <Trash2 size={13} aria-hidden="true" />
             </div>
           </div>
         ))}
@@ -55,7 +55,7 @@ function RuleCard({ number, when, show, status, logic }: ConditionRule & {
   );
 }
 
-export function ConditionProposal({ draft, active, replaced, onApply, onApplied, onCancel, onPreview }: {
+export function ConditionProposal({ draft, active, replaced, onApply, onApplied, onCancel, onPreview, onSaving }: {
   draft: ConditionDraft;
   active: boolean;
   replaced: boolean;
@@ -63,13 +63,20 @@ export function ConditionProposal({ draft, active, replaced, onApply, onApplied,
   onApplied: () => void;
   onCancel: () => void;
   onPreview: () => void;
+  onSaving: (saving: boolean) => void;
 }) {
   const [phase, setStatus] = useState<Status>('review');
   const [failed, setFailed] = useState(false);
   const status = replaced && phase === 'review' ? 'replaced' : phase;
   const action = conditionAction(draft);
+  const displayRules = draft.displayRules ?? draft.rules.map((rule, index) => ({ rule, number: index + 1 }));
   const blocked = draft.warning && !draft.warning.confirm;
   const canApply = active && status === 'review' && !blocked;
+
+  function apply() {
+    onSaving(true);
+    setStatus('applying');
+  }
 
   useEffect(() => {
     if (status !== 'applying') return;
@@ -77,13 +84,15 @@ export function ConditionProposal({ draft, active, replaced, onApply, onApplied,
       if (draft.fail && !failed) {
         setFailed(true);
         setStatus('error');
+        onSaving(false);
         return;
       }
       onApply(draft);
       setStatus('applied');
+      onSaving(false);
     }, 650);
     return () => window.clearTimeout(timer);
-  }, [status, onApply, draft, failed]);
+  }, [status, onApply, draft, failed, onSaving]);
 
   useEffect(() => {
     if (status === 'applied') onApplied();
@@ -93,7 +102,7 @@ export function ConditionProposal({ draft, active, replaced, onApply, onApplied,
     <div className="campaign-warning" role="alert">
       <strong>Oops, that didn’t go through</strong><p>The connection dropped before the rules were saved.</p>
     </div>
-    <FioraButton emphasis="secondary" isDisabled={!active} onPress={() => setStatus('applying')}>Retry</FioraButton>
+    <FioraButton emphasis="secondary" isDisabled={!active} onPress={apply}>Retry</FioraButton>
   </div>;
 
   return (
@@ -102,14 +111,14 @@ export function ConditionProposal({ draft, active, replaced, onApply, onApplied,
       {status === 'review' && draft.warning && <div className="campaign-warning" role="note">
         <strong>{draft.warning.title}</strong><p>{draft.warning.body}</p>
       </div>}
-      {!blocked && draft.rules.map((rule, index) => (
-        <RuleCard key={index} {...rule} number={index + 1} status={status} />
+      {!blocked && displayRules.map(({ rule, number }) => (
+        <RuleCard key={number} {...rule} number={number} status={status} />
       ))}
       {status === 'review' && draft.summary && <p>{draft.summary}</p>}
       {blocked && <p>Want a different rule instead?</p>}
       {status === 'applying' && <span className="condition-progress" role="status">Saving…</span>}
       {!blocked && (status === 'review' || status === 'applying') && <ActionRow>
-        <FioraButton emphasis="primary" isDisabled={!canApply} onPress={() => setStatus('applying')}>{action}</FioraButton>
+        <FioraButton emphasis="primary" isDisabled={!canApply} onPress={apply}>{action}</FioraButton>
         {canApply && <FioraButton emphasis="ghost" onPress={() => { setStatus('canceled'); onCancel(); }}>
           {draft.warning?.cancel ?? 'Cancel'}
         </FioraButton>}
